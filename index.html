@@ -3165,8 +3165,9 @@ let kundaliFileBase64 = null;
       }
       if (!draft || !draft.nativeName) return false;
 
+selectedBirthIanaTz = '';
       [...LOCKED_BIRTH_FIELD_IDS, ...LOCKED_PALM_FIELD_IDS].forEach(id => {
-        const el = document.getElementById(id);
+           const el = document.getElementById(id);
         if (el && draft[id] !== undefined && draft[id] !== null && draft[id] !== "") {
           el.value = draft[id];
         }
@@ -3376,8 +3377,9 @@ if (data) {
         };
       }
 
-      if (currentUserSubscriptionState.lockedProfile) {
+        if (currentUserSubscriptionState.lockedProfile) {
         const lp = currentUserSubscriptionState.lockedProfile;
+        selectedBirthIanaTz = '';
         LOCKED_BIRTH_FIELD_IDS.forEach(id => {
           const el = document.getElementById(id);
           if (el && lp[id] !== undefined && lp[id] !== null) el.value = lp[id];
@@ -3413,9 +3415,10 @@ function applyAnnualProfileLockUI() {
         ? new Date(currentUserSubscriptionState.expiresAtISO).toLocaleDateString("en-IN")
         : "next year";
 
-[...LOCKED_BIRTH_FIELD_IDS, ...LOCKED_PALM_FIELD_IDS].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
+selectedBirthIanaTz = '';
+      [...LOCKED_BIRTH_FIELD_IDS, ...LOCKED_PALM_FIELD_IDS].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
           el.disabled = locked;
           el.classList.toggle("opacity-60", locked);
           el.classList.toggle("cursor-not-allowed", locked);
@@ -3519,11 +3522,20 @@ function applyAnnualProfileLockUI() {
       const emailKey = normalizeEmail(currentGoogleUser.email);
       showStatusToast("💾 Saving your horoscope data...");
 
-      try {
-        const lockFn = functions.httpsCallable("lockUserBirthProfile");
-        const res = await lockFn({ profile });
+try {
+        const idToken = await currentGoogleUser.getIdToken();
+        const lockRes = await fetch("https://dr-astro-api.satya-srinivash1234.workers.dev/lock-profile", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + idToken
+          },
+          body: JSON.stringify({ profile })
+        });
+        const lockData = await lockRes.json();
+        if (!lockRes.ok) throw new Error(lockData.error || "Could not lock profile.");
         currentUserSubscriptionState.profileLocked = true;
-        currentUserSubscriptionState.lockedProfile = res.data.lockedProfile || profile;
+        currentUserSubscriptionState.lockedProfile = lockData.lockedProfile || profile;
         currentUserSubscriptionState.resetsRemaining = 0;
       } catch (cloudFnErr) {
         currentUserSubscriptionState.profileLocked = true;
@@ -3610,13 +3622,15 @@ async function chooseRenewalAddNewData() {
         localStorage.setItem("jyotish_local_sub_" + emailKey, JSON.stringify(cached));
       } catch (e) {}
 
-// Clear old form fields, working draft, palm photo & chat so data input starts fresh
+// Clear old form fields, working draft, palm photo, Kundali file & chat so data input starts fresh
       localStorage.removeItem("jyotish_working_draft_v1");
       localStorage.removeItem("jyotish_saved_palm_" + emailKey);
+      localStorage.removeItem("jyotish_unpaid_draft_" + emailKey);
       if (document.getElementById("nativeName")) document.getElementById("nativeName").value = "";
       if (document.getElementById("palmMountsNotes")) document.getElementById("palmMountsNotes").value = "";
       if (document.getElementById("palmCustomQuestion")) document.getElementById("palmCustomQuestion").value = "";
       clearPalmImage(true);
+      clearKundaliFile(true);
       clearAstroChatHistory();
       applyAnnualProfileLockUI();
       rebuildSectionBottomNavBars();
@@ -3927,8 +3941,9 @@ const sortedChats = [...filtered].sort((a, b) => {
       if (closeMobileDrawer) toggleAstroChatSidebar(false);
     }
 
-    function renameAstroChatSession(chatId, event) {
+function renameAstroChatSession(chatId, event) {
       if (event) event.stopPropagation();
+      closeAllChatItemMenus();
       const session = astroChatSessions.find(s => s.id === chatId);
       if (!session) return;
       const nextTitle = prompt("Rename this chat:", session.title || "New Chat");
@@ -3939,8 +3954,9 @@ const sortedChats = [...filtered].sort((a, b) => {
       renderAstroChatSidebar();
     }
 
-function deleteAstroChatSession(chatId, event) {
+    function deleteAstroChatSession(chatId, event) {
       if (event) event.stopPropagation();
+      closeAllChatItemMenus();
       if (!confirm("Delete this chat from your history?")) return;
       astroChatSessions = astroChatSessions.filter(s => s.id !== chatId);
       saveAstroChatSessionsLocal();
@@ -4052,13 +4068,17 @@ function syncAstroModeToggleUI() {
       refreshAstroChatHeaderContext();
       if (prevMode === cleanMode) return;
 
+    if (cleanMode === "simple" && !isCurrentUserAdmin() && currentUserSubscriptionState.profileLocked && !isAstroChatActive()) {
+        openAstroChatMode();
+      }
+
       showStatusToast(
         cleanMode === "simple"
           ? "✨ Simple English Mode: Everyday results (zero jargon)"
           : "📜 Astrologer Mode: Classical Jyotish & Sanskrit terms"
       );
 
-if (lastChatExchange.bubbleEl && lastChatExchange.bubbleEl.isConnected && lastChatExchange.question && !isAstroChatBusy) {
+      if (lastChatExchange.bubbleEl && lastChatExchange.bubbleEl.isConnected && lastChatExchange.question && !isAstroChatBusy) {
         if (lastChatExchange[cleanMode]) {
           renderAstroAiBubbleContent(lastChatExchange.bubbleEl, lastChatExchange[cleanMode]);
           if (astroChatHistory.length >= 2) {
@@ -4072,16 +4092,19 @@ if (lastChatExchange.bubbleEl && lastChatExchange.bubbleEl.isConnected && lastCh
           cleanMode === "astrologer" ? "🪐 Switching reply to Classical Astrologer Mode..." : "✨ Translating reply into Simple English..."
         }</span>`;
         try {
-    const langDirective = getChatLanguageDirective();
+          const langDirective = getChatLanguageDirective();
           const overrideTag = cleanMode === "simple"
             ? `[STYLE OVERRIDE: ${langDirective} Rewrite strictly as short bullet points in everyday words with ZERO Sanskrit or astrology terms.]`
             : `[STYLE OVERRIDE: ${langDirective} Answer in Classical Astrologer Mode as structured bullet points citing Lagna, Bhavas, D-1/D-9, Yogas, and Dasa-Bhuktis.]`;
-             
+
           const parts = [{ text: `${lastChatExchange.question}\n\n${overrideTag}` }];
           if (palmImageBase64 && palmImageMime) {
             parts.push({ inline_data: { mime_type: palmImageMime, data: palmImageBase64 } });
           }
-          const res = await fetchGeminiWithFallback({
+          if (kundaliFileBase64 && kundaliFileMime) {
+            parts.push({ inline_data: { mime_type: kundaliFileMime, data: kundaliFileBase64 } });
+          }
+             const res = await fetchGeminiWithFallback({
             system_instruction: { parts: [{ text: buildCompleteAstrologySystemContext() }] },
             contents: [{ role: "user", parts }]
           });
@@ -4196,14 +4219,15 @@ function getFirstName(rawName) {
       const firstName = getFirstName(fullName);
       const timing = getCurrentAndUpcomingTimingSummary(st);
 
-      const badge = document.getElementById("chatChartContextBadge");
+ const badge = document.getElementById("chatChartContextBadge");
       if (badge) {
+        const kundaliTag = kundaliFileBase64 ? " • 📄 Kundali" : "";
         if (mode === "astrologer") {
           const lagnaSan = RASIS[st.lagnaVargas.rasiIdx].name;
           const moonSan = st.planets.Moon.vargas.d1;
-          badge.textContent = `${fullName} • ${lagnaSan} Lagna • ${moonSan} Rasi • ${timing.astroBadge}${palmImageBase64 ? " • 🖐️ Palm" : ""}`;
+          badge.textContent = `${fullName} • ${lagnaSan} Lagna • ${moonSan} Rasi • ${timing.astroBadge}${palmImageBase64 ? " • 🖐️ Palm" : ""}${kundaliTag}`;
         } else {
-          badge.textContent = `${firstName} • Personal Reading Ready • ${timing.simpleBadge}${palmImageBase64 ? " • 🖐️ Palm Loaded" : ""}`;
+          badge.textContent = `${firstName} • Personal Reading Ready • ${timing.simpleBadge}${palmImageBase64 ? " • 🖐️ Palm Loaded" : ""}${kundaliTag}`;
         }
       }
       const headline = document.getElementById("chatGreetingHeadline");
@@ -4461,7 +4485,8 @@ window.addEventListener("DOMContentLoaded", () => {
       window.speechSynthesis.speak(utter);
     }
 
-    function stopAstroAudioReadout() {
+function stopAstroAudioReadout() {
+      activeTtsToken++;
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
@@ -4714,8 +4739,8 @@ const myToken = ++activeTtsToken;
         `Yogas: ${yogasText}\n` +
         `Sahams: ${sahamsText}\n` +
         `Longevity Indicator: ${ayurVerdict}\n` +
-        `Palm Details: Hand=${document.getElementById("palmHandType")?.value || "Both Palms Side-by-Side Facing Up"} | Shape=${document.getElementById("palmElementShape")?.value || "Auto"} | Mounts/Notes=${document.getElementById("palmMountsNotes")?.value || "None"} | Palm Photo Attached=${palmImageBase64 ? "YES — uniform single photo showing both palms facing upward side-by-side (compare left palm innate traits & right palm active path directly)" : "No"}\n` +
-        `====================================================`;
+`Palm Details: Hand=${document.getElementById("palmHandType")?.value || "Both Palms Side-by-Side Facing Up"} | Shape=${document.getElementById("palmElementShape")?.value || "Auto"} | Mounts/Notes=${document.getElementById("palmMountsNotes")?.value || "None"} | Palm Photo Attached=${palmImageBase64 ? "YES — uniform single photo showing both palms facing upward side-by-side (compare left palm innate traits & right palm active path directly)" : "No"} | Uploaded Kundali File=${kundaliFileBase64 ? "YES (" + (kundaliFileName || "file") + ") — cross-check with computed chart" : "No"}\n` +
+`====================================================`;
     }
 
 function getChatLanguageDirective() {
@@ -4956,11 +4981,16 @@ let statusToastTimer = null;
             chatSnap.forEach(doc => batch.delete(doc.ref));
             if (!chatSnap.empty) await batch.commit();
           } catch (e) {}
+             
+try { await db.collection('user_horoscopes').doc(uid).collection('draft_profile').doc('current').delete(); } catch (e) {}
           localStorage.removeItem('jyotish_uid_vault_' + uid);
           localStorage.removeItem('jyotish_saved_palm_' + emailKey);
+          localStorage.removeItem('jyotish_saved_kundali_' + emailKey);
+          localStorage.removeItem('jyotish_unpaid_draft_' + emailKey);
           localStorage.removeItem('jyotish_local_sub_' + emailKey);
           localStorage.removeItem(getCasesStorageKey());
           localStorage.removeItem(getUserChatsStorageKey());
+             
           try {
             await currentGoogleUser.delete();
           } catch (reauthErr) {
@@ -5753,10 +5783,12 @@ const utrInput = document.getElementById('upiUtrInput');
         try { prevSubData = JSON.parse(localStorage.getItem('jyotish_local_sub_' + emailKey) || 'null'); } catch {}
       }
 
-const serverResetUnlocked = currentPaymentPurpose === 'reset' && Boolean(
+const { allowedSet } = await fetchWebsiteAllowedEmailsSet();
+      const isManuallyAllowed = currentPaymentPurpose !== 'reset' && allowedSet.has(emailKey);
+      const serverResetUnlocked = currentPaymentPurpose === 'reset' && Boolean(
         prevSubData && prevSubData.status === 'active' && prevSubData.profileLocked === false
       );
-      const serverAlreadyActive = serverResetUnlocked || (currentPaymentPurpose !== 'reset' && Boolean(
+      const serverAlreadyActive = serverResetUnlocked || isManuallyAllowed || (currentPaymentPurpose !== 'reset' && Boolean(
         prevSubData && prevSubData.status === 'active' && prevSubData.expiresAtMs && prevSubData.expiresAtMs > nowMs
       ));
 
@@ -5810,11 +5842,13 @@ try {
          await enforcePrivateAccessGate(currentGoogleUser);
       await syncAnnualProfileLockFromServer(currentGoogleUser);
 
-        if (currentPaymentPurpose === 'reset') {
+if (currentPaymentPurpose === 'reset') {
         localStorage.removeItem('jyotish_working_draft_v1');
         localStorage.removeItem('jyotish_saved_palm_' + emailKey);
+        localStorage.removeItem('jyotish_unpaid_draft_' + emailKey);
         if (document.getElementById('nativeName')) document.getElementById('nativeName').value = '';
         clearPalmImage(true);
+        clearKundaliFile(true);
         clearAstroChatHistory();
         enterQuestionnaireWorkspace(true);
         showStatusToast('✅ Reset unlocked! Enter your corrected birth & palm details.');
@@ -6460,6 +6494,7 @@ const userEmail = getUserEmailFromFirebase(user);
 
 function applyFormSnapshot(data) {
       if (!data) return;
+      selectedBirthIanaTz = '';
       Object.keys(data).forEach(id => {
         if (id.startsWith('_')) return;
         if (!isCurrentUserAdmin() && currentUserSubscriptionState.profileLocked && (LOCKED_BIRTH_FIELD_IDS.includes(id) || LOCKED_PALM_FIELD_IDS.includes(id))) return;
@@ -6846,7 +6881,7 @@ dropdown.innerHTML = matches.length === 0
       return pada;
     }
 
-let selectedBirthIanaTz = 'Asia/Kolkata';
+    let selectedBirthIanaTz = '';
     let birthPlaceLookupTimer = null;
     let birthPlaceLookupResults = [];
 
