@@ -1583,19 +1583,25 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <!-- 1-Click Simple English / Astrologer Mode Toggle Pill -->
+<!-- 1-Click Default Mode / Astrologer Mode Toggle Pill -->
             <div class="inline-flex items-center bg-slate-200/90 dark:bg-slate-800 p-0.5 rounded-full border border-slate-300 dark:border-slate-700 text-[11px] font-bold" role="group" aria-label="Reading Language Mode">
               <button type="button" id="btnModeSimple" onclick="setAstroReadingMode('simple')" class="px-2.5 py-1 rounded-full bg-blue-600 text-white shadow-xs transition-all">
-                Simple English
+                Default Mode
               </button>
-           <button type="button" id="btnModeAstrologer" onclick="setAstroReadingMode('astrologer')" class="px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+              <button type="button" id="btnModeAstrologer" onclick="setAstroReadingMode('astrologer')" class="px-2.5 py-1 rounded-full text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
                 Astrologer Mode
               </button>
             </div>
             <!-- Quick Voice Model Selector -->
-            <select id="chatVoiceQuickSelect" onchange="saveUserPreferredVoice(this.value)" title="Select Audio Voice Model" aria-label="Select Audio Voice Model" style="max-width: 155px;" class="border rounded-full px-2.5 py-1 text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700">
+            <select id="chatVoiceQuickSelect" onchange="saveUserPreferredVoice(this.value)" title="Select Audio Voice Model" aria-label="Select Audio Voice Model" style="max-width: 145px;" class="border rounded-full px-2.5 py-1 text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700">
               <option value="AUTO_SMART">🎙️ Auto Voice</option>
             </select>
+            <!-- YouTube-Style Audio Speed Slider in Chat -->
+            <div class="inline-flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-full px-2.5 py-1" title="Audio Speaking Speed">
+              <span class="text-[11px]">🔊</span>
+              <input id="chatTtsSpeedSlider" type="range" min="0.25" max="2" step="0.05" value="0.75" oninput="saveUserTtsSpeed(this.value, false)" onchange="saveUserTtsSpeed(this.value, true)" style="width: 68px;" class="accent-blue-600 cursor-pointer" aria-label="Audio Speaking Speed" />
+              <span id="chatTtsSpeedValue" class="text-[10px] font-clinical-mono font-bold text-slate-700 dark:text-slate-200" style="min-width: 32px;">0.75x</span>
+            </div>
      <button type="button" id="btnViewMyChartsInChat" onclick="openChartsFromChat()" class="hidden chrome-pill-btn text-xs bg-blue-50 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-700 px-3 py-1.5">
               <span>📊</span> <span>View My Charts</span>
             </button>
@@ -2606,35 +2612,42 @@
           </div>
         </div>
 <div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-1.5">
-          <label class="block font-bold text-sm">🧠 Gemini AI Model Engine</label>
+          <div class="flex items-center justify-between gap-2">
+            <label class="block font-bold text-sm">🧠 Gemini AI Model Engine</label>
+            <button type="button" onclick="refreshLiveGeminiModelsFromApi(true)" class="text-[10px] font-bold text-blue-600 dark:text-blue-400 hover:underline">
+              🔄 Refresh Live Models
+            </button>
+          </div>
           <select id="userGeminiModelSelect" onchange="saveUserPreferredModel(this.value)" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900">
-            <option value="gemini-4-hydrogen">✨ Gemini 4 Hydrogen (Recommended — Free &amp; Paid Keys)</option>
-            <option value="gemini-3.8-flash">💨 Gemini 3.8 Flash (Fast Stable — Free &amp; Paid Keys)</option>
-            <option value="gemini-3.5-flash-lite">⚡ Gemini 3.5 Flash-Lite (Ultra-Fast Fallback)</option>
-            <option value="gemini-4-neon">🔮 Gemini 4 Neon (Fast Pro Reasoning — Paid Key)</option>
-            <option value="gemini-4-carbon">🚀 Gemini 4 Carbon (Flagship Pro Reasoning — Paid Key)</option>
+            <option value="gemini-4-hydrogen">✨ Gemini 4 Hydrogen (Recommended — Free &amp; Paid)</option>
+            <option value="gemini-4-carbon">🚀 Gemini 4 Carbon (Flagship Reasoning — Paid)</option>
+            <option value="gemini-4-neon">🔮 Gemini 4 Neon (Fast Pro Reasoning — Paid)</option>
+            <option value="gemini-4-argon">🌌 Gemini 4 Argon (Deep Reasoning — Paid)</option>
+            <option value="gemini-3.8-flash">💨 Gemini 3.8 Flash (Fast Stable — Free &amp; Paid)</option>
+            <option value="gemini-3.6-flash">✨ Gemini 3.6 Flash (Stable)</option>
+            <option value="gemini-3.5-flash-lite">⚡ Gemini 3.5 Flash-Lite (Ultra-Fast Low Cost)</option>
           </select>
-          <p class="text-[10px] text-slate-400 leading-relaxed">
-            Free AI Studio keys work best on <strong>Gemini 4 Hydrogen</strong>. If you select a Pro/Carbon model on a free key, Dr. Astro automatically falls back to Gemini 4 Hydrogen.
+          <p id="liveGeminiModelsHint" class="text-[10px] text-slate-400 leading-relaxed">
+            Automatically updates with the latest available Google Gemini models from your key.
           </p>
         </div>
 
         <div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-2.5">
           <label class="block font-bold text-sm">🌐 Reading Mode, Language &amp; Voice</label>
 
-          <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
             <div>
               <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">1. Reading Style &amp; Charts Access</label>
               <select id="userReadingModeSelect" onchange="setAstroReadingMode(this.value)" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900">
-                <option value="simple">✨ Simple Mode (Default — Easy Everyday Answers, Charts Hidden)</option>
-                <option value="astrologer">🪐 Astrologer Mode (Shows "View My Charts" &amp; Detailed Terms)</option>
+                <option value="simple">✨ Default Mode</option>
+                <option value="astrologer">🪐 Astrologer Mode</option>
               </select>
             </div>
 
             <div>
               <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">2. Chat Reply Language</label>
               <select id="userChatLanguageSelect" onchange="saveUserPreferredChatLanguage(this.value)" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900">
-                <option value="AUTO_MATCH">✨ Auto-Match My Language (English, Hinglish &amp; Regional)</option>
+                <option value="AUTO_MATCH">✨ Auto-Detect</option>
                 <option value="English">🇬🇧 English</option>
                 <option value="Hinglish (Hindi written in English letters)">🇮🇳 Hinglish (Hindi in English letters)</option>
                 <option value="Hindi (Devanagari script)">🇮🇳 Hindi (हिंदी)</option>
@@ -2649,30 +2662,34 @@
               </select>
             </div>
 
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">3. Audio Voice Model</label>
-              <div class="flex gap-2 items-center">
-                <select id="userTtsVoiceSelect" onchange="saveUserPreferredVoice(this.value)" class="flex-1 border rounded-xl px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900">
-                  <option value="AUTO_SMART">✨ Auto Smart (Matches English &amp; Hinglish)</option>
-                </select>
-                <button type="button" onclick="previewSelectedTtsVoice()" class="chrome-pill-btn bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 text-xs shrink-0">
-                  🔊 Test
-                </button>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">3. Audio Voice Model</label>
+                <span class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">1 click = Test • 2 clicks = Select</span>
+              </div>
+              <div id="userTtsVoiceList" class="max-h-36 overflow-y-auto space-y-1 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"></div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">4. Audio Speaking Speed</label>
+                <div class="flex items-center gap-1.5">
+                  <span id="settingsTtsSpeedValue" class="text-xs font-clinical-mono font-bold text-blue-600 dark:text-blue-400">0.75x</span>
+                  <button type="button" onclick="saveUserTtsSpeed(1, true)" class="text-[10px] px-2 py-0.5 rounded-full border border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">1x</button>
+                </div>
+              </div>
+              <input id="userTtsSpeedSlider" type="range" min="0.25" max="2" step="0.05" value="0.75" oninput="saveUserTtsSpeed(this.value, false)" onchange="saveUserTtsSpeed(this.value, true)" class="w-full accent-blue-600 cursor-pointer" />
+              <div class="flex justify-between text-[10px] font-clinical-mono text-slate-400">
+                <span>0.25x</span>
+                <span>0.75x</span>
+                <span>1x</span>
+                <span>1.5x</span>
+                <span>2x</span>
               </div>
             </div>
 
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">4. Audio Speaking Speed</label>
-              <select id="userTtsSpeedSelect" onchange="saveUserTtsSpeed(this.value)" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900">
-                <option value="0.65">🐢 0.65x — Slow &amp; Very Clear</option>
-                <option value="0.75" selected>✨ 0.75x — Calm (Recommended)</option>
-                <option value="0.9">🚶 0.90x — Natural Pace</option>
-                <option value="1">⚡ 1.00x — Normal Speed</option>
-              </select>
-            </div>
-
             <p class="text-[10px] text-slate-400 leading-relaxed">
-              <strong>Auto-Match</strong> replies in whatever language you type (including Hinglish). Pick a fixed language above if you always want replies in one language.
+              <strong>Auto-Detect</strong> replies in whatever language you type (including Hinglish). Pick a fixed language above if you always want replies in one language.
             </p>
           </div>
         </div>
@@ -4259,23 +4276,140 @@ function getFirstName(rawName) {
         }
         return `<div class="my-1">${formatted}</div>`;
       }).join("");
-    }// Multi-Voice, Language Preference & Hinglish/Regional-Aware TTS Engine
+    }
+  // Live Google Gemini Model List Auto-Sync (Updates Both User & Owner Global Dropdowns)
+    const FALLBACK_GEMINI_MODELS = [
+      { id: "gemini-4-hydrogen", label: "✨ Gemini 4 Hydrogen (Recommended — Free & Paid)" },
+      { id: "gemini-4-carbon", label: "🚀 Gemini 4 Carbon (Flagship Reasoning — Paid)" },
+      { id: "gemini-4-neon", label: "🔮 Gemini 4 Neon (Fast Pro Reasoning — Paid)" },
+      { id: "gemini-4-argon", label: "🌌 Gemini 4 Argon (Deep Reasoning — Paid)" },
+      { id: "gemini-3.8-flash", label: "💨 Gemini 3.8 Flash (Fast Stable — Free & Paid)" },
+      { id: "gemini-3.6-flash", label: "✨ Gemini 3.6 Flash (Stable)" },
+      { id: "gemini-3.5-flash-lite", label: "⚡ Gemini 3.5 Flash-Lite (Ultra-Fast Low Cost)" }
+    ];
+
+    function getCachedLiveGeminiModels() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("jyotish_live_gemini_models_v1") || "[]");
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      return FALLBACK_GEMINI_MODELS;
+    }
+
+    function populateGeminiModelDropdowns(modelsList = null) {
+      const list = (Array.isArray(modelsList) && modelsList.length > 0) ? modelsList : getCachedLiveGeminiModels();
+      const userSaved = localStorage.getItem("jyotish_preferred_model_v1") || window.MONETIZATION_CONFIG?.defaultGeminiModel || list[0].id;
+      const ownerSaved = window.MONETIZATION_CONFIG?.defaultGeminiModel || list[0].id;
+
+      const fillSelect = (selId, desiredVal) => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        const optionsHtml = list.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.label)}</option>`).join("");
+        sel.innerHTML = optionsHtml;
+        if (!list.some(m => m.id === desiredVal) && desiredVal) {
+          const extra = document.createElement("option");
+          extra.value = desiredVal;
+          extra.textContent = desiredVal;
+          sel.appendChild(extra);
+        }
+        sel.value = desiredVal || list[0].id;
+      };
+
+      fillSelect("userGeminiModelSelect", userSaved);
+      fillSelect("ownerDefaultModelSelect", ownerSaved);
+    }
+
+    async function refreshLiveGeminiModelsFromApi(showToast = false) {
+      populateGeminiModelDropdowns();
+      const apiKey = (typeof getActiveJyotishGeminiKey === "function" ? getActiveJyotishGeminiKey() : activeSessionKey) || "";
+      if (!apiKey) {
+        if (showToast) showStatusToast("🔑 Link your Gemini API key first to load live models.");
+        return;
+      }
+      const hintEl = document.getElementById("liveGeminiModelsHint");
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`);
+        if (!res.ok) throw new Error("Could not fetch live Gemini models");
+        const data = await res.json();
+        const raw = Array.isArray(data?.models) ? data.models : [];
+
+        const liveModels = raw
+          .filter(m => {
+            const id = String(m?.name || "").replace(/^models\//, "");
+            const methods = Array.isArray(m?.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+            if (!methods.includes("generateContent")) return false;
+            if (!/^gemini-/i.test(id)) return false;
+            if (/(tts|live|image|transcribe|omni|embedding|robotics|nano-banana|aqa|audio|computer-use|vision|exp-0|1\.0|1\.5|2\.0)/i.test(id)) return false;
+            return true;
+          })
+          .map(m => {
+            const id = String(m.name).replace(/^models\//, "");
+            const niceName = (m.displayName || id).trim();
+            return { id, label: `${niceName} (${id})` };
+          })
+          .sort((a, b) => {
+            const rank = (id) => {
+              if (/^gemini-4-hydrogen/i.test(id)) return 100;
+              if (/^gemini-4-carbon/i.test(id)) return 95;
+              if (/^gemini-4-neon/i.test(id)) return 90;
+              if (/^gemini-4-argon/i.test(id)) return 85;
+              if (/^gemini-4/i.test(id)) return 80;
+              const match = id.match(/^gemini-(\d+(?:\.\d+)?)/i);
+              return match ? parseFloat(match[1]) * 10 : 1;
+            };
+            return rank(b.id) - rank(a.id) || a.id.localeCompare(b.id);
+          });
+
+        if (liveModels.length > 0) {
+          localStorage.setItem("jyotish_live_gemini_models_v1", JSON.stringify(liveModels));
+          populateGeminiModelDropdowns(liveModels);
+          if (hintEl) hintEl.textContent = `✅ Synced ${liveModels.length} live models directly from Google Gemini.`;
+          if (showToast) showStatusToast(`✅ Loaded ${liveModels.length} live Google Gemini models!`);
+        }
+      } catch (err) {
+        if (showToast) showStatusToast("⚠️ Using latest built-in Gemini models (offline/key check).");
+      }
+    }
+
+    // Multi-Voice, Language Preference & Hinglish/Regional-Aware TTS Engine
     let activeTtsBtn = null;
     let activeTtsToken = 0;
+    let lastVoiceClickId = "";
+    let lastVoiceClickMs = 0;
+    let testingVoiceId = "";
+
+    function formatSpeedLabel(val) {
+      const n = Math.min(2, Math.max(0.25, parseFloat(val) || 0.75));
+      return `${parseFloat(n.toFixed(2))}x`;
+    }
 
     function getAstroTtsSpeed() {
       const saved = parseFloat(localStorage.getItem("jyotish_tts_speed_v1"));
-      return Number.isFinite(saved) ? saved : 0.75;
+      return Number.isFinite(saved) ? Math.min(2, Math.max(0.25, saved)) : 0.75;
     }
 
-    function saveUserTtsSpeed(speedVal) {
-      const num = parseFloat(speedVal);
+    function saveUserTtsSpeed(speedVal, announce = true) {
+      const num = Math.min(2, Math.max(0.25, parseFloat(speedVal)));
       if (!Number.isFinite(num)) return;
-      localStorage.setItem("jyotish_tts_speed_v1", String(num));
-      const sel = document.getElementById("userTtsSpeedSelect");
-      if (sel) sel.value = String(num);
-      stopAstroAudioReadout();
-      showStatusToast(`🔊 Audio speed set to ${num}x`);
+      const cleanNum = parseFloat(num.toFixed(2));
+      const label = formatSpeedLabel(cleanNum);
+      localStorage.setItem("jyotish_tts_speed_v1", String(cleanNum));
+
+      ["userTtsSpeedSlider", "chatTtsSpeedSlider"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = String(cleanNum);
+      });
+      ["settingsTtsSpeedValue", "chatTtsSpeedValue"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = label;
+      });
+      document.querySelectorAll(".astro-bubble-speed-badge").forEach(btn => {
+        btn.textContent = label;
+      });
+      if (announce) {
+        stopAstroAudioReadout();
+        showStatusToast(`🔊 Audio speed set to ${label}`);
+      }
     }
 
     function getPreferredChatLanguage() {
@@ -4297,12 +4431,9 @@ function getFirstName(rawName) {
       if (langSel && Array.from(langSel.options).some(o => o.value === savedLang)) {
         langSel.value = savedLang;
       }
-      const speedSel = document.getElementById("userTtsSpeedSelect");
-      const savedSpeed = String(getAstroTtsSpeed());
-      if (speedSel && Array.from(speedSel.options).some(o => o.value === savedSpeed)) {
-        speedSel.value = savedSpeed;
-      }
+      saveUserTtsSpeed(getAstroTtsSpeed(), false);
       syncAstroModeToggleUI();
+      populateGeminiModelDropdowns();
     }
 
     function getPreferredVoiceId() {
@@ -4311,18 +4442,65 @@ function getFirstName(rawName) {
 
     function saveUserPreferredVoice(voiceId) {
       const cleanId = (voiceId || "AUTO_SMART").trim();
+      testingVoiceId = "";
       localStorage.setItem("jyotish_tts_voice_v1", cleanId);
-      ["userTtsVoiceSelect", "chatVoiceQuickSelect"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && Array.from(el.options).some(o => o.value === cleanId)) {
-          el.value = cleanId;
-        }
-      });
+      const quickSel = document.getElementById("chatVoiceQuickSelect");
+      if (quickSel && Array.from(quickSel.options).some(o => o.value === cleanId)) {
+        quickSel.value = cleanId;
+      }
       stopAstroAudioReadout();
-      const label = document.getElementById("chatVoiceQuickSelect")?.selectedOptions?.[0]?.textContent || cleanId;
-      showStatusToast(`🎙️ Voice set to ${label}`);
+      populateTtsVoiceSelectors();
+      const label = quickSel?.selectedOptions?.[0]?.textContent || cleanId;
+      showStatusToast(`✅ Voice selected: ${label}`);
     }
 
+    function handleVoiceModelRowClick(voiceId) {
+      const now = Date.now();
+      if (lastVoiceClickId === voiceId && (now - lastVoiceClickMs) < 480) {
+        // Double click / double tap -> Select this voice model
+        lastVoiceClickId = "";
+        lastVoiceClickMs = 0;
+        saveUserPreferredVoice(voiceId);
+      } else {
+        // Single click / tap -> Test (preview) this voice model
+        lastVoiceClickId = voiceId;
+        lastVoiceClickMs = now;
+        previewVoiceModelById(voiceId);
+      }
+    }
+
+    function previewVoiceModelById(voiceId) {
+      if (!("speechSynthesis" in window)) {
+        showStatusToast("⚠️ Audio playback is not supported in this browser.");
+        return;
+      }
+      stopAstroAudioReadout();
+      testingVoiceId = voiceId;
+      populateTtsVoiceSelectors();
+      const langPref = getPreferredChatLanguage();
+      const useHindiSample = voiceId === "AUTO_INDIAN" || /hi-IN/i.test(voiceId) || /hinglish|hindi/i.test(langPref);
+      const sampleText = useHindiSample
+        ? "Namaste! Aapka chart ready hai. Aap English ya Hinglish mein koi bhi sawaal pooch sakte hain."
+        : "Hello! Your personal Dr. Astro voice is ready. Double click this voice to select it.";
+      const utter = new SpeechSynthesisUtterance(sampleText);
+      const voice = pickBestVoiceForText(sampleText, voiceId);
+      if (voice) utter.voice = voice;
+      utter.lang = voice?.lang || "en-IN";
+      utter.rate = getAstroTtsSpeed();
+      utter.onend = () => {
+        if (testingVoiceId === voiceId) {
+          testingVoiceId = "";
+          populateTtsVoiceSelectors();
+        }
+      };
+      utter.onerror = () => {
+        if (testingVoiceId === voiceId) {
+          testingVoiceId = "";
+          populateTtsVoiceSelectors();
+        }
+      };
+      window.speechSynthesis.speak(utter);
+    }
     function detectTextSpeechProfile(text) {
       const s = String(text || "");
       // Native Indic scripts
@@ -4442,17 +4620,38 @@ function getFirstName(rawName) {
         return `<optgroup label="Smart Presets">${presetHtml}</optgroup><optgroup label="Device Voices">${deviceHtml}</optgroup>`;
       };
 
-      const html = buildOptionsHtml();
-      ["userTtsVoiceSelect", "chatVoiceQuickSelect"].forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
-        sel.innerHTML = html;
-        if (Array.from(sel.options).some(o => o.value === savedPref)) {
-          sel.value = savedPref;
-        } else {
-          sel.value = "AUTO_SMART";
-        }
-      });
+ const html = buildOptionsHtml();
+      const quickSel = document.getElementById("chatVoiceQuickSelect");
+      if (quickSel) {
+        quickSel.innerHTML = html;
+        quickSel.value = Array.from(quickSel.options).some(o => o.value === savedPref) ? savedPref : "AUTO_SMART";
+      }
+
+      const listBox = document.getElementById("userTtsVoiceList");
+      if (listBox) {
+        const allItems = [
+          ...presets,
+          ...filteredVoices.map(v => ({
+            value: "VOICE::" + (v.voiceURI || v.name),
+            label: `${v.name.replace(/Microsoft |Google |Online \(Natural\) /gi, "").trim()} (${v.lang})`
+          }))
+        ];
+        listBox.innerHTML = allItems.map(item => {
+          const isSelected = item.value === savedPref;
+          const isTesting = item.value === testingVoiceId;
+          const safeVal = escapeHtml(item.value).replace(/'/g, "\\'");
+          return `<button type="button" onclick="handleVoiceModelRowClick('${safeVal}')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] flex items-center justify-between gap-2 transition-colors ${
+            isSelected
+              ? "bg-blue-600 text-white font-bold"
+              : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium"
+          }">
+            <span class="truncate">${escapeHtml(item.label)}</span>
+            <span class="text-[10px] shrink-0 font-clinical-mono">${
+              isTesting ? "🔊 Testing..." : (isSelected ? "✓ Selected" : "🔊 Test")
+            }</span>
+          </button>`;
+        }).join("");
+      }
     }
 
     if ("speechSynthesis" in window) {
@@ -4579,20 +4778,18 @@ const myToken = ++activeTtsToken;
         const audioControls = document.createElement("div");
         audioControls.className = "flex items-center gap-1.5 shrink-0";
 
-        const speedBtn = document.createElement("button");
+     const speedBtn = document.createElement("button");
         speedBtn.type = "button";
-        speedBtn.className = "text-[10px] font-clinical-mono font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 px-1.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700";
+        speedBtn.className = "astro-bubble-speed-badge text-[10px] font-clinical-mono font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 px-1.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700";
         speedBtn.title = "Change audio pace";
-        speedBtn.textContent = `${getAstroTtsSpeed()}x`;
+        speedBtn.textContent = formatSpeedLabel(getAstroTtsSpeed());
         speedBtn.onclick = () => {
-          const steps = [0.65, 0.75, 0.9, 1.0];
+          const steps = [0.5, 0.75, 1, 1.25, 1.5, 2];
           const cur = getAstroTtsSpeed();
-          const next = steps[(steps.indexOf(cur) + 1) % steps.length];
-          localStorage.setItem("jyotish_tts_speed_v1", String(next));
-          speedBtn.textContent = `${next}x`;
-          showStatusToast(`🔊 Audio speed set to ${next}x`);
+          const next = steps.find(s => s > cur + 0.01) || steps[0];
+          saveUserTtsSpeed(next, true);
         };
-
+           
         const listenBtn = document.createElement("button");
         listenBtn.type = "button";
         listenBtn.className = "text-[11px] font-semibold text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700 px-2.5 py-0.5 rounded-full border border-blue-200 dark:border-slate-600 transition-colors";
@@ -5232,11 +5429,15 @@ let isAuthOrExternalActionActive = false;
         renderDeviceAccountMatchers();
       }
     }
-   function toggleSettingsModal() {
+function toggleSettingsModal() {
       injectPrivacySettingsUI();
       syncLanguageAndSpeedSelectors();
       populateTtsVoiceSelectors();
-      document.getElementById('settingsModal').classList.toggle('hidden');
+      const modal = document.getElementById('settingsModal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        refreshLiveGeminiModelsFromApi(false);
+      }
     }
        
     function toggleGeminiModal() { document.getElementById('geminiModal').classList.toggle('hidden'); }
@@ -6216,11 +6417,11 @@ async function handleMedicoLogout() {
      </div>
 
      <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5 text-xs">
-       <div>
+<div>
          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Active Monetization Mode</label>
          <select id="ownerBillingModeSelect" class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 font-semibold">
-           <option value="OPTION_3_WEB_COMPANION" ${cfg.activeMode === "OPTION_3_WEB_COMPANION" ? "selected" : ""}>Option 3: Zero-Commission Web Checkout + Free Companion App</option>
-           <option value="OPTION_1_PLAY_BILLING" ${cfg.activeMode === "OPTION_1_PLAY_BILLING" ? "selected" : ""}>Option 1: Google Play Billing (Native UPI / AutoPay)</option>
+           <option value="OPTION_3_WEB_COMPANION" ${cfg.activeMode === "OPTION_3_WEB_COMPANION" ? "selected" : ""}>Razorpay + Cloudflare</option>
+           <option value="OPTION_1_PLAY_BILLING" ${cfg.activeMode === "OPTION_1_PLAY_BILLING" ? "selected" : ""}>Google Play</option>
          </select>
        </div>
        <div class="grid grid-cols-2 gap-2">
@@ -6234,22 +6435,19 @@ async function handleMedicoLogout() {
          </div>
        </div>
        <div>
-         <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Merchant UPI ID (Option 3 QR &amp; Deep Links)</label>
-         <input id="ownerMerchantUpiInput" type="text" value="${cfg.merchantUpiId}" class="w-full border rounded-xl px-2.5 py-1.5 text-xs font-clinical-mono bg-white dark:bg-slate-900" />
+         <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Merchant UPI ID (Leave Blank When Using Razorpay)</label>
+         <input id="ownerMerchantUpiInput" type="text" value="${cfg.merchantUpiId}" placeholder="Leave blank when using Razorpay" class="w-full border rounded-xl px-2.5 py-1.5 text-xs font-clinical-mono bg-white dark:bg-slate-900" />
        </div>
        <div>
-         <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Razorpay / Cashfree Payment Page URL</label>
-         <input id="ownerGatewayUrlInput" type="url" value="${cfg.webGatewayPaymentUrl || ""}" placeholder="https://rzp.io/l/dr-astro-11" class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900" />
+         <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Razorpay Payment Page URL</label>
+         <input id="ownerGatewayUrlInput" type="url" value="${cfg.webGatewayPaymentUrl || ""}" placeholder="https://rzp.io/rzp/..." class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900" />
        </div>
- <div>
-         <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Global Default Gemini Model (For All Users)</label>
-         <select id="ownerDefaultModelSelect" class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 font-semibold">
-           <option value="gemini-4-hydrogen" ${(cfg.defaultGeminiModel || "gemini-4-hydrogen") === "gemini-4-hydrogen" ? "selected" : ""}>gemini-4-hydrogen (Free + Paid Default)</option>
-           <option value="gemini-4-carbon" ${cfg.defaultGeminiModel === "gemini-4-carbon" ? "selected" : ""}>gemini-4-carbon (Flagship Pro — Paid Keys)</option>
-           <option value="gemini-4-neon" ${cfg.defaultGeminiModel === "gemini-4-neon" ? "selected" : ""}>gemini-4-neon (Fast Pro — Paid Keys)</option>
-       <option value="gemini-3.5-flash-lite" ${cfg.defaultGeminiModel === "gemini-3.5-flash-lite" ? "selected" : ""}>gemini-3.5-flash-lite (Ultra-Fast Fallback)</option>
-           <option value="gemini-3.8-flash" ${cfg.defaultGeminiModel === "gemini-3.8-flash" ? "selected" : ""}>gemini-3.8-flash (Fallback)</option>
-         </select>
+       <div>
+         <div class="flex items-center justify-between gap-2 mb-1">
+           <label class="block text-[10px] font-bold uppercase text-slate-400">Global Default Gemini Model (For All Users)</label>
+           <button type="button" onclick="refreshLiveGeminiModelsFromApi(true)" class="text-[10px] font-bold text-blue-500 hover:underline">🔄 Sync</button>
+         </div>
+         <select id="ownerDefaultModelSelect" class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 font-semibold"></select>
        </div>
        <div>
          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Play Store Subscription SKU (For Future Option 1)</label>
@@ -6272,7 +6470,8 @@ async function handleMedicoLogout() {
        </div>
      </div>
    `;
-   settingsContainer.appendChild(box);
+settingsContainer.appendChild(box);
+   populateGeminiModelDropdowns();
  }
 
  async function saveOwnerMonetizationConfig() {
