@@ -838,9 +838,35 @@
       border-color: #e11d48 !important;
       box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.35) !important;
     }
-    body.public-landing-active > #geminiHelpSidebar,
+body.public-landing-active > #geminiHelpSidebar,
     body.public-landing-active > #astroTutorialModal {
       display: none !important;
+    }
+
+    /* Missing Pre-Compiled Utility Fixes & Balanced Input Data Layout */
+    #astroTutorialModal { z-index: 95; }
+    #tutorialStepBody { min-height: 175px; }
+    .h-56 { height: 14rem; }
+    .palm-guide-flex {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .input-uploads-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+    @media (min-width: 640px) {
+      .sm\:col-span-3 { grid-column: span 3 / span 3; }
+      .sm\:flex-row,
+      .palm-guide-flex { flex-direction: row; align-items: center; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .input-uploads-grid { grid-template-columns: 1.15fr 0.85fr; }
     }
   </style>
 </head>
@@ -1868,19 +1894,19 @@
           <strong id="outKunda">--</strong>
         </div>
 
-        <!-- Optional Uploads Section (Palm Photo, Kundali File & Specific Question) -->
+<!-- Optional Uploads Section (Palm Photo, Kundali File & Specific Question) -->
         <div class="border-t border-slate-200 dark:border-slate-700 pt-4 space-y-4">
-          <!-- Both-Palms Photo Guide & Sample Pose Diagram -->
-          <div id="palmLockWarningBox" class="bg-amber-50 border border-amber-300 text-amber-950 p-3.5 rounded-2xl text-xs space-y-2">
+          <!-- Compact Guide Banner With Side-by-Side Sample Pose -->
+          <div id="palmLockWarningBox" class="bg-amber-50 border border-amber-300 text-amber-950 p-3.5 rounded-2xl text-xs space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-extrabold text-amber-900">🙌 Both-Palms Photo &amp; Kundali Upload (Optional — You Can Skip &amp; Continue)</span>
+              <span class="font-extrabold text-amber-900">🙌 Optional Uploads — Palm Photo &amp; Kundali (Skip If Not Ready)</span>
               <span id="palmLockStatusBadge" class="text-[10px] bg-blue-600/15 text-blue-800 border border-blue-400/40 px-2.5 py-0.5 rounded-full font-clinical-mono font-bold shrink-0">
                 🔓 Editable Until Saved
               </span>
             </div>
-            <div class="flex flex-col sm:flex-row items-center gap-3">
-              <div class="bg-white dark:bg-slate-900 border border-amber-300 rounded-xl p-2 shrink-0 text-center" style="width: 156px;">
-                <svg viewBox="0 0 180 96" class="w-full" style="height: 76px;" aria-label="Example showing both open palms side-by-side facing up">
+            <div class="palm-guide-flex">
+              <div class="bg-white dark:bg-slate-900 border border-amber-300 rounded-xl p-2 shrink-0 text-center" style="width: 152px;">
+                <svg viewBox="0 0 180 96" class="w-full" style="height: 72px;" aria-label="Example showing both open palms side-by-side facing up">
                   <rect x="2" y="2" width="176" height="92" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
                   <g fill="#fde68a" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 46 L22 25 C22 22 27 22 27 25 L27 42 L31 18 C31 14 37 14 37 18 L37 40 L41 14 C41 10 47 10 47 14 L47 40 L51 19 C51 15 57 15 57 19 L57 44 L65 36 C68 33 72 37 69 41 L58 57 C57 68 50 74 39 74 C28 74 22 66 22 54 Z"/>
@@ -1896,18 +1922,19 @@
                 <div class="text-[9px] font-bold text-amber-800 dark:text-amber-300 mt-0.5">Sample Pose (1 Photo)</div>
               </div>
               <p class="text-[11px] leading-relaxed flex-1">
-                <strong>Want Palm Analysis too?</strong> Take <strong>1 clear photo</strong> with <strong>both hands side-by-side and both palms facing upward</strong> in bright light, then upload it from your Gallery below. <strong>Don't have a photo ready?</strong> No problem—Palm Photo and Kundali PDF are completely optional, so you can skip them and continue with Birth Details alone.
+                <strong>Want Palm Analysis too?</strong> Take <strong>1 clear photo</strong> with <strong>both hands side-by-side and palms facing upward</strong> in bright light, then upload it below. <strong>Don't have a photo ready?</strong> Both Palm Photo and Kundali PDF are completely optional—you can skip them and continue with Birth Details alone.
               </p>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-            <!-- Left 6 Cols: Gallery-Only Palm Photo Upload & Preview -->
-            <div class="lg:col-span-6 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3 text-center">
-              <div class="flex items-center justify-between gap-2 text-xs">
+          <!-- Balanced 2-Column Upload Area (Stacks Cleanly on Mobile) -->
+          <div class="input-uploads-grid">
+            <!-- Left Card: Both-Palms Photo Upload & Preview -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-3 text-center">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span class="font-bold text-amber-700 dark:text-amber-400">🙌 Both Palms Photo (Optional)</span>
-                <select id="palmHandType" class="border rounded-lg px-2 py-1 text-[11px] bg-white max-w-[195px]">
-                  <option value="Both Palms Side-by-Side Facing Up (Left & Right Together)">Both Palms Together (Standard)</option>
+                <select id="palmHandType" class="border rounded-lg px-2.5 py-1 text-[11px] bg-white">
+                  <option value="Both Palms Side-by-Side Facing Up (Left & Right Together)">Both Palms Together</option>
                   <option value="Right Palm (Active Karmic Hand)">Right Palm Only</option>
                   <option value="Left Palm (Inherited Prarabdha Hand)">Left Palm Only</option>
                 </select>
@@ -1915,27 +1942,27 @@
               <div id="palmPreviewBox" class="relative w-full h-56 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white flex flex-col items-center justify-center overflow-hidden">
                 <img id="palmPreviewImg" src="" alt="Both Palms Preview" class="hidden w-full h-full object-contain" />
                 <div id="palmPlaceholderText" class="p-4 text-xs text-slate-500 space-y-1">
-                  <div class="text-3xl">🙌</div>
+                  <div class="text-3xl">🖼️</div>
                   <div class="font-semibold text-slate-700 dark:text-slate-200">Upload 1 gallery photo of both palms facing up</div>
                   <div class="text-[11px] text-slate-400">Optional — AI scans all lines &amp; mounts automatically</div>
                 </div>
               </div>
               <div class="flex flex-wrap justify-center gap-2">
                 <label id="palmUploadLabel" class="chrome-pill-btn cursor-pointer bg-blue-600 hover:bg-blue-500 text-white text-xs px-4 py-2 shadow">
-                  <span>🖼️ Upload From Gallery / Files</span>
+                  <span>🖼️ Upload Palm Photo</span>
                   <input id="palmFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="handlePalmImageUpload(this)" class="hidden" />
                 </label>
                 <button type="button" id="palmClearBtn" onclick="clearPalmImage()" class="chrome-pill-btn bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs px-3 py-2 border border-slate-300 dark:border-slate-700">Clear</button>
               </div>
             </div>
 
-            <!-- Right 6 Cols: Optional Kundali Upload + Optional Specific Question -->
-            <div class="lg:col-span-6 space-y-3 text-xs">
-              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+            <!-- Right Column: Optional Kundali File + Optional Specific Question -->
+            <div class="flex flex-col justify-between gap-3 text-xs">
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3 flex-1 flex flex-col justify-between">
                 <div class="space-y-1">
-                  <div class="font-bold text-slate-800 dark:text-white text-sm">📄 Upload Existing Kundali (Optional — PDF or JPEG)</div>
+                  <div class="font-bold text-slate-800 dark:text-white text-sm">📄 Upload Existing Kundali (Optional)</div>
                   <div id="kundaliFileStatusText" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Have a Kundali PDF or photo already? Upload it here so Dr. Astro can cross-check it, or skip if you don't have one.
+                    Have a Kundali PDF or photo already? Upload it so Dr. Astro can cross-check it, or skip if you don't have one.
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -1950,12 +1977,12 @@
               </div>
 
               <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
-                <div class="flex justify-between items-center">
+                <div class="flex justify-between items-center gap-2">
                   <label class="block text-xs font-bold text-slate-800 dark:text-white">💬 Main Question / Focus (Optional)</label>
-                  <button type="button" onclick="startDictation('palmCustomQuestion')" class="chrome-pill-btn text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-0.5 border border-blue-200">🎤 Dictate</button>
+                  <button type="button" onclick="startDictation('palmCustomQuestion')" class="chrome-pill-btn text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-0.5 border border-blue-200 shrink-0">🎤 Dictate</button>
                 </div>
                 <input id="palmCustomQuestion" type="text" placeholder="e.g., Career timing, marriage, wealth, next 12 months..." class="w-full border rounded-xl p-2.5 text-xs bg-white" />
-                <p class="text-[10px] text-slate-400">You can also skip this and ask unlimited questions directly inside AI Chat.</p>
+                <p class="text-[10px] text-slate-400">Skip if you prefer asking directly inside AI Chat.</p>
               </div>
             </div>
           </div>
