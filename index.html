@@ -12,8 +12,8 @@
   <meta name="google-site-verification" content="I0785uVeIRkrW6Ue63YVX0HmrvEGWhRWJCt3I32gG9Q" />
 
 <!-- 1.2 SEO Title, Rich Meta Tags, Open Graph, Favicon & Dynamic Canonical -->
-  <title>Dr. Astro — Vedic Kundali, Sudarshan Chakra &amp; AI Palm Reading | Jyotish &amp; Samudrika AI</title>
-  <meta name="description" content="Vedic Astrology (Jyotish) Kundali &amp; Samudrika Shastra AI Palm Analyzer by Dr. Danny. Calculate D-1 Rasi, D-9 Navamsa, Shadvarga, Sudarshan Chakra, Jaimini Arudha Padas, Ayurdaya &amp; Vimshottari Dasa." />
+  <title>Dr. Astro — Vedic Kundali, Sudarshan Chakra &amp; AI Palm Reading</title>
+  <meta name="description" content="Dr. Astro — Personal Vedic Horoscope (Kundali), Sudarshan Chakra &amp; AI Palm Reading Portal. Calculate D-1 Rasi, D-9 Navamsa, Shadvarga, Jaimini Arudha Padas, Ayurdaya &amp; Vimshottari Dasa." />
   <meta name="keywords" content="Dr. Astro, Dr. Danny Jyotish, Jyotish AI, Samudrika Shastra palm reading AI, free Vedic Kundali calculator, Sudarshan Chakra online, Jaimini Arudha Lagna Upapada calculator, Vimshottari Dasa Bhukti, Shadvarga calculator, danny-code-2029" />
   <meta name="author" content="Dr. Danny" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -54,15 +54,15 @@
         "@type": "WebSite",
         "@id": "https://danny-code-2029.github.io/Dr.-Astro/#website",
         "url": "https://danny-code-2029.github.io/Dr.-Astro/",
-        "name": "Dr. Astro",
-        "alternateName": ["Jyotish & Samudrika AI", "Dr. Danny Jyotish"],
+"name": "Dr. Astro",
+        "alternateName": ["Dr. Astro Portal", "Dr. Astro AI"],
         "inLanguage": "en-IN"
       },
       {
         "@type": "WebApplication",
         "@id": "https://danny-code-2029.github.io/Dr.-Astro/#app",
-        "name": "Dr. Astro — Jyotish & Samudrika AI",
-        "url": "https://danny-code-2029.github.io/Dr.-Astro/",
+        "name": "Dr. Astro",
+       "url": "https://danny-code-2029.github.io/Dr.-Astro/",
         "applicationCategory": "ReferenceApplication",
         "operatingSystem": "Web, Android, iOS, Windows, macOS",
         "browserRequirements": "Requires JavaScript",
@@ -92,8 +92,8 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What calculations does Dr. Astro (Jyotish & Samudrika AI) perform?",
-            "acceptedAnswer": {
+"name": "What calculations does Dr. Astro perform?",
+       "acceptedAnswer": {
               "@type": "Answer",
               "text": "Dr. Astro computes Local Mean Time (LMT), Suryodayadi Ishtakala Ghatis, Lahiri and B.V. Raman Ayanamsa, Nirayana planetary longitudes, Shadvarga divisional lords (D-1, D-2, D-3, D-9, D-12, D-30), South and North Indian Kundali charts, 3-ring Sudarshan Chakra, Jaimini Arudha Padas (AL, UL, A7, A5), 8 Chara Karakas, Argala, Ayurdaya longevity pairs, and 120-year Vimshottari Mahadasa and Bhukti periods."
             }
@@ -226,13 +226,15 @@
       box-sizing: border-box;
       background-color: #1e293b;
     }
-    .chrome-pill-btn {
+.chrome-pill-btn {
       border-radius: 9999px;
       font-weight: 600;
       transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-      display: inline-flex;
       align-items: center;
       gap: 0.4rem;
+    }
+    .chrome-pill-btn:not(.hidden) {
+      display: inline-flex;
     }
     .chrome-pill-btn:active {
       transform: scale(0.97);
@@ -810,10 +812,35 @@
     #astroChatMessages::-webkit-scrollbar {
       width: 5px;
     }
-    #astroChatSidebarList::-webkit-scrollbar-thumb,
+#astroChatSidebarList::-webkit-scrollbar-thumb,
     #astroChatMessages::-webkit-scrollbar-thumb {
       background: rgba(148, 163, 184, 0.4);
       border-radius: 9999px;
+    }
+
+    /* Gmail-Style Right Gemini Help Sidebar */
+    #geminiHelpSidebar {
+      position: fixed;
+      top: 56px;
+      right: 0;
+      bottom: 0;
+      width: 340px;
+      max-width: 100vw;
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -10px 0 30px rgba(2, 6, 23, 0.35);
+    }
+    #geminiHelpSidebar.help-open {
+      transform: translateX(0);
+    }
+    .field-missing-error {
+      border-color: #e11d48 !important;
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.35) !important;
+    }
+    body.public-landing-active > #geminiHelpSidebar,
+    body.public-landing-active > #astroTutorialModal {
+      display: none !important;
     }
   </style>
 </head>
@@ -1347,13 +1374,13 @@
           </svg>
         </button>
         <img src="./logo.png" alt="Dr. Astro" class="w-8 h-8 rounded-full object-cover border border-slate-700 bg-slate-900 shrink-0" />
-        <div>
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">Jyotish &amp; Samudrika AI</h1>
-          <p class="text-[10px] text-slate-400 hidden sm:block">Protected 1-Device Vedic Horoscope &amp; AI Palm Portal</p>
+       <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">Dr. Astro</h1>
+          <p class="text-[10px] text-slate-400 hidden sm:block">Vedic Horoscope &amp; AI Palm Portal</p>
         </div>
       </div>
 
-<!-- 3.2 Center: Owner Master Volunteer/Horoscope Search Bar (Auto-Hidden for Regular Users) -->
+<!-- 3.2 Center: Universal Website Find Bar (Finds Settings, Audio, Language, Tutorial & Volunteers for Owner) -->
       <div id="headerSearchWrapper" class="relative flex-1 max-w-md">
         <div class="flex items-center bg-slate-800/90 hover:bg-slate-800 focus-within:bg-slate-800 focus-within:ring-2 focus-within:ring-blue-500 rounded-full px-3.5 py-1.5 border border-slate-700 transition-all">
           <svg class="w-4 h-4 text-slate-400 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1365,9 +1392,8 @@
             oninput="handleCaseSearch(this.value)"
             onfocus="handleCaseSearch(this.value)"
             onkeydown="if(event.key==='Enter'){ event.preventDefault(); selectFirstMatchedCaseFromSearch(); }"
-            placeholder="Search volunteer / saved horoscope by name..."
-            class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none"
-          />
+            placeholder="Find: settings, audio, language, tutorial..."
+            class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none"/>
           <button id="clearSearchBtn" onclick="clearCaseSearch()" class="hidden text-slate-400 hover:text-white text-xs ml-1">&times;</button>
         </div>
 
@@ -1375,8 +1401,11 @@
         <div id="searchResultsDropdown" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden z-50 max-h-72 overflow-y-auto"></div>
       </div>
 
-<!-- 3.3 Extreme Right: Owner +New Volunteer + Save Action + Profile Avatar -->
+<!-- 3.3 Extreme Right: Exit User Preview Pill, Owner Buttons, Gmail-Style Gemini Star & Profile Avatar -->
       <div class="flex items-center gap-2 shrink-0 relative">
+        <button id="headerExitUserPreviewBtn" onclick="toggleOwnerUserPreviewMode()" class="hidden chrome-pill-btn text-[11px] bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 shadow" title="Return to Owner Mode">
+          <span>👑</span> <span>Back to Owner</span>
+        </button>
         <button id="headerNewVolunteerBtn" onclick="startNewVolunteerEntry()" class="chrome-pill-btn text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 shadow hidden" title="Start a Clean New Volunteer Chart & Chat">
           <span>＋</span> <span class="hidden sm:inline">New Volunteer</span>
         </button>
@@ -1384,21 +1413,27 @@
           <span>💾</span> <span>Save Chart</span>
         </button>
 
-        <!-- State A (Logged Out): Chrome Pill Sign-In Button -->
-        <button id="headerLoginBtn" onclick="toggleLoginModal()" class="chrome-pill-btn text-xs bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-1.5 shadow">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        <!-- Gmail-Style Small Gemini Star Button (Opens Right-Side Website Guide Sidebar) -->
+        <button id="headerGeminiStarBtn" type="button" onclick="toggleGeminiHelpSidebar()" class="p-2 rounded-full hover:bg-slate-800 active:bg-slate-700 transition-colors focus:outline-none shrink-0" title="Ask Gemini how to use Dr. Astro" aria-label="Ask Gemini how to use Dr. Astro">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="url(#gmailGeminiGrad)">
+            <defs>
+              <linearGradient id="gmailGeminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="50%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z"/>
           </svg>
-          <span>Sign in</span>
         </button>
 
-        <!-- State B (Logged In): Circular Profile Picture with Revolving Colored Beads -->
+        <!-- Circular Profile Picture with Revolving Colored Beads -->
         <button id="headerAvatarBtn" onclick="toggleAccountPopup(event)" class="hidden inline-flex items-center justify-center p-0 leading-none rounded-full focus:outline-none" title="Google Account &amp; Logout">
           <span class="google-avatar-ring">
             <img id="headerAvatarImg" src="" alt="Profile" class="w-8 h-8 google-avatar-inner" />
           </span>
         </button>
-
+           
         <!-- 3.4 Upper-Right Account Popup Window (No Avatar Ring Inside Popup; Centered Red Logout Button with Black Outline) -->
         <div id="accountPopup" class="hidden absolute right-0 top-12 w-72 bg-slate-900 text-white rounded-3xl shadow-2xl border border-slate-700 p-4 z-50">
           <div class="flex justify-between items-center mb-2">
@@ -1411,7 +1446,10 @@
             </div>
             <div id="popupUserName" class="font-bold text-sm">Dr. Medico</div>
             <div id="popupUserMeta" class="text-[11px] text-slate-400 mt-0.5">MBBS • Jyotish</div>
-            <span id="deviceLockBadge" class="mt-2 inline-flex items-center gap-1 text-[10px] bg-emerald-950/90 text-emerald-300 border border-emerald-700/60 px-2.5 py-0.5 rounded-full font-clinical-mono">
+     <span id="popupOwnerBadge" class="hidden mt-2 inline-flex items-center gap-1 text-[10px] bg-amber-500/20 text-amber-300 border border-amber-400/50 px-2.5 py-0.5 rounded-full font-clinical-mono font-bold">
+              👑 Owner (Unlimited Access)
+            </span>
+            <span id="deviceLockBadge" class="mt-1.5 inline-flex items-center gap-1 text-[10px] bg-emerald-950/90 text-emerald-300 border border-emerald-700/60 px-2.5 py-0.5 rounded-full font-clinical-mono">
               🛡️ 1-Device Lock Active
             </span>
             <button onclick="closeAccountPopup(); openProfileModal();" class="mt-2.5 text-xs border border-slate-600 hover:bg-slate-800 text-blue-300 px-4 py-1 rounded-full font-medium transition-colors">
@@ -1419,12 +1457,19 @@
             </button>
           </div>
           <div class="border-t border-slate-800 my-3"></div>
-          <div class="space-y-1.5 text-xs">
+<div class="space-y-1.5 text-xs">
+            <button id="popupRoleSwitchBtn" onclick="closeAccountPopup(); toggleOwnerUserPreviewMode();" class="hidden w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-left text-amber-300 font-bold">
+              <span id="popupRoleSwitchText">👁️ Switch to User Mode</span>
+              <span class="text-[10px]">⇄</span>
+            </button>
+            <button onclick="closeAccountPopup(); openAstroTutorial(0);" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-800 text-left text-slate-200">
+              <span>🎓</span> <span>Website Tutorial</span>
+            </button>
             <button onclick="closeAccountPopup(); toggleLoginModal();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-800 text-left text-slate-200">
               <span>🔑</span> <span>API Vault Key Status</span>
             </button>
             <button onclick="closeAccountPopup(); toggleSettingsModal();" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-800 text-left text-slate-200">
-              <span>⚙️</span> <span>Settings &amp; Allowed Gmails</span>
+              <span>⚙️</span> <span>Settings</span>
             </button>
           </div>
           <div class="pt-3 mt-2 border-t border-slate-800 flex justify-center">
@@ -1479,9 +1524,14 @@
           <span id="sidebarCaseCount" class="text-[11px] bg-blue-600/20 text-blue-400 border border-blue-500/40 px-2.5 py-0.5 rounded-full font-bold font-clinical-mono">0</span>
         </button>
 
-        <button onclick="toggleSidebar(); toggleSettingsModal();" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800/90 text-slate-700 dark:text-slate-200 transition-all">
+<button onclick="toggleSidebar(); toggleSettingsModal();" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800/90 text-slate-700 dark:text-slate-200 transition-all">
           <span class="w-5 h-5 inline-flex items-center justify-center text-base shrink-0">⚙️</span>
           <span>Settings</span>
+        </button>
+
+        <button onclick="toggleSidebar(); openAstroTutorial(0);" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800/90 text-slate-700 dark:text-slate-200 transition-all">
+          <span class="w-5 h-5 inline-flex items-center justify-center text-base shrink-0">🎓</span>
+          <span>Website Tutorial</span>
         </button>
 
         <!-- About Item with Blue Hollow Circle & Blue "i" Icon (Fill = None) -->
@@ -1668,27 +1718,28 @@
         💬 Back to Astro AI Chat
       </button>
     </div>
-    <!-- 5.2 Section 1: Birth & Terrestrial Data -->
+<!-- 5.2 Section 1: Input Data (Birth Details + Palm Photo + Optional Kundali File) -->
     <details open class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <summary class="bg-slate-50 px-4 py-3 font-bold text-slate-800 cursor-pointer flex justify-between items-center border-b">
-        <span>1. Birth &amp; Terrestrial Data</span>
-        <span class="text-xs text-blue-600 font-normal">Tap to collapse/expand</span>
+        <span>1. Input Data</span>
+        <span class="text-xs text-blue-600 font-normal">Birth Details, Palm Photo &amp; Optional Kundali</span>
       </summary>
-<div class="p-4 space-y-4">
+      <div class="p-4 space-y-4">
         <div id="setupProgressBarSec1" class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold no-print">
           <div class="px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ 1. Free Key</div>
           <div class="px-2 py-1 rounded-full bg-blue-600 text-white shadow-xs">2. Your Details</div>
           <div class="px-2 py-1 rounded-full bg-slate-100 text-slate-500 border border-slate-200">3. Unlock Chat</div>
         </div>
-        <!-- Strict Personal Use Notice + 1 Plan = 1 Payment = 1 Data Input Chance Lock -->
+
+        <!-- Strict Personal Use Notice + Pay ₹11 Reset Button (Hidden for Owner) -->
         <div id="annualLockNoticeBar" class="bg-amber-50 border border-amber-300 text-amber-950 p-3.5 rounded-2xl text-xs space-y-2.5">
-             <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="space-y-1 flex-1">
               <div class="font-extrabold text-amber-900 flex items-center gap-1.5">
                 <span>⚠️ 1 Plan = 1 Payment = 1 Data Input Chance (Personal Use Only)</span>
               </div>
               <p class="text-[11px] leading-relaxed">
-                This portal is strictly for <strong>personal use only</strong>. Each ₹11 annual plan gives <strong>exactly 1 data input chance</strong> with <strong>no free resets</strong>. Double-check your Name, DOB, Time &amp; Place before saving—to change details later, you must <strong>pay ₹11 again</strong> for a new input chance or wait for your next annual renewal.
+                This portal is strictly for <strong>personal use only</strong>. Each ₹11 annual plan gives <strong>exactly 1 data input chance</strong> (birth details + palm/Kundali files together) with <strong>no free resets</strong>. Double-check all details before saving—to change details later, you must <strong>pay ₹11 again</strong> for a new input chance or wait for your next annual renewal.
               </p>
             </div>
             <span id="annualLockStatusBadge" class="text-[10px] bg-blue-600/15 text-blue-800 border border-blue-400/40 px-2.5 py-1 rounded-full font-clinical-mono font-bold shrink-0">
@@ -1698,243 +1749,215 @@
 
           <div id="annualLockActionRow" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200/80">
             <span id="annualLockHintText" class="text-[11px] font-medium">
-              Verify Name, DOB, Time &amp; Place carefully—saving uses your 1 input chance for this plan.
+              Verify your Birth Details &amp; Palm Photo carefully before saving.
             </span>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="btnLockAnnualProfile" onclick="switchToOrbitSection(1)" class="chrome-pill-btn bg-blue-600 hover:bg-blue-500 text-white text-xs px-4 py-1.5 shadow">
-                Next: Upload Palm Photo (Optional) &amp; Save ➔
-              </button>
               <button type="button" id="btnPayToResetNow" onclick="triggerMidYearResetPayment()" class="hidden chrome-pill-btn bg-rose-600 hover:bg-rose-500 text-white text-xs px-4 py-1.5 shadow">
                 💳 Pay ₹11 for a New Data Input Chance
               </button>
             </div>
           </div>
         </div>
-     <div class="ask-prompt">
-          <strong>Ganita Siddhanta Rule:</strong> Enter Date, Time, and Place of Birth to compute exact LMT, Suryodayadi Ishtakala Ghatis, Lagna Sphuta, and Shadvargas. If birth time is unknown, switch to <em>Surya Lagna / Prasna Mode</em>.
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Native's Full Name</label>
-          <input id="nativeName" type="text" placeholder="e.g., Aarav Sharma" oninput="refreshAstroChatHeaderContext()" class="w-full border rounded p-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Gender</label>
-            <select id="nativeGender" onchange="computeFullHoroscope()" class="w-full border rounded p-2 text-sm">
-              <option value="Male (Purusha Jataka)">Male (Purusha Jataka)</option>
-              <option value="Female (Stri Jataka)">Female (Stri Jataka)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Date of Birth (DOB)</label>
-            <input id="birthDate" type="date" value="1995-05-15" onchange="computeFullHoroscope()" class="w-full border rounded p-2 text-sm font-clinical-mono" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Time of Birth (Standard Time)</label>
-            <input id="birthTime" type="time" step="1" value="09:00:00" onchange="computeFullHoroscope()" class="w-full border rounded p-2 text-sm font-clinical-mono" />
+<!-- Mandatory Birth Details (* Required Before Continuing) -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class="font-bold text-slate-700 dark:text-slate-200">Birth Details</span>
+            <span class="text-rose-600 dark:text-rose-400 font-semibold"><span class="font-extrabold">*</span> Required fields — fill all to continue</span>
           </div>
 
-  <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold mb-1">Place of Birth (Type City &amp; State — Auto-Selects Coordinates &amp; Timezone)</label>
-            <div class="relative w-full">
-              <input
-                id="birthPlaceName"
-                type="text"
-                value="New Delhi, India"
-                autocomplete="off"
-                onfocus="handleBirthPlaceFocus()"
-                oninput="handleBirthPlaceTyping(this.value)"
-                onkeydown="if(event.key==='Enter'){ event.preventDefault(); selectBestBirthPlaceMatch(); }"
-                placeholder="Type any City, State (e.g., Ambikapur, Chhattisgarh or London, UK)"
-                class="w-full border rounded p-2 text-sm"
-              />
-              <div id="birthPlaceSuggestions" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden z-50 max-h-72 overflow-y-auto"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Native's Full Name <span class="text-rose-600 font-bold">*</span></label>
+              <input id="nativeName" type="text" required placeholder="e.g., Aarav Sharma" oninput="clearFieldMissingError(this); refreshAstroChatHeaderContext();" class="w-full border rounded p-2 text-sm" />
             </div>
-          </div>          <div>
-            <label class="block text-xs font-semibold mb-1">Lat (°N), Lon (°E) &amp; Timezone (Auto)</label>
-            <div class="grid grid-cols-3 gap-1">
-              <input id="birthLat" type="number" step="0.01" value="28.61" oninput="computeFullHoroscope()" class="border rounded p-2 text-xs font-clinical-mono" title="Latitude (+N)" />
-              <input id="birthLon" type="number" step="0.01" value="77.21" oninput="computeFullHoroscope()" class="border rounded p-2 text-xs font-clinical-mono" title="Longitude (+E)" />
-              <select id="birthTzOffset" onchange="selectedBirthIanaTz=''; computeFullHoroscope();" class="border rounded p-1.5 text-[11px] font-clinical-mono" title="Standard Timezone Offset (Auto-selected from City &amp; State)">
-                <option value="-8">PST -8:00</option>
-                <option value="-7">MST/PDT -7:00</option>
-                <option value="-6">CST -6:00</option>
-                <option value="-5">EST -5:00</option>
-                <option value="-4">EDT/AST -4:00</option>
-                <option value="0">UTC/GMT 0:00</option>
-                <option value="1">CET/BST +1:00</option>
-                <option value="2">CEST/EET +2:00</option>
-                <option value="3">MSK/AST +3:00</option>
-                <option value="3.5">IRST +3:30</option>
-                <option value="4">GST +4:00</option>
-                <option value="5">PKT +5:00</option>
-                <option value="5.5" selected>IST +5:30</option>
-                <option value="5.75">NPT +5:45</option>
-                <option value="6">BST +6:00</option>
-                <option value="6.5">MMT +6:30</option>
-                <option value="7">ICT +7:00</option>
-                <option value="8">SGT/CST +8:00</option>
-                <option value="9">JST/KST +9:00</option>
-                <option value="9.5">ACST +9:30</option>
-                <option value="10">AEST +10:00</option>
-                <option value="11">AEDT +11:00</option>
-                <option value="12">NZST +12:00</option>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Gender <span class="text-rose-600 font-bold">*</span></label>
+              <select id="nativeGender" required onchange="clearFieldMissingError(this); computeFullHoroscope();" class="w-full border rounded p-2 text-sm">
+                <option value="">-- Select Gender --</option>
+                <option value="Male (Purusha Jataka)">Male</option>
+                <option value="Female (Stri Jataka)">Female</option>
               </select>
             </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Ayanamsa &amp; Birth Time Mode</label>
-            <div class="grid grid-cols-2 gap-1.5">
-              <select id="ayanamsaMode" onchange="computeFullHoroscope()" class="border rounded p-2 text-xs">
-                <option value="LAHIRI">Chitrapaksha (Lahiri)</option>
-                <option value="RAMAN">Dr. B.V. Raman</option>
-              </select>
-              <select id="timeAccuracyMode" onchange="computeFullHoroscope()" class="border rounded p-2 text-xs">
-                <option value="EXACT">Exact TOB Known</option>
-                <option value="SURYA">TOB Unknown (Surya Lagna)</option>
-                <option value="PRASNA">Prasna (Query Moment)</option>
-              </select>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Date of Birth (DOB) <span class="text-rose-600 font-bold">*</span></label>
+              <input id="birthDate" type="date" required value="" onchange="clearFieldMissingError(this); computeFullHoroscope();" class="w-full border rounded p-2 text-sm font-clinical-mono" />
             </div>
-          </div>
-        </div>
-
-        <!-- Computed Astronomical Telemetry Strip -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs font-clinical-mono">
-          <div><span class="text-slate-500 block text-[10px]">Ayanamsa</span><strong id="outAyanamsa" class="text-amber-600 dark:text-amber-400">--</strong></div>
-          <div><span class="text-slate-500 block text-[10px]">Local Mean Time (LMT)</span><strong id="outLMT" class="text-blue-600 dark:text-blue-300">--</strong></div>
-          <div><span class="text-slate-500 block text-[10px]">Local Sunrise</span><strong id="outSunrise" class="text-emerald-600 dark:text-emerald-300">--</strong></div>
-          <div><span class="text-slate-500 block text-[10px]">Ishtakala (Ghati-Vighati)</span><strong id="outIshtakala" class="text-purple-600 dark:text-purple-300">--</strong></div>
-          <div class="col-span-2 sm:col-span-1"><span class="text-slate-500 block text-[10px]">Vighati Graha &amp; Kunda</span><strong id="outKunda" class="text-rose-600 dark:text-rose-300">--</strong></div>
-        </div>
-      </div>
-    </details>
-
-<!-- 5.3 Section 2: Palm Vision & Samudrika Shastra -->
-    <details class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-      <summary class="bg-slate-50 px-4 py-3 font-bold text-slate-800 cursor-pointer flex justify-between items-center border-b">
-        <span>2. Palm Vision &amp; Samudrika</span>
-        <span class="text-xs text-blue-600 font-normal">Multimodal Palm Scanner &amp; Rekha Checklist</span>
-      </summary>
-      <div class="p-4 space-y-4">
-
-<!-- Uniform Both-Palms Photo Guide, Example Diagram & 1-Year Lock Warning -->
-        <div id="palmLockWarningBox" class="bg-amber-50 border border-amber-300 text-amber-950 p-3.5 rounded-2xl text-xs space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-extrabold text-amber-900">⚠️ Required Photo Format &amp; 1-Year Lock (Upload From Gallery Only)</span>
-            <span id="palmLockStatusBadge" class="text-[10px] bg-blue-600/15 text-blue-800 border border-blue-400/40 px-2.5 py-0.5 rounded-full font-clinical-mono font-bold shrink-0">
-              🔓 Editable Until Saved
-            </span>
-          </div>
-          <div class="flex flex-col sm:flex-row items-center gap-3">
-            <div class="bg-white dark:bg-slate-900 border border-amber-300 rounded-xl p-2 shrink-0 text-center" style="width: 156px;">
-              <svg viewBox="0 0 180 96" class="w-full" style="height: 76px;" aria-label="Example showing both open palms side-by-side facing up">
-                <rect x="2" y="2" width="176" height="92" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
-                <g fill="#fde68a" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 46 L22 25 C22 22 27 22 27 25 L27 42 L31 18 C31 14 37 14 37 18 L37 40 L41 14 C41 10 47 10 47 14 L47 40 L51 19 C51 15 57 15 57 19 L57 44 L65 36 C68 33 72 37 69 41 L58 57 C57 68 50 74 39 74 C28 74 22 66 22 54 Z"/>
-                  <path d="M158 46 L158 25 C158 22 153 22 153 25 L153 42 L149 18 C149 14 143 14 143 18 L143 40 L139 14 C139 10 133 10 133 14 L133 40 L129 19 C129 15 123 15 123 19 L123 44 L115 36 C112 33 108 37 111 41 L122 57 C123 68 130 74 141 74 C152 74 158 66 158 54 Z"/>
-                </g>
-                <g fill="none" stroke="#92400e" stroke-width="1.2" opacity="0.75">
-                  <path d="M28 50 Q42 46 53 49"/><path d="M29 56 Q43 56 52 60"/><path d="M36 53 Q47 61 45 71"/>
-                  <path d="M152 50 Q138 46 127 49"/><path d="M151 56 Q137 56 128 60"/><path d="M144 53 Q133 61 135 71"/>
-                </g>
-                <text x="44" y="88" text-anchor="middle" fill="#78350f" font-size="8.5" font-weight="bold">Left Palm Up</text>
-                <text x="136" y="88" text-anchor="middle" fill="#78350f" font-size="8.5" font-weight="bold">Right Palm Up</text>
-              </svg>
-              <div class="text-[9px] font-bold text-amber-800 dark:text-amber-300 mt-0.5">Sample Pose (1 Photo)</div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Time of Birth <span id="birthTimeReqStar" class="text-rose-600 font-bold">*</span></label>
+              <input id="birthTime" type="time" step="1" required value="" onchange="clearFieldMissingError(this); computeFullHoroscope();" class="w-full border rounded p-2 text-sm font-clinical-mono" />
             </div>
-            <p class="text-[11px] leading-relaxed flex-1">
-              Take <strong>one single clear photo</strong> with <strong>both hands side-by-side and both palms facing upward</strong> (flat, fingers relaxed, bright light) using your phone camera first, then <strong>upload that saved photo from your Gallery / Files</strong> below. Just like your birth details, your uploaded photos/files are <strong>locked for 1 full year once saved</strong> (1 Plan = 1 Payment = 1 Data Input — no free replacements).
-            </p>
-          </div>
-        </div>
-           
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <!-- Left 5 Cols: Gallery-Only Palm Photo Upload & Preview -->
-          <div class="lg:col-span-5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3 text-center">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-bold text-amber-700 dark:text-amber-400">🙌 Both Palms Photo</span>
-              <select id="palmHandType" class="border rounded-lg px-2 py-1 text-[11px] bg-white max-w-[195px]">
-                <option value="Both Palms Side-by-Side Facing Up (Left & Right Together)">Both Palms Together (Standard)</option>
-                <option value="Right Palm (Active Karmic Hand)">Right Palm Only</option>
-                <option value="Left Palm (Inherited Prarabdha Hand)">Left Palm Only</option>
-              </select>
-            </div>
-            <div id="palmPreviewBox" class="relative w-full h-64 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white flex flex-col items-center justify-center overflow-hidden">
-              <img id="palmPreviewImg" src="" alt="Both Palms Preview" class="hidden w-full h-full object-contain" />
-              <div id="palmPlaceholderText" class="p-4 text-xs text-slate-500 space-y-1">
-                <div class="text-3xl">🙌</div>
-                <div class="font-semibold text-slate-700 dark:text-slate-200">Upload 1 gallery photo of both palms facing up</div>
-                <div class="text-[11px] text-slate-400">Hold left &amp; right palms side-by-side in bright light so all lines and mounts are sharp and easy to read</div>
+
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-semibold mb-1">Place of Birth (City &amp; State) <span class="text-rose-600 font-bold">*</span></label>
+              <div class="relative w-full">
+                <input
+                  id="birthPlaceName"
+                  type="text"
+                  required
+                  value=""
+                  autocomplete="off"
+                  onfocus="handleBirthPlaceFocus()"
+                  oninput="clearFieldMissingError(this); handleBirthPlaceTyping(this.value);"
+                  onkeydown="if(event.key==='Enter'){ event.preventDefault(); selectBestBirthPlaceMatch(); }"
+                  placeholder="Type your Birth City &amp; State (e.g., Ambikapur, Chhattisgarh)"
+                  class="w-full border rounded p-2 text-sm"
+                />
+                <div id="birthPlaceSuggestions" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden z-50 max-h-72 overflow-y-auto"></div>
               </div>
             </div>
-            <div class="flex flex-wrap justify-center gap-2">
-              <label id="palmUploadLabel" class="chrome-pill-btn cursor-pointer bg-blue-600 hover:bg-blue-500 text-white text-xs px-4 py-2 shadow">
-                <span>🖼️ Upload From Gallery / Files</span>
-                <input id="palmFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="handlePalmImageUpload(this)" class="hidden" />
-              </label>
-              <button type="button" id="palmClearBtn" onclick="clearPalmImage()" class="chrome-pill-btn bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs px-3 py-2 border border-slate-300 dark:border-slate-700">Clear</button>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Birth Time Accuracy</label>
+              <select id="timeAccuracyMode" onchange="updateBirthTimeRequiredStar(); computeFullHoroscope();" class="w-full border rounded p-2 text-sm">
+                <option value="EXACT">Exact TOB Known</option>
+                <option value="SURYA">TOB Unknown</option>
+                <option value="PRASNA">Query Moment</option>
+              </select>
             </div>
           </div>
-          <!-- Right 7 Cols: Samudrika Shastra Mounts, Lines & Chihna Overrides -->
-          <div class="lg:col-span-7 space-y-3 text-xs">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block font-semibold mb-1">Karatala (Palm Shape &amp; Tattva)</label>
-                <select id="palmElementShape" class="w-full border rounded p-2 bg-white">
-                  <option value="Auto-detect from Palm Photo via Gemini Vision">🤖 Auto-Detect from Photo via AI</option>
-                  <option value="Agni Tattva (Fire Hand: Long palm, shorter fingers, energetic)">Agni Tattva (Fire: Long palm, short fingers)</option>
-                  <option value="Prithvi Tattva (Earth Hand: Square palm, square fingers, practical)">Prithvi Tattva (Earth: Square palm &amp; fingers)</option>
-                  <option value="Vayu Tattva (Air Hand: Square palm, long fingers, intellectual)">Vayu Tattva (Air: Square palm, long fingers)</option>
-                  <option value="Jala Tattva (Water Hand: Long oval palm, long conical fingers, intuitive)">Jala Tattva (Water: Oval palm, long fingers)</option>
+        </div>
+
+        <!-- Hidden Automated Background Fields (Auto-Filled Silently) -->
+        <div class="hidden" aria-hidden="true">
+          <input id="birthLat" type="number" step="0.01" value="28.61" />
+          <input id="birthLon" type="number" step="0.01" value="77.21" />
+          <select id="birthTzOffset">
+            <option value="-8">PST -8:00</option>
+            <option value="-7">MST/PDT -7:00</option>
+            <option value="-6">CST -6:00</option>
+            <option value="-5">EST -5:00</option>
+            <option value="-4">EDT/AST -4:00</option>
+            <option value="0">UTC/GMT 0:00</option>
+            <option value="1">CET/BST +1:00</option>
+            <option value="2">CEST/EET +2:00</option>
+            <option value="3">MSK/AST +3:00</option>
+            <option value="3.5">IRST +3:30</option>
+            <option value="4">GST +4:00</option>
+            <option value="5">PKT +5:00</option>
+            <option value="5.5" selected>IST +5:30</option>
+            <option value="5.75">NPT +5:45</option>
+            <option value="6">BST +6:00</option>
+            <option value="6.5">MMT +6:30</option>
+            <option value="7">ICT +7:00</option>
+            <option value="8">SGT/CST +8:00</option>
+            <option value="9">JST/KST +9:00</option>
+            <option value="9.5">ACST +9:30</option>
+            <option value="10">AEST +10:00</option>
+            <option value="11">AEDT +11:00</option>
+            <option value="12">NZST +12:00</option>
+          </select>
+          <select id="ayanamsaMode">
+            <option value="LAHIRI" selected>Chitrapaksha (Lahiri)</option>
+            <option value="RAMAN">Dr. B.V. Raman</option>
+          </select>
+          <select id="palmElementShape">
+            <option value="Auto-detect from Palm Photo via Gemini Vision" selected>Auto</option>
+          </select>
+          <input id="palmMountsNotes" type="text" value="" />
+          <input type="checkbox" checked class="palm-focus-check" value="Jeevan Rekha (Life Line & Ayurdaya correlation)" />
+          <input type="checkbox" checked class="palm-focus-check" value="Mastishka Rekha (Head Line & Dhimantah Yoga)" />
+          <input type="checkbox" checked class="palm-focus-check" value="Hridaya Rekha (Heart Line & Kalatra/Upapada)" />
+          <input type="checkbox" checked class="palm-focus-check" value="Bhagya Rekha (Fate Line & Dashama Karma)" />
+          <input type="checkbox" checked class="palm-focus-check" value="Surya & Budha Rekha (Fame, Wealth & Vidya)" />
+          <input type="checkbox" checked class="palm-focus-check" value="Matsya, Padma, Chakra, Yava & Shankha Chihnas" />
+          <strong id="outAyanamsa">--</strong>
+          <strong id="outLMT">--</strong>
+          <strong id="outSunrise">--</strong>
+          <strong id="outIshtakala">--</strong>
+          <strong id="outKunda">--</strong>
+        </div>
+
+        <!-- Optional Uploads Section (Palm Photo, Kundali File & Specific Question) -->
+        <div class="border-t border-slate-200 dark:border-slate-700 pt-4 space-y-4">
+          <!-- Both-Palms Photo Guide & Sample Pose Diagram -->
+          <div id="palmLockWarningBox" class="bg-amber-50 border border-amber-300 text-amber-950 p-3.5 rounded-2xl text-xs space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-amber-900">🙌 Both-Palms Photo &amp; Kundali Upload (Optional — You Can Skip &amp; Continue)</span>
+              <span id="palmLockStatusBadge" class="text-[10px] bg-blue-600/15 text-blue-800 border border-blue-400/40 px-2.5 py-0.5 rounded-full font-clinical-mono font-bold shrink-0">
+                🔓 Editable Until Saved
+              </span>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+              <div class="bg-white dark:bg-slate-900 border border-amber-300 rounded-xl p-2 shrink-0 text-center" style="width: 156px;">
+                <svg viewBox="0 0 180 96" class="w-full" style="height: 76px;" aria-label="Example showing both open palms side-by-side facing up">
+                  <rect x="2" y="2" width="176" height="92" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <g fill="#fde68a" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 46 L22 25 C22 22 27 22 27 25 L27 42 L31 18 C31 14 37 14 37 18 L37 40 L41 14 C41 10 47 10 47 14 L47 40 L51 19 C51 15 57 15 57 19 L57 44 L65 36 C68 33 72 37 69 41 L58 57 C57 68 50 74 39 74 C28 74 22 66 22 54 Z"/>
+                    <path d="M158 46 L158 25 C158 22 153 22 153 25 L153 42 L149 18 C149 14 143 14 143 18 L143 40 L139 14 C139 10 133 10 133 14 L133 40 L129 19 C129 15 123 15 123 19 L123 44 L115 36 C112 33 108 37 111 41 L122 57 C123 68 130 74 141 74 C152 74 158 66 158 54 Z"/>
+                  </g>
+                  <g fill="none" stroke="#92400e" stroke-width="1.2" opacity="0.75">
+                    <path d="M28 50 Q42 46 53 49"/><path d="M29 56 Q43 56 52 60"/><path d="M36 53 Q47 61 45 71"/>
+                    <path d="M152 50 Q138 46 127 49"/><path d="M151 56 Q137 56 128 60"/><path d="M144 53 Q133 61 135 71"/>
+                  </g>
+                  <text x="44" y="88" text-anchor="middle" fill="#78350f" font-size="8.5" font-weight="bold">Left Palm Up</text>
+                  <text x="136" y="88" text-anchor="middle" fill="#78350f" font-size="8.5" font-weight="bold">Right Palm Up</text>
+                </svg>
+                <div class="text-[9px] font-bold text-amber-800 dark:text-amber-300 mt-0.5">Sample Pose (1 Photo)</div>
+              </div>
+              <p class="text-[11px] leading-relaxed flex-1">
+                <strong>Want Palm Analysis too?</strong> Take <strong>1 clear photo</strong> with <strong>both hands side-by-side and both palms facing upward</strong> in bright light, then upload it from your Gallery below. <strong>Don't have a photo ready?</strong> No problem—Palm Photo and Kundali PDF are completely optional, so you can skip them and continue with Birth Details alone.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <!-- Left 6 Cols: Gallery-Only Palm Photo Upload & Preview -->
+            <div class="lg:col-span-6 bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-3 text-center">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-amber-700 dark:text-amber-400">🙌 Both Palms Photo (Optional)</span>
+                <select id="palmHandType" class="border rounded-lg px-2 py-1 text-[11px] bg-white max-w-[195px]">
+                  <option value="Both Palms Side-by-Side Facing Up (Left & Right Together)">Both Palms Together (Standard)</option>
+                  <option value="Right Palm (Active Karmic Hand)">Right Palm Only</option>
+                  <option value="Left Palm (Inherited Prarabdha Hand)">Left Palm Only</option>
                 </select>
               </div>
-              <div>
-                <div class="flex justify-between items-center mb-1">
-                  <label class="block font-semibold">Prominent Graha Parvata (Mounts)</label>
-                  <button type="button" onclick="startDictation('palmMountsNotes')" class="chrome-pill-btn text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-700 px-2 py-0.5 border border-blue-200">🎤 Dictate</button>
+              <div id="palmPreviewBox" class="relative w-full h-56 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white flex flex-col items-center justify-center overflow-hidden">
+                <img id="palmPreviewImg" src="" alt="Both Palms Preview" class="hidden w-full h-full object-contain" />
+                <div id="palmPlaceholderText" class="p-4 text-xs text-slate-500 space-y-1">
+                  <div class="text-3xl">🙌</div>
+                  <div class="font-semibold text-slate-700 dark:text-slate-200">Upload 1 gallery photo of both palms facing up</div>
+                  <div class="text-[11px] text-slate-400">Optional — AI scans all lines &amp; mounts automatically</div>
                 </div>
-                <input id="palmMountsNotes" type="text" placeholder="Auto-scanned (or note e.g., Elevated Guru &amp; Surya mount)" class="w-full border rounded p-2 bg-white" />
+              </div>
+              <div class="flex flex-wrap justify-center gap-2">
+                <label id="palmUploadLabel" class="chrome-pill-btn cursor-pointer bg-blue-600 hover:bg-blue-500 text-white text-xs px-4 py-2 shadow">
+                  <span>🖼️ Upload From Gallery / Files</span>
+                  <input id="palmFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="handlePalmImageUpload(this)" class="hidden" />
+                </label>
+                <button type="button" id="palmClearBtn" onclick="clearPalmImage()" class="chrome-pill-btn bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs px-3 py-2 border border-slate-300 dark:border-slate-700">Clear</button>
               </div>
             </div>
 
-            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-              <div class="font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider text-[11px]">🔍 Major Rekhas &amp; Brihat Samhita Lakshana Focus</div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
-                <label class="flex items-center gap-1.5"><input type="checkbox" checked class="palm-focus-check accent-blue-600" value="Jeevan Rekha (Life Line & Ayurdaya correlation)" /> Jeevan Rekha (Longevity)</label>
-                <label class="flex items-center gap-1.5"><input type="checkbox" checked class="palm-focus-check accent-blue-600" value="Mastishka Rekha (Head Line & Dhimantah Yoga)" /> Mastishka Rekha (Mind)</label>
-                <label class="flex items-center gap-1.5"><input type="checkbox" checked class="palm-focus-check accent-blue-600" value="Hridaya Rekha (Heart Line & Kalatra/Upapada)" /> Hridaya Rekha (Emotion)</label>
-                <label class="flex items-center gap-1.5"><input type="checkbox" checked class="palm-focus-check accent-blue-600" value="Bhagya Rekha (Fate Line & Dashama Karma)" /> Bhagya Rekha (Career)</label>
-                <label class="flex items-center gap-1.5"><input type="checkbox" checked class="palm-focus-check accent-blue-600" value="Surya & Budha Rekha (Fame, Wealth & Vidya)" /> Surya/Budha Rekha</label>
-                <label class="flex items-center gap-1.5"><input type="checkbox" checked class="palm-focus-check accent-blue-600" value="Matsya, Padma, Chakra, Yava & Shankha Chihnas" /> Special Marks (Chihnas)</label>
-              </div>
-              <div class="pt-1">
-                <div class="flex justify-between items-center mb-1">
-                  <label class="block text-[11px] font-semibold">Specific Question / Consultation Focus</label>
-                  <button type="button" onclick="startDictation('palmCustomQuestion')" class="chrome-pill-btn text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-700 px-2 py-0.5 border border-blue-200">🎤 Dictate</button>
+            <!-- Right 6 Cols: Optional Kundali Upload + Optional Specific Question -->
+            <div class="lg:col-span-6 space-y-3 text-xs">
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                <div class="space-y-1">
+                  <div class="font-bold text-slate-800 dark:text-white text-sm">📄 Upload Existing Kundali (Optional — PDF or JPEG)</div>
+                  <div id="kundaliFileStatusText" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Have a Kundali PDF or photo already? Upload it here so Dr. Astro can cross-check it, or skip if you don't have one.
+                  </div>
                 </div>
-<input id="palmCustomQuestion" type="text" placeholder="Optional specific question for AI (e.g., Career timing, medical specialization, marriage, wealth)..." class="w-full border rounded p-2 text-xs bg-white" />
+                <div class="flex flex-wrap items-center gap-2">
+                  <label id="kundaliUploadLabel" class="chrome-pill-btn cursor-pointer bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-4 py-2 shadow">
+                    <span>📎 Upload Kundali (PDF / JPEG)</span>
+                    <input id="kundaliFileInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" onchange="handleKundaliFileUpload(this)" class="hidden" />
+                  </label>
+                  <button type="button" id="kundaliClearBtn" onclick="clearKundaliFile()" class="hidden chrome-pill-btn bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs px-3 py-2 border border-slate-300 dark:border-slate-700">
+                    Remove
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                <div class="flex justify-between items-center">
+                  <label class="block text-xs font-bold text-slate-800 dark:text-white">💬 Main Question / Focus (Optional)</label>
+                  <button type="button" onclick="startDictation('palmCustomQuestion')" class="chrome-pill-btn text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-0.5 border border-blue-200">🎤 Dictate</button>
+                </div>
+                <input id="palmCustomQuestion" type="text" placeholder="e.g., Career timing, marriage, wealth, next 12 months..." class="w-full border rounded-xl p-2.5 text-xs bg-white" />
+                <p class="text-[10px] text-slate-400">You can also skip this and ask unlimited questions directly inside AI Chat.</p>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- Optional Existing Kundali / Chart File Upload (PDF or JPEG/PNG) -->
-        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div class="space-y-0.5 flex-1">
-            <div class="font-bold text-slate-800 dark:text-white">📄 Have Your Own Kundali / Birth Chart File? (Optional — PDF or JPEG)</div>
-            <div id="kundaliFileStatusText" class="text-[11px] text-slate-500 dark:text-slate-400">
-              No file attached — upload a clear photo or PDF of your existing Kundali so Dr. Astro can cross-check it with your answers.
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <label id="kundaliUploadLabel" class="chrome-pill-btn cursor-pointer bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-4 py-2 shadow">
-              <span>📎 Upload Kundali (PDF / JPEG)</span>
-              <input id="kundaliFileInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" onchange="handleKundaliFileUpload(this)" class="hidden" />
-            </label>
-            <button type="button" id="kundaliClearBtn" onclick="clearKundaliFile()" class="hidden chrome-pill-btn bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs px-3 py-2 border border-slate-300 dark:border-slate-700">
-              Remove
-            </button>
           </div>
         </div>
       </div>
@@ -1945,8 +1968,8 @@
      ========================================================================== -->
     <details class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <summary class="bg-slate-50 px-4 py-3 font-bold text-slate-800 cursor-pointer flex justify-between items-center border-b">
-        <span>3. Graha Sphutas &amp; Shadvargas</span>
-        <span class="text-xs text-blue-600 font-normal">Special Ascendants, 8 Chara Karakas &amp; Shadvarga Table</span>
+<span>2. Graha Sphutas &amp; Shadvargas</span>
+           <span class="text-xs text-blue-600 font-normal">Special Ascendants, 8 Chara Karakas &amp; Shadvarga Table</span>
       </summary>
       <div class="p-4 space-y-4">
 
@@ -2035,7 +2058,7 @@
      ========================================================================== -->
     <details class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <summary class="bg-slate-50 px-4 py-3 font-bold text-slate-800 cursor-pointer flex justify-between items-center border-b">
-        <span>4. Kundali &amp; Sudarshan Chakra</span>
+        <span>3. Kundali &amp; Sudarshan Chakra</span>
         <span class="text-xs text-blue-600 font-normal">South/North Indian Switcher, 3-Ring Sudarshan &amp; Argala</span>
       </summary>
       <div class="p-4 space-y-4">
@@ -2122,7 +2145,7 @@
      ========================================================================== -->
     <details class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <summary class="bg-slate-50 px-4 py-3 font-bold text-slate-800 cursor-pointer flex justify-between items-center border-b">
-        <span>5. Dasa, Ayurdaya &amp; Yogas</span>
+        <span>4. Dasa, Ayurdaya &amp; Yogas</span>
         <span class="text-xs text-blue-600 font-normal">Jaimini 3-Pairs Longevity, Vimshottari Bhuktis &amp; Sahams</span>
       </summary>
       <div class="p-4 space-y-4">
@@ -2216,7 +2239,7 @@
      ========================================================================== -->
     <details class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       <summary class="bg-slate-50 px-4 py-3 font-bold text-slate-800 cursor-pointer flex justify-between items-center border-b">
-        <span>6. AI Jyotish &amp; Palm Synthesis</span>
+        <span>5. AI Jyotish &amp; Palm Synthesis</span>
         <span class="text-xs text-blue-600 font-normal">Multimodal Kundali + Samudrika Vision Report</span>
       </summary>
       <div class="p-4 space-y-4">
@@ -2270,13 +2293,88 @@
     </button>
   </div>
 
-  <!-- 10.3 Chrome-Style Floating Ask Gemini Button -->
-  <button id="geminiFloatBtn" onclick="toggleGeminiModal()" class="fixed bottom-5 right-5 z-40 chrome-pill-btn gemini-chrome-fab text-white font-bold px-5 py-3 text-sm border border-white/25">
+<!-- 10.3 Owner-Only Floating Ask Gemini Developer Button (Hidden for Regular Users) -->
+  <button id="geminiFloatBtn" onclick="toggleGeminiModal()" class="hidden fixed bottom-5 right-5 z-40 chrome-pill-btn gemini-chrome-fab text-white font-bold px-5 py-3 text-sm border border-white/25">
     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z"/>
     </svg>
     <span>Ask Gemini</span>
   </button>
+
+  <!-- 10.4 Gmail-Style Right Gemini Website Guide Sidebar -->
+  <aside id="geminiHelpSidebar" class="bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-700 flex flex-col">
+    <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+      <div class="flex items-center gap-2">
+        <span class="text-base">✨</span>
+        <div>
+          <div class="font-extrabold text-xs">Ask Gemini — Site Guide</div>
+          <div class="text-[10px] text-slate-400">How to use Dr. Astro step-by-step</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="toggleGeminiHelpSidebar(false); openAstroTutorial(0);" class="text-[10px] bg-blue-600/30 hover:bg-blue-600/50 text-blue-200 border border-blue-400/40 px-2 py-1 rounded-full font-bold">
+          🎓 Tutorial
+        </button>
+        <button type="button" onclick="toggleGeminiHelpSidebar(false)" class="w-7 h-7 rounded-full hover:bg-slate-800 text-slate-300 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+    </div>
+
+    <div id="geminiHelpMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs">
+      <div class="bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 rounded-2xl p-3 space-y-2">
+        <div class="font-bold text-blue-900 dark:text-blue-300">👋 Hi! Need help using Dr. Astro?</div>
+        <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+          Ask me anything about how this website works—entering details, uploading your palm photo, changing language or voice speed, or unlocking chat.
+        </p>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" onclick="sendGeminiHelpQuestion('How do I fill Input Data and upload my palm photo?')" class="text-[10px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:border-blue-500 px-2.5 py-1 rounded-full font-semibold">🙌 Palm photo guide</button>
+          <button type="button" onclick="sendGeminiHelpQuestion('How do I change reply language, voice, and audio speed?')" class="text-[10px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:border-blue-500 px-2.5 py-1 rounded-full font-semibold">🔊 Language &amp; voice</button>
+          <button type="button" onclick="sendGeminiHelpQuestion('How do I view my charts and switch to Astrologer Mode?')" class="text-[10px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:border-blue-500 px-2.5 py-1 rounded-full font-semibold">📊 View my charts</button>
+          <button type="button" onclick="sendGeminiHelpQuestion('How does the ₹11 annual pass and 1-input lock work?')" class="text-[10px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:border-blue-500 px-2.5 py-1 rounded-full font-semibold">💳 ₹11 plan &amp; lock</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+      <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-full px-3 py-1.5">
+        <input id="geminiHelpInput" type="text" placeholder="Ask how to use Dr. Astro..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendGeminiHelpQuestion(); }" class="flex-1 bg-transparent text-xs focus:outline-none text-slate-800 dark:text-slate-100" />
+        <button type="button" id="geminiHelpSendBtn" onclick="sendGeminiHelpQuestion()" class="chrome-pill-btn bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 text-[11px] font-bold shrink-0">
+          Ask ➔
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 10.5 First-Time Interactive Website Tutorial Modal -->
+  <div id="astroTutorialModal" class="hidden fixed inset-0 z-[95] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-card bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-blue-500/40">
+      <div class="bg-slate-950 text-white px-5 py-4 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <img src="./logo.png" alt="Dr. Astro" class="w-8 h-8 rounded-full object-cover border border-slate-700" />
+          <div>
+            <h3 class="font-extrabold text-sm">🎓 Welcome to Dr. Astro — Quick Guide</h3>
+            <p id="tutorialStepCounter" class="text-[11px] text-blue-300 font-clinical-mono">Step 1 of 5</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAstroTutorial()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="tutorialStepBody" class="space-y-3 text-xs text-slate-700 dark:text-slate-200 leading-relaxed min-h-[175px]"></div>
+        <div id="tutorialStepDots" class="flex items-center justify-center gap-1.5"></div>
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" id="tutorialBackBtn" onclick="prevAstroTutorialStep()" class="chrome-pill-btn bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-4 py-2 text-xs">
+            ⬅ Back
+          </button>
+          <button type="button" onclick="closeAstroTutorial()" class="text-[11px] text-slate-400 hover:underline">
+            Skip
+          </button>
+          <button type="button" id="tutorialNextBtn" onclick="nextAstroTutorialStep()" class="chrome-pill-btn bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 text-xs font-bold shadow">
+            Next ➔
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
 <!-- ==========================================================================
      [SECTION 11] SYSTEM MODALS 0 TO 7 (MATCHING PEDS HISTORY ARCHITECTURE)
@@ -2337,8 +2435,11 @@
     <div class="modal-card bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 dark:border-slate-700">
       <div class="bg-slate-950 text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
         <div>
-          <h3 class="font-extrabold text-sm tracking-tight">👤 Medico / Daivagya Profile</h3>
-          <p class="text-[11px] text-slate-400">Personalize your clinician &amp; jyotish details &amp; avatar</p>
+<h3 class="font-extrabold text-sm tracking-tight flex items-center gap-2">
+            <span>👤 My Profile</span>
+            <span id="profileModalOwnerBadge" class="hidden text-[10px] bg-amber-500/20 text-amber-300 border border-amber-400/50 px-2 py-0.5 rounded-full font-clinical-mono font-bold">👑 Owner</span>
+          </h3>
+             <p class="text-[11px] text-slate-400">Personalize your clinician &amp; jyotish details &amp; avatar</p>
         </div>
         <button onclick="closeProfileModal()" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 text-lg font-bold transition-colors">&times;</button>
       </div>
@@ -2462,7 +2563,7 @@
       </div>
       <div class="p-5 space-y-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300 max-h-[78vh] overflow-y-auto">
         <p>
-          <strong>Jyotish &amp; Samudrika AI</strong> is an interactive mathematical horoscopy and multimodal palm vision analyzer designed for students and scholars of Vedic Astrology.
+<strong>Dr. Astro</strong> is an interactive Vedic horoscopy and AI palm analyzer designed for personal guidance and students of Vedic Astrology.
         </p>
         <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-1.5">
           <div class="font-bold text-slate-900 dark:text-white">📚 Standard Classical References &amp; Citations:</div>
@@ -3195,15 +3296,59 @@ if (draft.palmDataUrl) restoreSavedPalmImage(draft.palmDataUrl);
       return true;
     }
 
-    // Section 2 "Next" for Unpaid Users: Saves data to server first, then opens Payment Window
+ function clearFieldMissingError(el) {
+      if (el) el.classList.remove("field-missing-error");
+    }
+
+    function updateBirthTimeRequiredStar() {
+      const mode = document.getElementById("timeAccuracyMode")?.value || "EXACT";
+      const star = document.getElementById("birthTimeReqStar");
+      if (star) star.classList.toggle("hidden", mode === "SURYA");
+      if (mode === "SURYA") clearFieldMissingError(document.getElementById("birthTime"));
+    }
+
+    function validateMandatoryInputData() {
+      const timeMode = document.getElementById("timeAccuracyMode")?.value || "EXACT";
+      const requiredChecks = [
+        { id: "nativeName", label: "Native's Full Name" },
+        { id: "nativeGender", label: "Gender" },
+        { id: "birthDate", label: "Date of Birth" },
+        ...(timeMode === "SURYA" ? [] : [{ id: "birthTime", label: "Time of Birth" }]),
+        { id: "birthPlaceName", label: "Place of Birth" }
+      ];
+
+      const missingLabels = [];
+      let firstMissingEl = null;
+
+      requiredChecks.forEach(item => {
+        const el = document.getElementById(item.id);
+        const val = (el?.value || "").trim();
+        if (!val) {
+          missingLabels.push(item.label);
+          if (el) el.classList.add("field-missing-error");
+          if (!firstMissingEl && el) firstMissingEl = el;
+        } else if (el) {
+          el.classList.remove("field-missing-error");
+        }
+      });
+
+      if (missingLabels.length > 0) {
+        switchToOrbitSection(0);
+        if (firstMissingEl) {
+          firstMissingEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          firstMissingEl.focus();
+        }
+        alert("Please fill all mandatory (*) fields before continuing:\n\n• " + missingLabels.join("\n• "));
+        return false;
+      }
+      return true;
+    }
+
+    // Saves mandatory Input Data to server first, then opens Payment Window
     async function saveDataToServerAndOpenPayment() {
       if (!currentGoogleUser) { alert("Please sign in first."); return; }
+      if (!validateMandatoryInputData()) return;
       const profile = buildCurrentInputProfilePayload();
-      if (!profile.nativeName || !profile.birthDate || !profile.birthTime) {
-        alert("Please go back to Section 1 and enter your Full Name, Date of Birth, and Time of Birth first.");
-        switchToOrbitSection(0);
-        return;
-      }
 
       showStatusToast("☁️ Saving your birth & palm details to server...");
       await saveUnpaidDraftProfileToServer(currentGoogleUser);
@@ -3232,11 +3377,41 @@ const LOCKED_BIRTH_FIELD_IDS = [
 
 function syncHeaderControlsForRole() {
       const isAdmin = isCurrentUserAdmin();
+      const trueAdmin = isTrueAdminAccount();
+      const previewingUser = trueAdmin && isOwnerInUserPreviewMode();
+
       const searchWrap = document.getElementById("headerSearchWrapper");
+      const searchInput = document.getElementById("headerCaseSearch");
       const saveBtn = document.getElementById("headerSaveChartBtn");
       const newVolBtn = document.getElementById("headerNewVolunteerBtn");
-      if (searchWrap) searchWrap.classList.toggle("hidden", !isAdmin);
+      const exitPreviewBtn = document.getElementById("headerExitUserPreviewBtn");
+      const popupOwnerBadge = document.getElementById("popupOwnerBadge");
+      const profileOwnerBadge = document.getElementById("profileModalOwnerBadge");
+      const popupSwitchBtn = document.getElementById("popupRoleSwitchBtn");
+      const popupSwitchText = document.getElementById("popupRoleSwitchText");
+      const floatGeminiBtn = document.getElementById("geminiFloatBtn");
+
+      // Search bar stays visible for ALL users (Website Find for users; Volunteers + Find for Owner)
+      if (searchWrap) searchWrap.classList.remove("hidden");
+      if (searchInput) {
+        searchInput.placeholder = isAdmin
+          ? "Search volunteers or tools (tutorial, settings, audio)..."
+          : "Find anything: settings, audio, language, tutorial...";
+      }
+
       if (newVolBtn) newVolBtn.classList.toggle("hidden", !isAdmin);
+      if (exitPreviewBtn) exitPreviewBtn.classList.toggle("hidden", !previewingUser);
+      if (popupOwnerBadge) popupOwnerBadge.classList.toggle("hidden", !trueAdmin);
+      if (profileOwnerBadge) profileOwnerBadge.classList.toggle("hidden", !trueAdmin);
+      if (floatGeminiBtn) floatGeminiBtn.classList.toggle("hidden", !isAdmin);
+
+      if (popupSwitchBtn && popupSwitchText) {
+        popupSwitchBtn.classList.toggle("hidden", !trueAdmin);
+        popupSwitchText.textContent = previewingUser
+          ? "👑 Switch Back to Owner Mode"
+          : "👁️ Switch to User Mode";
+      }
+
       if (saveBtn) {
         if (isAdmin) {
           saveBtn.classList.remove("hidden");
@@ -3432,10 +3607,9 @@ function applyAnnualProfileLockUI() {
         ? new Date(currentUserSubscriptionState.expiresAtISO).toLocaleDateString("en-IN")
         : "next year";
 
-selectedBirthIanaTz = '';
-      [...LOCKED_BIRTH_FIELD_IDS, ...LOCKED_PALM_FIELD_IDS].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) {
+[...LOCKED_BIRTH_FIELD_IDS, ...LOCKED_PALM_FIELD_IDS].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
           el.disabled = locked;
           el.classList.toggle("opacity-60", locked);
           el.classList.toggle("cursor-not-allowed", locked);
@@ -3473,51 +3647,43 @@ selectedBirthIanaTz = '';
         else if (kundaliFileBase64) kundaliClear.classList.remove("hidden");
       }
 
-      const setupBar1 = document.getElementById("setupProgressBarSec1");
+ const setupBar1 = document.getElementById("setupProgressBarSec1");
       if (setupBar1) setupBar1.classList.toggle("hidden", isAdmin || locked);
 
+      const noticeBar = document.getElementById("annualLockNoticeBar");
+      if (noticeBar) noticeBar.classList.toggle("hidden", isAdmin);
+
       if (palmBadge) {
-        palmBadge.textContent = isAdmin
-          ? "👑 Owner Mode (Unlimited)"
-          : (locked ? "🔒 Files Locked for Year" : "🔓 Editable Until Saved");
+        palmBadge.classList.toggle("hidden", isAdmin);
+        palmBadge.textContent = locked ? "🔒 Files Locked for Year" : "🔓 Editable Until Saved";
       }
+
       const badge = document.getElementById("annualLockStatusBadge");
       const hint = document.getElementById("annualLockHintText");
-      const btnLock = document.getElementById("btnLockAnnualProfile");
       const btnPayReset = document.getElementById("btnPayToResetNow");
       if (!badge || !hint) return;
 
       if (isAdmin) {
-        badge.textContent = "👑 Owner Mode (Unlimited)";
-        hint.textContent = "Owner account can freely edit charts or open Astro AI Chat anytime.";
-        btnLock?.classList.add("hidden");
         btnPayReset?.classList.add("hidden");
         return;
       }
 
       if (!locked) {
         badge.textContent = "🔓 1 Input Chance Open";
-        hint.textContent = "1 Plan = 1 Payment = 1 Data Input Chance. Double-check all details before saving (no free resets).";
-        btnLock?.classList.remove("hidden");
+        hint.textContent = "Verify your Birth Details & Palm Photo carefully before saving (no free resets).";
         btnPayReset?.classList.add("hidden");
       } else {
         badge.textContent = "🔒 Locked (1/1 Input Used)";
-        btnLock?.classList.add("hidden");
         hint.textContent = `Your 1 data input chance for this plan is locked until ${expiryDateStr}. To enter different details, pay ₹11 for a new input chance.`;
         btnPayReset?.classList.remove("hidden");
       }
     }
 
-// Step 14 -> Step 15: 1 Plan = 1 Payment = 1 Data Input Chance -> Save & Open Chat
+// 1 Plan = 1 Payment = 1 Data Input Chance -> Save & Open Chat
     async function confirmAndLockBirthProfile() {
       if (!currentGoogleUser) { alert("Please sign in first."); return; }
+      if (!validateMandatoryInputData()) return;
       const profile = buildCurrentInputProfilePayload();
-
-      if (!profile.nativeName || !profile.birthDate || !profile.birthTime) {
-        alert("Please enter your Full Name, Date of Birth, and Time of Birth before saving.");
-        switchToOrbitSection(0);
-        return;
-      }
 
       if (isCurrentUserAdmin()) {
         computeFullHoroscope();
@@ -5109,7 +5275,7 @@ const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
       const manifestEl = document.getElementById('dynamicManifestLink');
       if (manifestEl) {
         const pwaManifest = {
-          name: "Dr. Astro — Jyotish & Samudrika AI | Dr. Danny",
+          name: "Dr. Astro",
           short_name: "Dr. Astro",
           description: "Vedic Horoscope & Multimodal Samudrika Shastra Palm Analyzer",
           start_url: currentOriginUrl,
@@ -5341,8 +5507,8 @@ const placeDrop = document.getElementById('birthPlaceSuggestions');
 
 let isAuthOrExternalActionActive = false;
 
-    function triggerCaptureShield() {
-      if (isPublicLandingActive() || isAuthOrExternalActionActive || isCurrentUserAdmin()) return;
+function triggerCaptureShield() {
+      if (isPublicLandingActive() || isAuthOrExternalActionActive || isTrueAdminAccount()) return;
       document.body.classList.add('capture-shield-active');
     }
     function dismissCaptureShield() { document.body.classList.remove('capture-shield-active'); }
@@ -5550,8 +5716,59 @@ function toggleSettingsModal() {
       }
       return '';
     }
-      function isCurrentUserAdmin(user = currentGoogleUser) {
+function isTrueAdminAccount(user = currentGoogleUser) {
       return Boolean(user && user.uid && user.uid === window.ADMIN_OWNER_UID);
+    }
+
+    function isOwnerInUserPreviewMode() {
+      return sessionStorage.getItem('dr_astro_owner_user_preview') === 'true';
+    }
+
+    function isCurrentUserAdmin(user = currentGoogleUser) {
+      return isTrueAdminAccount(user) && !isOwnerInUserPreviewMode();
+    }
+
+    function toggleOwnerUserPreviewMode() {
+      if (!isTrueAdminAccount()) return;
+      const nextPreview = !isOwnerInUserPreviewMode();
+      if (nextPreview) {
+        sessionStorage.setItem('dr_astro_owner_user_preview', 'true');
+        currentUserSubscriptionState = {
+          hasActivePlan: false,
+          isExpired: false,
+          profileLocked: false,
+          resetsRemaining: 0,
+          lockedProfile: null,
+          expiresAtISO: "",
+          awaitingRenewalChoice: false
+        };
+      } else {
+        sessionStorage.removeItem('dr_astro_owner_user_preview');
+        currentUserSubscriptionState = {
+          hasActivePlan: true,
+          isExpired: false,
+          profileLocked: false,
+          resetsRemaining: 999,
+          lockedProfile: null,
+          expiresAtISO: "Lifetime",
+          awaitingRenewalChoice: false
+        };
+      }
+      clearCaseSearch();
+      syncHeaderControlsForRole();
+      renderForensicWatermark();
+      injectPrivacySettingsUI();
+      applyAnnualProfileLockUI();
+      rebuildSectionBottomNavBars();
+      renderRightSectionRail();
+      syncAstroModeToggleUI();
+      if (nextPreview && !isAstroChatActive()) {
+        document.getElementById('returnToChatBanner')?.classList.add('hidden');
+        switchToOrbitSection(0);
+      } else if (!nextPreview && !isAstroChatActive()) {
+        document.getElementById('returnToChatBanner')?.classList.remove('hidden');
+      }
+      showStatusToast(nextPreview ? "👁️ Switched to User Mode Preview" : "👑 Switched Back to Owner Mode");
     }
     function cleanEmailList(list) {
       return (list || []).map(e => normalizeEmail(e)).filter(e => e && e !== window.BANNED_RESIDUE_EMAIL && e !== window.ADMIN_OWNER_EMAIL);
@@ -5803,7 +6020,7 @@ function enterQuestionnaireWorkspace(forceDataCollection = false) {
       computeFullHoroscope();
       renderRightSectionRail();
 
-      if (!forceDataCollection && !isCurrentUserAdmin() && currentUserSubscriptionState.profileLocked) {
+if (!forceDataCollection && !isCurrentUserAdmin() && currentUserSubscriptionState.profileLocked) {
         openAstroChatMode();
       } else {
         document.body.classList.remove('astro-chat-mode');
@@ -5817,6 +6034,8 @@ function enterQuestionnaireWorkspace(forceDataCollection = false) {
         currentOrbitSectionIndex = 0;
         updateRailActiveStateFast();
       }
+      updateBirthTimeRequiredStar();
+      maybeShowFirstTimeTutorial(currentGoogleUser);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -6063,11 +6282,13 @@ currentUserSubscriptionState.hasActivePlan = true;
         return;
       }
 
-      // If user already entered Section 1 & 2 before paying, lock it and open the Chatting Window immediately
+// If user already completed mandatory Input Data before paying, lock it and open Chat immediately
       const draftReady = Boolean(
         (document.getElementById('nativeName')?.value || '').trim() &&
+        (document.getElementById('nativeGender')?.value || '').trim() &&
         (document.getElementById('birthDate')?.value || '').trim() &&
-        (document.getElementById('birthTime')?.value || '').trim()
+        (document.getElementById('birthPlaceName')?.value || '').trim() &&
+        ((document.getElementById('timeAccuracyMode')?.value === 'SURYA') || (document.getElementById('birthTime')?.value || '').trim())
       );
       if (draftReady && !currentUserSubscriptionState.profileLocked) {
         await confirmAndLockBirthProfile();
@@ -6178,7 +6399,7 @@ async function routeAfterAccessConfirmed(user) {
 
     auth.onAuthStateChanged(async (user) => {
       currentGoogleUser = user;
-      if (isCurrentUserAdmin(user) && user?.email) {
+if (isTrueAdminAccount(user) && user?.email) {
         window.ADMIN_OWNER_EMAIL = normalizeEmail(user.email);
       }
       if (user && user.email) {
@@ -6193,6 +6414,7 @@ async function routeAfterAccessConfirmed(user) {
       if (!user) {
         activeSessionKey = '';
         sessionStorage.removeItem('jyotish_active_session_key');
+        sessionStorage.removeItem('dr_astro_owner_user_preview');
         updateAuthUI('logged_out');
         loadMedicoProfileUI();
         showPublicSubView('landingHomeView');
@@ -6332,13 +6554,13 @@ async function handleMedicoLogout() {
       const activeUserDisplay = document.getElementById('activeUserDisplay');
       const statusBox = document.getElementById('vaultSyncStatus');
 
-      if (currentGoogleUser) {
-        loginBtn.classList.add('hidden');
-        avatarBtn.classList.remove('hidden');
+ if (currentGoogleUser) {
+        loginBtn?.classList.add('hidden');
+        avatarBtn?.classList.remove('hidden');
         if (activeUserDisplay) activeUserDisplay.textContent = `Signed in as ${currentGoogleUser.email}`;
       } else {
-        loginBtn.classList.remove('hidden');
-        avatarBtn.classList.add('hidden');
+        loginBtn?.classList.remove('hidden');
+        avatarBtn?.classList.add('hidden');
       }
 
       if (loggedOutView && firstTimeKeyView && loggedInView) {
@@ -6353,11 +6575,11 @@ async function handleMedicoLogout() {
       }
     }
 
-    function injectPrivacySettingsUI() {
+function injectPrivacySettingsUI() {
       const settingsContainer = document.querySelector('#settingsModal .p-5');
       if (!settingsContainer) return;
-      const existing = document.getElementById('privacyControlSection');
-      if (existing) existing.remove();
+      document.getElementById('privacyControlSection')?.remove();
+      document.getElementById('ownerMonetizationSection')?.remove();
       if (!isCurrentUserAdmin()) return;
 
       const div = document.createElement('div');
@@ -6650,8 +6872,8 @@ const userEmail = getUserEmailFromFirebase(user);
     }
 
 // 5. Storage, Working Drafts & 2-Column Google Sheet Sync (Scoped Per User)
-    function getCasesStorageKey() {
-      if (!currentGoogleUser || isCurrentUserAdmin(currentGoogleUser)) return 'jyotish_saved_cases_db_v1';
+function getCasesStorageKey() {
+      if (!currentGoogleUser || isTrueAdminAccount(currentGoogleUser)) return 'jyotish_saved_cases_db_v1';
       return 'jyotish_saved_cases_' + normalizeEmail(currentGoogleUser.email);
     }
     function getStoredCases() {
@@ -6754,6 +6976,9 @@ function buildCaseShareUrl(caseObj) {
 const palmDataUrl = (palmImageBase64 && palmImageMime)
         ? `data:${palmImageMime};base64,${palmImageBase64}`
         : (existingIdx >= 0 ? (cases[existingIdx].palmDataUrl || '') : '');
+const kundaliDataUrl = (kundaliFileBase64 && kundaliFileMime)
+        ? `data:${kundaliFileMime};base64,${kundaliFileBase64}`
+        : (existingIdx >= 0 ? (cases[existingIdx].kundaliDataUrl || '') : '');
       const caseRecord = {
         id: existingIdx >= 0 ? cases[existingIdx].id : 'case_' + Date.now(),
         name: nativeName,
@@ -6761,6 +6986,8 @@ const palmDataUrl = (palmImageBase64 && palmImageMime)
         chiefComplaints: detailsSummary,
         updatedAt: new Date().toLocaleDateString('en-IN'),
         palmDataUrl,
+        kundaliDataUrl: kundaliDataUrl.length < 450000 ? kundaliDataUrl : '',
+        kundaliFileName: kundaliFileName || (existingIdx >= 0 ? (cases[existingIdx].kundaliFileName || '') : ''),
         formData: snap
       };
       caseRecord.shareUrl = buildCaseShareUrl(caseRecord);
@@ -6801,6 +7028,7 @@ function loadCaseById(caseId) {
       if (!found) return;
       applyFormSnapshot(found.formData);
       restoreSavedPalmImage(found.palmDataUrl || '');
+      restoreSavedKundaliFile(found.kundaliDataUrl || '', found.kundaliFileName || '');
       closeStorageModal();
       clearCaseSearch();
       refreshAstroChatHeaderContext();
@@ -6809,16 +7037,6 @@ function loadCaseById(caseId) {
         const volChats = getScopedAstroChatSessions().length;
         showStatusToast(`👤 Loaded ${found.name} (${volChats} saved chat${volChats === 1 ? '' : 's'})`);
       }
-    }
-
-    function selectFirstMatchedCaseFromSearch() {
-      const q = (document.getElementById('headerCaseSearch')?.value || '').trim().toLowerCase();
-      if (!q || q === 'codes') return;
-      const match = getStoredCases().find(c => {
-        const details = (c.birthDetails || c.chiefComplaints || '').toLowerCase();
-        return c.name.toLowerCase().includes(q) || details.includes(q);
-      });
-      if (match) loadCaseById(match.id);
     }
 
     function deleteCaseById(caseId) { setStoredCases(getStoredCases().filter(c => c.id !== caseId)); renderStorageTable(); }
@@ -6976,10 +7194,10 @@ function copyTwoColumnForGoogleSheet() {
       syncPopupBackgroundBlurState();
     }
 
-    function syncPopupBackgroundBlurState() {
+function syncPopupBackgroundBlurState() {
       const sb = document.getElementById('leftSidebar');
       const isMoreOpen = sb && !sb.classList.contains('-translate-x-full');
-      const modalIds = ['profileModal', 'storageModal', 'settingsModal', 'aboutModal', 'loginModal', 'geminiModal', 'summaryPopupModal', 'shortcutsModal'];
+      const modalIds = ['profileModal', 'storageModal', 'settingsModal', 'aboutModal', 'loginModal', 'geminiModal', 'summaryPopupModal', 'shortcutsModal', 'astroTutorialModal'];
       const isAnyModalOpen = modalIds.some(id => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
@@ -6993,7 +7211,7 @@ function copyTwoColumnForGoogleSheet() {
 
     function initPopupBlurObserver() {
       ensureShortcutsModalExists();
-      const targetIds = ['leftSidebar', 'accountPopup', 'profileModal', 'storageModal', 'settingsModal', 'aboutModal', 'loginModal', 'geminiModal', 'summaryPopupModal', 'shortcutsModal'];
+      const targetIds = ['leftSidebar', 'accountPopup', 'profileModal', 'storageModal', 'settingsModal', 'aboutModal', 'loginModal', 'geminiModal', 'summaryPopupModal', 'shortcutsModal', 'astroTutorialModal'];
       const observer = new MutationObserver(() => syncPopupBackgroundBlurState());
       targetIds.forEach(id => {
         const el = document.getElementById(id);
@@ -7002,35 +7220,367 @@ function copyTwoColumnForGoogleSheet() {
     }
     window.addEventListener('DOMContentLoaded', initPopupBlurObserver);
 
-function handleCaseSearch(query) {
-      const q = query.trim().toLowerCase();
+    // ========================================================================
+    // INTERACTIVE FIRST-TIME WEBSITE TUTORIAL
+    // ========================================================================
+    let currentTutorialStep = 0;
+
+    const ASTRO_TUTORIAL_STEPS = [
+      {
+        title: "1. Welcome to Dr. Astro",
+        body: `
+          <div class="bg-blue-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-blue-200 dark:border-slate-700 space-y-2">
+            <div class="font-extrabold text-sm text-blue-900 dark:text-blue-300">How Dr. Astro Works in 3 Simple Steps</div>
+            <p><strong>Step 1:</strong> Link your free Google AI Studio key once (already done!).</p>
+            <p><strong>Step 2:</strong> Fill your mandatory Birth Details (<span class="text-rose-600 font-bold">*</span>) and optionally add a Palm Photo or Kundali file.</p>
+            <p><strong>Step 3:</strong> Unlock your 1-Year AI Chat pass (₹11/year) to ask unlimited personal questions anytime.</p>
+          </div>
+          <p class="text-[11px] text-slate-500">You can reopen this tutorial anytime by typing <strong>tutorial</strong> in the top search bar.</p>
+        `
+      },
+      {
+        title: "2. Filling Input Data Correctly",
+        body: `
+          <div class="bg-amber-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-amber-200 dark:border-slate-700 space-y-2">
+            <div class="font-extrabold text-sm text-amber-900 dark:text-amber-300">Check Every Required (<span class="text-rose-600">*</span>) Field</div>
+            <p>• <strong>Mandatory (*):</strong> Full Name, Gender, Date of Birth, Time of Birth, and Place of Birth. Just type your City &amp; State—everything else is calculated automatically.</p>
+            <p>• <strong>Optional:</strong> Both-Palms Photo (1 clear photo with both palms facing up) and existing Kundali PDF/JPEG. You can skip them if not ready.</p>
+            <p>• <strong>Important:</strong> 1 Plan = 1 Data Input Chance. Double-check your details before final save.</p>
+          </div>
+        `
+      },
+      {
+        title: "3. Chat in English, Hinglish or Your Language",
+        body: `
+          <div class="bg-emerald-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-emerald-200 dark:border-slate-700 space-y-2">
+            <div class="font-extrabold text-sm text-emerald-900 dark:text-emerald-300">Natural Chat &amp; Mode Switching</div>
+            <p>• Type in <strong>English</strong>, <strong>Hinglish</strong>, or your regional language written in English letters—Dr. Astro replies in the same style automatically.</p>
+            <p>• <strong>Default Mode:</strong> Gives crisp, everyday answers with zero confusing terms.</p>
+            <p>• <strong>Astrologer Mode:</strong> Switch in Chat or Settings to see detailed terms and unlock the <strong>📊 View My Charts</strong> button.</p>
+            <p>• Tap the <strong>⋮</strong> menu next to any saved chat on the left to <strong>Pin, Rename, or Delete</strong> it.</p>
+          </div>
+        `
+      },
+      {
+        title: "4. Listen With Voice, Speed Slider & Smart Find",
+        body: `
+          <div class="bg-purple-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-purple-200 dark:border-slate-700 space-y-2">
+            <div class="font-extrabold text-sm text-purple-900 dark:text-purple-300">Audio Controls &amp; Instant Find Bar</div>
+            <p>• Tap <strong>🔊 Listen</strong> on any reply to hear it out loud, and drag the <strong>speed slider</strong> right in the chat bar to adjust pace (0.25x to 2x).</p>
+            <p>• In <strong>Settings → Audio Voice Model</strong>, click a voice <strong>once to test</strong> and <strong>double-click to select</strong>.</p>
+            <p>• Use the <strong>top search bar</strong> anytime like a Find tool—type <strong>settings</strong>, <strong>audio</strong>, <strong>language</strong>, <strong>voice</strong>, <strong>theme</strong>, or <strong>tutorial</strong> to jump straight there.</p>
+          </div>
+        `
+      },
+      {
+        title: "5. Ask Gemini Anytime (Top-Right Star ✨)",
+        body: `
+          <div class="bg-indigo-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-indigo-200 dark:border-slate-700 space-y-2">
+            <div class="font-extrabold text-sm text-indigo-900 dark:text-indigo-300">Your Built-In Website Assistant</div>
+            <p>• Tap the small <strong>Gemini star (✦)</strong> at the top-right corner (next to your profile photo) anytime to open a side help panel.</p>
+            <p>• Ask it anything about how to use Dr. Astro without leaving your current screen.</p>
+            <p>• Need billing help? Email <strong>dr.astro.support@gmail.com</strong>.</p>
+          </div>
+        `
+      }
+    ];
+
+    function renderAstroTutorialStep() {
+      const step = ASTRO_TUTORIAL_STEPS[currentTutorialStep];
+      const counterEl = document.getElementById('tutorialStepCounter');
+      const bodyEl = document.getElementById('tutorialStepBody');
+      const dotsEl = document.getElementById('tutorialStepDots');
+      const backBtn = document.getElementById('tutorialBackBtn');
+      const nextBtn = document.getElementById('tutorialNextBtn');
+      if (!step || !bodyEl) return;
+
+      if (counterEl) counterEl.textContent = `Step ${currentTutorialStep + 1} of ${ASTRO_TUTORIAL_STEPS.length} • ${step.title}`;
+      bodyEl.innerHTML = step.body;
+      if (dotsEl) {
+        dotsEl.innerHTML = ASTRO_TUTORIAL_STEPS.map((_, i) =>
+          `<span class="inline-block rounded-full ${i === currentTutorialStep ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'}" style="width:${i === currentTutorialStep ? '20px' : '7px'};height:7px;transition:all 0.2s;"></span>`
+        ).join('');
+      }
+      if (backBtn) backBtn.classList.toggle('hidden', currentTutorialStep === 0);
+      if (nextBtn) nextBtn.textContent = currentTutorialStep === ASTRO_TUTORIAL_STEPS.length - 1 ? 'Get Started ✓' : 'Next ➔';
+    }
+
+    function openAstroTutorial(startStep = 0) {
+      currentTutorialStep = Math.max(0, Math.min(ASTRO_TUTORIAL_STEPS.length - 1, startStep));
+      renderAstroTutorialStep();
+      document.getElementById('astroTutorialModal')?.classList.remove('hidden');
+      syncPopupBackgroundBlurState();
+    }
+
+    function nextAstroTutorialStep() {
+      if (currentTutorialStep < ASTRO_TUTORIAL_STEPS.length - 1) {
+        currentTutorialStep++;
+        renderAstroTutorialStep();
+      } else {
+        closeAstroTutorial();
+      }
+    }
+
+    function prevAstroTutorialStep() {
+      if (currentTutorialStep > 0) {
+        currentTutorialStep--;
+        renderAstroTutorialStep();
+      }
+    }
+
+    function closeAstroTutorial() {
+      document.getElementById('astroTutorialModal')?.classList.add('hidden');
+      if (currentGoogleUser?.email) {
+        localStorage.setItem('dr_astro_tutorial_seen_' + normalizeEmail(currentGoogleUser.email), 'true');
+      }
+      syncPopupBackgroundBlurState();
+    }
+
+    function maybeShowFirstTimeTutorial(user) {
+      if (!user || !user.email || isCurrentUserAdmin(user)) return;
+      const key = 'dr_astro_tutorial_seen_' + normalizeEmail(user.email);
+      if (!localStorage.getItem(key)) {
+        setTimeout(() => openAstroTutorial(0), 350);
+      }
+    }
+
+    // ========================================================================
+    // GMAIL-STYLE RIGHT GEMINI WEBSITE GUIDE SIDEBAR
+    // ========================================================================
+    let isGeminiHelpBusy = false;
+
+    function toggleGeminiHelpSidebar(forceState = null) {
+      const panel = document.getElementById('geminiHelpSidebar');
+      if (!panel) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('help-open');
+      panel.classList.toggle('help-open', shouldOpen);
+      if (shouldOpen) {
+        setTimeout(() => document.getElementById('geminiHelpInput')?.focus(), 180);
+      }
+    }
+
+    function appendGeminiHelpMessage(role, text, isLoading = false) {
+      const box = document.getElementById('geminiHelpMessages');
+      if (!box) return null;
+      const wrap = document.createElement('div');
+      wrap.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+      const bubble = document.createElement('div');
+      if (role === 'user') {
+        bubble.className = 'chat-msg-user px-3 py-2 text-xs max-w-[85%] leading-relaxed';
+        bubble.textContent = text;
+      } else {
+        bubble.className = 'chat-msg-ai px-3 py-2 text-xs max-w-[92%] leading-relaxed';
+        bubble.innerHTML = isLoading
+          ? `<span class="text-blue-600 dark:text-blue-400 animate-pulse font-semibold">${escapeHtml(text)}</span>`
+          : formatAstroReplyHtml(text);
+      }
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+      return bubble;
+    }
+
+    function getOfflineSiteGuideAnswer(q) {
+      const t = q.toLowerCase();
+      if (/palm|photo|hand/.test(t)) return "- Take **1 clear photo** of both palms side-by-side facing upward in bright light.\n- Upload it from your Gallery inside **1. Input Data** (this is optional—you can skip it if not ready).";
+      if (/language|hinglish|hindi|odia|voice|audio|speed/.test(t)) return "- Open **More (☰) → Settings** (or type **audio** / **language** in the top search bar).\n- Pick **Auto-Detect** or any fixed language.\n- Under **Audio Voice Model**, click once to test and double-click to select.\n- Drag the **speed slider** in Settings or right inside the Chat bar.";
+      if (/chart|astrologer|default|kundali/.test(t)) return "- Charts stay hidden in **Default Mode** to keep answers simple.\n- Switch to **Astrologer Mode** in the Chat bar or Settings to unlock the **📊 View My Charts** button.\n- You can also upload your own Kundali PDF or JPEG inside **1. Input Data**.";
+      if (/pay|11|plan|lock|reset|refund|support/.test(t)) return "- Filling your details is free and saved automatically.\n- Paying **₹11/year** via Razorpay unlocks AI Chat for 365 days.\n- **1 Plan = 1 Data Input Chance** (no free resets). For billing help, email **dr.astro.support@gmail.com**.";
+      if (/tutorial|guide|search|find/.test(t)) return "- Type **tutorial** in the top search bar anytime to replay the 5-step walkthrough.\n- You can also type **settings**, **audio**, **language**, **voice**, **theme**, or **profile** in the top search bar to jump straight there.";
+      return "- Use **1. Input Data** to fill mandatory (*) Birth Details and optional Palm/Kundali files.\n- Use the **top search bar** to find **settings**, **audio**, **language**, or **tutorial** instantly.\n- Tap **🎓 Tutorial** above for the full 5-step walkthrough.";
+    }
+
+    async function sendGeminiHelpQuestion(presetText = '') {
+      if (isGeminiHelpBusy) return;
+      const inputEl = document.getElementById('geminiHelpInput');
+      const sendBtn = document.getElementById('geminiHelpSendBtn');
+      const question = (presetText || inputEl?.value || '').trim();
+      if (!question) return;
+      if (inputEl) inputEl.value = '';
+
+      appendGeminiHelpMessage('user', question);
+      const apiKey = (typeof getActiveJyotishGeminiKey === 'function' ? getActiveJyotishGeminiKey() : activeSessionKey) || '';
+      if (!apiKey) {
+        appendGeminiHelpMessage('ai', getOfflineSiteGuideAnswer(question));
+        return;
+      }
+
+      const thinking = appendGeminiHelpMessage('ai', '✨ Checking Dr. Astro guide...', true);
+      isGeminiHelpBusy = true;
+      if (sendBtn) sendBtn.disabled = true;
+
+      try {
+        const siteGuideContext =
+          "You are the friendly Website Help Assistant for Dr. Astro (https://danny-code-2029.github.io/Dr.-Astro/). " +
+          "Answer ONLY how to use the Dr. Astro website clearly in 2–5 short bullet points using simple everyday words (match the user's language including Hinglish). " +
+          "Website facts:\n" +
+          "- Setup order: Sign in with Google -> Link free Google AI Studio API key -> Fill mandatory (*) fields in '1. Input Data' (Full Name, Gender, DOB, Time of Birth, Place of Birth) -> Optional Both-Palms Photo (1 gallery photo of both palms facing up) & Optional Kundali PDF/JPEG -> Pay ₹11/year via Razorpay to unlock AI Chat.\n" +
+          "- 1 Plan = 1 Payment = 1 Data Input Chance (no free resets after saving). Unpaid data is saved automatically.\n" +
+          "- Chat supports English, Hinglish, and regional languages in English letters (Auto-Detect or fixed language in Settings).\n" +
+          "- Modes: Default Mode (simple everyday answers, charts hidden) vs Astrologer Mode (classical terms + shows 'View My Charts' button). Users can switch modes anytime in Chat or Settings.\n" +
+          "- Audio: Click '🔊 Listen' on replies, drag the speed slider (0.25x–2x) in Chat or Settings. In Settings -> Audio Voice Model, single-click tests a voice and double-click selects it.\n" +
+          "- Chat Sidebar: Tap ⋮ next to any chat to Pin, Rename, or Delete.\n" +
+          "- Top Search Bar: Works like a Find tool—type tutorial, settings, audio, voice, speed, language, theme, profile, api key, or support.\n" +
+          "- Support Email: dr.astro.support@gmail.com.";
+
+        const res = await fetchGeminiWithFallback({
+          system_instruction: { parts: [{ text: siteGuideContext }] },
+          contents: [{ role: 'user', parts: [{ text: question }] }]
+        });
+        const reply = res.text || getOfflineSiteGuideAnswer(question);
+        if (thinking) thinking.innerHTML = formatAstroReplyHtml(reply);
+      } catch (err) {
+        if (thinking) thinking.innerHTML = formatAstroReplyHtml(getOfflineSiteGuideAnswer(question));
+      } finally {
+        isGeminiHelpBusy = false;
+        if (sendBtn) sendBtn.disabled = false;
+        const box = document.getElementById('geminiHelpMessages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    // ========================================================================
+    // UNIVERSAL WEBSITE FIND BAR (FOR ALL USERS + VOLUNTEERS FOR OWNER)
+    // ========================================================================
+    function openSettingsAndFocus(targetId) {
+      const modal = document.getElementById('settingsModal');
+      if (modal && modal.classList.contains('hidden')) {
+        toggleSettingsModal();
+      }
+      if (targetId) {
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('ring-2', 'ring-blue-500');
+            setTimeout(() => el.classList.remove('ring-2', 'ring-blue-500'), 1800);
+          }
+        }, 160);
+      }
+    }
+
+    const WEBSITE_FIND_COMMANDS = [
+      { id: 'tutorial', icon: '🎓', title: 'Website Tutorial', desc: 'Replay the 5-step guide on how to use Dr. Astro', keys: 'tutorial guide walkthrough how to use help tour start', run: () => openAstroTutorial(0) },
+      { id: 'gemini_guide', icon: '✨', title: 'Ask Gemini Site Guide', desc: 'Open the right-side Gemini help panel', keys: 'gemini help assistant guide ask how to', run: () => toggleGeminiHelpSidebar(true) },
+      { id: 'settings', icon: '⚙️', title: 'Settings', desc: 'Theme, AI model, reading mode, language & voice', keys: 'settings preferences options menu', run: () => openSettingsAndFocus('') },
+      { id: 'language', icon: '🌐', title: 'Chat Reply Language', desc: 'Choose Auto-Detect, English, Hinglish or regional language', keys: 'language hinglish hindi odia bengali marathi tamil telugu auto detect translate', run: () => openSettingsAndFocus('userChatLanguageSelect') },
+      { id: 'audio_voice', icon: '🎙️', title: 'Audio Voice Model', desc: '1-click to test voices, 2-click to select', keys: 'audio voice tts sound speaker model listen', run: () => openSettingsAndFocus('userTtsVoiceList') },
+      { id: 'audio_speed', icon: '🔊', title: 'Audio Speaking Speed', desc: 'Adjust speaking speed slider (0.25x to 2x)', keys: 'speed pace slow fast slider audio speaking', run: () => openSettingsAndFocus('userTtsSpeedSlider') },
+      { id: 'reading_mode', icon: '🪐', title: 'Reading Style & Charts Access', desc: 'Switch between Default Mode and Astrologer Mode', keys: 'mode astrologer default simple reading charts access', run: () => openSettingsAndFocus('userReadingModeSelect') },
+      { id: 'ai_model', icon: '🧠', title: 'Gemini AI Model Engine', desc: 'Pick or refresh live Google Gemini models', keys: 'model ai engine gemini hydrogen carbon neon flash', run: () => openSettingsAndFocus('userGeminiModelSelect') },
+      { id: 'theme', icon: '🌙', title: 'Color Theme (Light / Dark)', desc: 'Switch between Light, Dark, or System mode', keys: 'theme dark light system color night mode', run: () => openSettingsAndFocus('themeBtnDark') },
+      { id: 'api_key', icon: '🔑', title: 'API Key Vault', desc: 'View or update your saved Gemini API key', keys: 'api key vault google ai studio token', run: () => toggleLoginModal() },
+      { id: 'profile', icon: '👤', title: 'My Profile', desc: 'Edit your name, photo and details', keys: 'profile account photo avatar name edit', run: () => openProfileModal() },
+      { id: 'input_data', icon: '📝', title: '1. Input Data (Birth, Palm & Kundali)', desc: 'Open birth details, palm photo & Kundali upload', keys: 'input data birth dob palm photo kundali upload file', run: () => { document.body.classList.remove('astro-chat-mode'); switchToOrbitSection(0); } },
+      { id: 'open_chat', icon: '💬', title: 'Dr. Astro AI Chat', desc: 'Jump to your AI chat window', keys: 'chat ask question messages history', run: () => { if (isCurrentUserAdmin() || (currentUserSubscriptionState.hasActivePlan && currentUserSubscriptionState.profileLocked)) openAstroChatMode(); else showStatusToast('🔒 Complete Input Data & ₹11 unlock first.'); } },
+      { id: 'new_chat', icon: '＋', title: 'Start New Chat', desc: 'Open a fresh chat thread', keys: 'new chat fresh thread start', run: () => { if (isCurrentUserAdmin() || (currentUserSubscriptionState.hasActivePlan && currentUserSubscriptionState.profileLocked)) { openAstroChatMode(); startNewAstroChatSession(true); } else showStatusToast('🔒 Unlock AI Chat first.'); } },
+      { id: 'view_charts', icon: '📊', title: 'View My Charts', desc: 'Open Kundali, Navamsa, Sudarshan & Dasa (Astrologer Mode)', keys: 'view charts kundali rasi navamsa sudarshan dasa shadvarga', run: () => openChartsFromChat() },
+      { id: 'about', icon: 'ℹ️', title: 'About & Support Email', desc: 'References, privacy info & dr.astro.support@gmail.com', keys: 'about support contact email privacy refund help', run: () => openAboutModal() },
+      { id: 'codes', icon: '⌨️', title: 'Keyboard Shortcuts (codes)', desc: 'View all keyboard shortcuts', keys: 'codes shortcuts keyboard keys', run: () => openShortcutsModal() },
+      { id: 'logout', icon: '🚪', title: 'Log Out', desc: 'Sign out of Dr. Astro', keys: 'logout log out sign out exit', run: () => { if (confirm('Log out of Dr. Astro?')) handleMedicoLogout(); } }
+    ];
+
+    function runWebsiteFindCommand(cmdId) {
+      clearCaseSearch();
+      document.getElementById('headerCaseSearch')?.blur();
+      const cmd = WEBSITE_FIND_COMMANDS.find(c => c.id === cmdId);
+      if (cmd && typeof cmd.run === 'function') cmd.run();
+    }
+
+    function getMatchingWebsiteCommands(q) {
+      if (!q) return WEBSITE_FIND_COMMANDS.slice(0, 6);
+      return WEBSITE_FIND_COMMANDS.filter(c =>
+        c.title.toLowerCase().includes(q) ||
+        c.desc.toLowerCase().includes(q) ||
+        c.keys.toLowerCase().includes(q)
+      );
+    }
+
+    function handleCaseSearch(query) {
+      const q = (query || '').trim().toLowerCase();
       const dropdown = document.getElementById('searchResultsDropdown');
+      if (!dropdown) return;
+
+      // Instant keyword triggers
       if (q === 'codes') {
         clearCaseSearch();
         document.getElementById('headerCaseSearch')?.blur();
         openShortcutsModal();
         return;
       }
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
-      const matches = getStoredCases().filter(c => {
-        const details = (c.birthDetails || c.chiefComplaints || '').toLowerCase();
-        return c.name.toLowerCase().includes(q) || details.includes(q);
-      });
-dropdown.innerHTML = matches.length === 0
-        ? `<div class="px-4 py-3 text-xs text-slate-400">No saved volunteer matching "${escapeHtml(query)}"</div>`
-        : matches.map(c => {
-            const details = escapeHtml(c.birthDetails || c.chiefComplaints || 'Vedic Horoscope');
-            const vKey = normalizeVolunteerKey(c.name);
-            const vChatCount = astroChatSessions.filter(s => (s.volunteerKey || 'vol_general') === vKey).length;
-            return `<div onclick="loadCaseById('${escapeHtml(c.id)}')" class="px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer flex items-center justify-between gap-2 text-xs">
-              <span class="font-bold truncate">${escapeHtml(c.name)} <span class="font-normal text-slate-500 dark:text-slate-400">— ${details}</span></span>
-              <span class="text-[10px] bg-blue-600/15 text-blue-600 dark:text-blue-300 px-2 py-0.5 rounded-full font-clinical-mono shrink-0">💬 ${vChatCount}</span>
-            </div>`;
-          }).join('');
-      dropdown.classList.toggle('hidden', !q);
-    }
-    function clearCaseSearch() { document.getElementById('headerCaseSearch').value = ''; document.getElementById('searchResultsDropdown').classList.add('hidden'); document.getElementById('clearSearchBtn')?.classList.add('hidden'); }
+      if (q === 'tutorial') {
+        clearCaseSearch();
+        document.getElementById('headerCaseSearch')?.blur();
+        openAstroTutorial(0);
+        return;
+      }
 
+      document.getElementById('clearSearchBtn')?.classList.toggle('hidden', !q);
+
+      const matchedCmds = getMatchingWebsiteCommands(q);
+      const isAdmin = isCurrentUserAdmin();
+      const matchedCases = (isAdmin && q)
+        ? getStoredCases().filter(c => {
+            const details = (c.birthDetails || c.chiefComplaints || '').toLowerCase();
+            return c.name.toLowerCase().includes(q) || details.includes(q);
+          })
+        : [];
+
+      let html = '';
+
+      if (matchedCmds.length > 0) {
+        html += `<div class="px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 dark:bg-slate-900/60">Website Features</div>`;
+        html += matchedCmds.slice(0, 8).map(c => `
+          <div onclick="runWebsiteFindCommand('${escapeHtml(c.id)}')" class="px-4 py-2 hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer flex items-center gap-2.5 text-xs">
+            <span class="text-sm shrink-0">${c.icon}</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold truncate">${escapeHtml(c.title)}</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.desc)}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (isAdmin && matchedCases.length > 0) {
+        html += `<div class="px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-700">Saved Volunteers</div>`;
+        html += matchedCases.map(c => {
+          const details = escapeHtml(c.birthDetails || c.chiefComplaints || 'Vedic Horoscope');
+          const vKey = normalizeVolunteerKey(c.name);
+          const vChatCount = astroChatSessions.filter(s => (s.volunteerKey || 'vol_general') === vKey).length;
+          return `<div onclick="loadCaseById('${escapeHtml(c.id)}')" class="px-4 py-2.5 hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold truncate">${escapeHtml(c.name)} <span class="font-normal text-slate-500 dark:text-slate-400">— ${details}</span></span>
+            <span class="text-[10px] bg-blue-600/15 text-blue-600 dark:text-blue-300 px-2 py-0.5 rounded-full font-clinical-mono shrink-0">💬 ${vChatCount}</span>
+          </div>`;
+        }).join('');
+      }
+
+      if (!html) {
+        html = `<div class="px-4 py-3 text-xs text-slate-400">No match for "${escapeHtml(query)}". Try: settings, audio, language, tutorial, theme, profile</div>`;
+      }
+
+      dropdown.innerHTML = html;
+      dropdown.classList.remove('hidden');
+    }
+
+    function selectFirstMatchedCaseFromSearch() {
+      const q = (document.getElementById('headerCaseSearch')?.value || '').trim().toLowerCase();
+      if (!q) return;
+      const cmds = getMatchingWebsiteCommands(q);
+      if (cmds.length > 0) {
+        runWebsiteFindCommand(cmds[0].id);
+        return;
+      }
+      if (isCurrentUserAdmin()) {
+        const match = getStoredCases().find(c => {
+          const details = (c.birthDetails || c.chiefComplaints || '').toLowerCase();
+          return c.name.toLowerCase().includes(q) || details.includes(q);
+        });
+        if (match) loadCaseById(match.id);
+      }
+    }
+
+    function clearCaseSearch() { document.getElementById('headerCaseSearch').value = ''; document.getElementById('searchResultsDropdown').classList.add('hidden'); document.getElementById('clearSearchBtn')?.classList.add('hidden'); }
+       
     // 7. Astronomical Ephemeris, Shadvargas, Arudha Padas & SVG Kundali Engine
     function norm360(deg) { return ((deg % 360) + 360) % 360; }
     function dmsString(degInSign) {
@@ -8674,15 +9224,14 @@ function formatCrispSectionTitle(rawText) {
         const prevBtn = idx > 0
           ? `<button type="button" onclick="navigateMainSection(${idx}, -1)" class="chrome-pill-btn text-xs bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 shadow">⬅ Prev</button>`
           : `<span></span>`;
-let nextBtn = '';
-          if (idx === 1 && !isCurrentUserAdmin() && !currentUserSubscriptionState.profileLocked) {
+if (idx === 0 && !isCurrentUserAdmin() && !currentUserSubscriptionState.profileLocked) {
           if (!currentUserSubscriptionState.hasActivePlan) {
             nextBtn = `<button type="button" onclick="saveDataToServerAndOpenPayment()" class="chrome-pill-btn text-xs gemini-chrome-fab text-white px-5 py-2.5 shadow-lg font-bold">Next: Save &amp; Unlock Chat (₹11/Yr) ➔</button>`;
           } else {
             nextBtn = `<button type="button" onclick="confirmAndLockBirthProfile()" class="chrome-pill-btn text-xs gemini-chrome-fab text-white px-5 py-2.5 shadow-lg font-bold">💾 Save Data (One-Time) &amp; Open Chat ➔</button>`;
           }
         } else if (idx < lastVisibleIdx) {
-          nextBtn = `<button type="button" onclick="navigateMainSection(${idx}, 1)" class="chrome-pill-btn text-xs bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 shadow">Next ➔</button>`;
+     nextBtn = `<button type="button" onclick="navigateMainSection(${idx}, 1)" class="chrome-pill-btn text-xs bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 shadow">Next ➔</button>`;
         } else {
           nextBtn = `<button type="button" onclick="triggerFinalGenerateAndPopup()" class="chrome-pill-btn text-xs gemini-chrome-fab text-white px-6 py-2.5 shadow-lg font-bold">Generate</button>`;
         }
@@ -8705,15 +9254,15 @@ let nextBtn = '';
       if (targetIndex === currentOrbitSectionIndex || targetIndex < 0 || targetIndex >= sections.length || isOrbitAnimating) return;
       // Allow moving freely between Section 1 (Birth Data) and Section 2 (Palm Vision) during Data Collection,
       // and require One-Time Save before opening Charts/Chat (Sections 3+)
-if (!isCurrentUserAdmin() && targetIndex > 1 && (!currentUserSubscriptionState.hasActivePlan || !currentUserSubscriptionState.profileLocked)) {
-    showStatusToast(
-      !currentUserSubscriptionState.hasActivePlan
-        ? '🔒 Complete Section 2 & ₹11 payment to unlock your AI Chat & Charts.'
-        : '💾 Save your birth & palm details (one-time) first to unlock charts & AI chat.'
-    );
-    return;
-  }
-      const oldSec = sections[currentOrbitSectionIndex];
+if (!isCurrentUserAdmin() && targetIndex > 0 && (!currentUserSubscriptionState.hasActivePlan || !currentUserSubscriptionState.profileLocked)) {
+        showStatusToast(
+          !currentUserSubscriptionState.hasActivePlan
+            ? '🔒 Complete Input Data & ₹11 payment to unlock your AI Chat.'
+            : '💾 Save your Input Data (one-time) first to unlock AI Chat.'
+        );
+        return;
+      }
+         const oldSec = sections[currentOrbitSectionIndex];
       const newSec = sections[targetIndex];
       if (!oldSec || !newSec) return;
 
