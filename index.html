@@ -3734,9 +3734,9 @@ function applyAnnualProfileLockUI() {
 
 try {
         const idToken = await currentGoogleUser.getIdToken();
-        const lockRes = await fetch("https://dr-astro-api.satya-srinivash1234.workers.dev/lock-profile", {
-          method: "POST",
-          headers: {
+        const lockRes = await fetch("https://dr-astro-api.dr-astro-app.workers.dev/lock-profile", {
+        method: "POST",
+        headers: {
             "Content-Type": "application/json",
             "Authorization": "Bearer " + idToken
           },
