@@ -3118,8 +3118,8 @@ body.public-landing-active > #geminiHelpSidebar,
     window.ADMIN_OWNER_UID = "kc0vq5nH3COvzYjKXC04x5JIUS43";
     window.ADMIN_OWNER_EMAIL = "";
     window.BANNED_RESIDUE_EMAIL = "";
-    window.STORE_REVIEWER_PASSCODE = "JYOTISH-REVIEW-2026";
-    // Loaded dynamically from Firestore site_settings/monetization_config (never hardcoded here)
+    window.STORE_REVIEWER_PASSCODE = "";
+ // Loaded dynamically from Firestore site_settings/monetization_config (never hardcoded here)
     window.MERCHANT_UPI_ID = "";
     window.MERCHANT_UPI_NAME = "Dr Astro Jyotish AI";
     window.ANNUAL_PLAN_AMOUNT_INR = "11.00";
@@ -3566,15 +3566,12 @@ async function syncAnnualProfileLockFromServer(user) {
         applyAnnualProfileLockUI();
         return;
       }
-     const emailKey = normalizeEmail(user.email);
+const emailKey = normalizeEmail(user.email);
       let data = null;
       try {
         const snap = await db.collection("subscriptions").doc(emailKey).get();
         if (snap.exists) data = snap.data();
       } catch (e) {}
-      if (!data) {
-        try { data = JSON.parse(localStorage.getItem("jyotish_local_sub_" + emailKey) || "null"); } catch {}
-      }
 
 if (data) {
         currentUserSubscriptionState = {
@@ -3747,29 +3744,10 @@ try {
         currentUserSubscriptionState.profileLocked = true;
         currentUserSubscriptionState.lockedProfile = lockData.lockedProfile || profile;
         currentUserSubscriptionState.resetsRemaining = 0;
-      } catch (cloudFnErr) {
-        currentUserSubscriptionState.profileLocked = true;
-        currentUserSubscriptionState.lockedProfile = profile;
-        currentUserSubscriptionState.resetsRemaining = 0;
-        currentUserSubscriptionState.awaitingRenewalChoice = false;
-        try {
-          await db.collection("subscriptions").doc(emailKey).set({
-            profileLocked: true,
-            lockedProfile: profile,
-            resetsRemaining: 0,
-            awaitingRenewalChoice: false
-          }, { merge: true });
-        } catch (e) {}
-        try {
-          const cached = JSON.parse(localStorage.getItem("jyotish_local_sub_" + emailKey) || "{}");
-          cached.profileLocked = true;
-          cached.lockedProfile = profile;
-          cached.resetsRemaining = 0;
-          cached.awaitingRenewalChoice = false;
-          localStorage.setItem("jyotish_local_sub_" + emailKey, JSON.stringify(cached));
-        } catch (e) {}
+   } catch (cloudFnErr) {
+        alert("⚠️ Could not verify and lock your profile on the server (" + (cloudFnErr.message || "network error") + "). Please check your internet connection and tap Save again.");
+        return;
       }
-
       if (profile.palmDataUrl) {
         try { localStorage.setItem("jyotish_saved_palm_" + emailKey, profile.palmDataUrl); } catch (e) {}
       }
@@ -5321,10 +5299,15 @@ const DEFAULT_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
       }
     })();
 
-    // 2. App Store / Google Play Reviewer Passcode Unlock
+// 2. App Store / Google Play Reviewer Passcode Unlock (Disabled when passcode is empty)
     function unlockStoreReviewerAccess() {
+      const configured = (window.STORE_REVIEWER_PASSCODE || '').trim();
+      if (!configured) {
+        showStatusToast('🔒 Reviewer passcode access is disabled.');
+        return;
+      }
       const code = (document.getElementById('reviewerPasscodeInput')?.value || '').trim();
-      if (code === window.STORE_REVIEWER_PASSCODE) {
+      if (code === configured) {
         sessionStorage.setItem('jyotish_store_reviewer_unlocked', 'true');
         document.getElementById('privateAccessOverlay')?.classList.add('hidden');
         syncPopupBackgroundBlurState();
@@ -6222,13 +6205,10 @@ const utrInput = document.getElementById('upiUtrInput');
       const expiresAtMs = nowMs + window.ONE_YEAR_MS;
       let prevSubData = null;
 
-      try {
+ try {
         const snap = await db.collection('subscriptions').doc(emailKey).get();
         if (snap.exists) prevSubData = snap.data();
       } catch (e) {}
-      if (!prevSubData) {
-        try { prevSubData = JSON.parse(localStorage.getItem('jyotish_local_sub_' + emailKey) || 'null'); } catch {}
-      }
 
 const { allowedSet } = await fetchWebsiteAllowedEmailsSet();
       const isManuallyAllowed = currentPaymentPurpose !== 'reset' && allowedSet.has(emailKey);
@@ -6250,41 +6230,16 @@ const { allowedSet } = await fetchWebsiteAllowedEmailsSet();
           );
           return;
         }
-        if (!/^[a-zA-Z0-9]{8,22}$/.test(utrVal)) {
-          alert('Please complete the ₹11 UPI payment and enter your valid 12-digit UPI Ref / UTR number to verify & activate.');
+if (!/^[a-zA-Z0-9]{8,22}$/.test(utrVal)) {
+          alert('Please complete the ₹11 UPI payment and enter your valid 12-digit UPI Ref / UTR number.');
           return;
         }
-        const hadPreviousProfile = Boolean(prevSubData && prevSubData.lockedProfile);
-        const isMidYearReset = currentPaymentPurpose === 'reset';
-        const isRenewal = currentPaymentPurpose === 'renewal';
-
-        const subPayload = {
-          email: emailKey,
-          status: 'active',
-          amountINR: Number(window.ANNUAL_PLAN_AMOUNT_INR || 11),
-          utrRef: utrVal,
-          activatedAtISO: new Date(nowMs).toISOString(),
-          expiresAtMs: isMidYearReset && prevSubData?.expiresAtMs > nowMs ? prevSubData.expiresAtMs : expiresAtMs,
-          expiresAtISO: new Date(isMidYearReset && prevSubData?.expiresAtMs > nowMs ? prevSubData.expiresAtMs : expiresAtMs).toISOString(),
-          profileLocked: isMidYearReset ? false : (hadPreviousProfile ? Boolean(prevSubData.profileLocked) : false),
-          resetsRemaining: 0,
-          awaitingRenewalChoice: Boolean(isRenewal && hadPreviousProfile),
-          lockedProfile: isMidYearReset ? null : (hadPreviousProfile ? prevSubData.lockedProfile : null)
-        };
-try {
-          await db.collection('subscriptions').doc(emailKey).set(subPayload, { merge: true });
-          await db.collection('site_settings').doc('access_control').set({
-            emails: firebase.firestore.FieldValue.arrayUnion(emailKey)
-          }, { merge: true });
-        } catch (err) {
-          alert(
-            '⏳ Payment received? Automated verification is pending.\n\n' +
-            'If you paid via Razorpay, wait 5–10 seconds and tap Verify again. ' +
-            'If you paid directly via UPI QR, share your UTR (' + utrVal + ') and Gmail (' + emailKey + ') with Dr. Astro support for activation.'
-          );
-          return;
-        }
-      }
+        alert(
+          '⏳ Payment verification is handled server-side.\n\n' +
+          'Please wait 10 seconds after Razorpay payment and tap Verify again, or email your Gmail (' + emailKey + ') and UTR (' + utrVal + ') to dr.astro.support@gmail.com for manual activation.'
+        );
+        return;
+ }
       pendingSignupAuthMode = null;
          await enforcePrivateAccessGate(currentGoogleUser);
       await syncAnnualProfileLockFromServer(currentGoogleUser);
@@ -6399,15 +6354,11 @@ async function routeAfterAccessConfirmed(user) {
         return true;
       }
 
-      let subData = null;
+   let subData = null;
       try {
         const subSnap = await db.collection('subscriptions').doc(emailKey).get();
         if (subSnap.exists) subData = subSnap.data();
       } catch (e) {}
-      if (!subData) {
-        try { subData = JSON.parse(localStorage.getItem('jyotish_local_sub_' + emailKey) || 'null'); } catch {}
-      }
-
       const nowMs = Date.now();
       const { allowedSet } = await fetchWebsiteAllowedEmailsSet();
       const isExpired = Boolean(subData && subData.expiresAtMs && nowMs > subData.expiresAtMs);
@@ -6685,12 +6636,12 @@ function injectPrivacySettingsUI() {
        </div>
        <div>
          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Merchant UPI ID (Leave Blank When Using Razorpay)</label>
-         <input id="ownerMerchantUpiInput" type="text" value="${cfg.merchantUpiId}" placeholder="Leave blank when using Razorpay" class="w-full border rounded-xl px-2.5 py-1.5 text-xs font-clinical-mono bg-white dark:bg-slate-900" />
+  <input id="ownerMerchantUpiInput" type="text" value="${escapeHtml(cfg.merchantUpiId)}" placeholder="Leave blank when using Razorpay" class="w-full border rounded-xl px-2.5 py-1.5 text-xs font-clinical-mono bg-white dark:bg-slate-900" />
        </div>
        <div>
          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Razorpay Payment Page URL</label>
-         <input id="ownerGatewayUrlInput" type="url" value="${cfg.webGatewayPaymentUrl || ""}" placeholder="https://rzp.io/rzp/..." class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900" />
-       </div>
+         <input id="ownerGatewayUrlInput" type="url" value="${escapeHtml(cfg.webGatewayPaymentUrl || "")}" placeholder="https://rzp.io/rzp/..." class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900" />
+         </div>
        <div>
          <div class="flex items-center justify-between gap-2 mb-1">
            <label class="block text-[10px] font-bold uppercase text-slate-400">Global Default Gemini Model (For All Users)</label>
@@ -6766,7 +6717,7 @@ playStoreProductId: (document.getElementById("ownerPlaySkuInput")?.value || "dr_
 
       let html = `
         <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-emerald-950/40 border border-emerald-700/50 text-[11px]">
-          <span class="font-semibold text-emerald-300 truncate">${window.ADMIN_OWNER_EMAIL}</span>
+<span class="font-semibold text-emerald-300 truncate">${escapeHtml(window.ADMIN_OWNER_EMAIL)}</span>
           <span class="text-[10px] text-emerald-400 font-clinical-mono shrink-0 ml-2">Owner ★</span>
         </div>
       `;
@@ -6848,12 +6799,12 @@ playStoreProductId: (document.getElementById("ownerPlaySkuInput")?.value || "dr_
       document.getElementById('privateAccessOverlay')?.classList.add('hidden');
     }
 
-    async function enforcePrivateAccessGate(user) {
-      if (sessionStorage.getItem('jyotish_store_reviewer_unlocked') === 'true') {
+async function enforcePrivateAccessGate(user) {
+      if (window.STORE_REVIEWER_PASSCODE && sessionStorage.getItem('jyotish_store_reviewer_unlocked') === 'true') {
         document.getElementById('privateAccessOverlay')?.classList.add('hidden');
         return;
       }
-      let cfg = getPrivacyConfig();
+     let cfg = getPrivacyConfig();
       try {
         const snap = await db.collection('site_settings').doc('access_control').get();
         if (snap.exists) {
@@ -6874,9 +6825,9 @@ const userEmail = getUserEmailFromFirebase(user);
           const subSnap = await db.collection('subscriptions').doc(userEmail).get();
           if (subSnap.exists) subData = subSnap.data();
         } catch (e) {}
-        if (!subData) {
-          try { subData = JSON.parse(localStorage.getItem('jyotish_local_sub_' + userEmail) || 'null'); } catch {}
-        }
+           
+    // Server-verified Firestore subscription only (never trust localStorage)
+           
         hasActivePaidSub = Boolean(subData && subData.status === 'active' && subData.expiresAtMs && Date.now() <= subData.expiresAtMs);
       }
       const isAllowedUser = isCurrentUserAdmin(user) || hasActivePaidSub || (userEmail && cfg.emails.includes(userEmail));
