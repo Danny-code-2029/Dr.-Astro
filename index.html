@@ -1292,16 +1292,16 @@ body.public-landing-active > #geminiHelpSidebar,
 
         <div class="bg-indigo-50/70 border border-indigo-200 p-4 rounded-2xl space-y-2.5 text-indigo-950">
           <div class="font-bold text-xs">Step 1: Get Your Free Key (Takes 20 Seconds)</div>
-          <p class="text-[11px] text-indigo-900">Tap below to open Google AI Studio, click <strong>Create API Key</strong>, and copy the key starting with <code>AIzaSy...</code></p>
-          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="chrome-pill-btn bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 text-xs shadow">
+<p class="text-[11px] text-indigo-900">Tap below to open Google AI Studio, click <strong>Create API Key</strong>, and copy the key (starts with <code>AQ.</code> or <code>AIza...</code>).</p>
+             <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="chrome-pill-btn bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 text-xs shadow">
             ↗ Open Google AI Studio &amp; Create API Key
           </a>
         </div>
 
         <div class="space-y-2">
           <label class="block font-bold text-slate-800">Step 2: Paste &amp; Save Your Gemini API Key</label>
-          <input id="onboardingApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-clinical-mono bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none" />
-          <button type="button" onclick="saveOnboardingApiKeyAndEnter()" class="w-full chrome-pill-btn justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 shadow-lg text-sm">
+<input id="onboardingApiKeyInput" type="password" placeholder="AQ.... or AIzaSy..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-clinical-mono bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+             <button type="button" onclick="saveOnboardingApiKeyAndEnter()" class="w-full chrome-pill-btn justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 shadow-lg text-sm">
             <span>🔒 Save API Key &amp; Open Dr. Astro ➔</span>
           </button>
         </div>
@@ -3008,8 +3008,8 @@ body.public-landing-active > #geminiHelpSidebar,
 
     function sanitizeCrashText(str) {
       return String(str || "")
-        .replace(/AIza[0-9A-Za-z\-_]{20,}/g, "[REDACTED_API_KEY]")
-        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[REDACTED_EMAIL]")
+.replace(/(?:AIza|AQ\.)[0-9A-Za-z\-_.]{20,}/g, "[REDACTED_API_KEY]")
+           .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[REDACTED_EMAIL]")
         .slice(0, 1800);
     }
 
@@ -6329,11 +6329,11 @@ async function routeAfterAccessConfirmed(user) {
       enterQuestionnaireWorkspace(true);
     }
 
-    async function saveOnboardingApiKeyAndEnter() {
+async function saveOnboardingApiKeyAndEnter() {
       const inputEl = document.getElementById('onboardingApiKeyInput');
       const rawKey = (inputEl?.value || '').trim();
-      if (!rawKey || !rawKey.startsWith('AIza')) {
-        alert('Please paste a valid Gemini API key from Google AI Studio (starts with AIza...).');
+      if (!rawKey || (!rawKey.startsWith('AQ.') && !rawKey.startsWith('AIza')) || rawKey.length < 25) {
+        alert('Please paste a valid Gemini API key from Google AI Studio (starts with AQ. or AIza...).');
         return;
       }
       await saveKeyToCloudVault('onboardingApiKeyInput');
