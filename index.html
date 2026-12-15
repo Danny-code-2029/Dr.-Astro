@@ -4,10 +4,11 @@
 <!-- ============================================================================
      [SECTION 01] DOCUMENT HEAD, SEO META TAGS & TAILWIND CONFIGURATION
      ============================================================================ -->
-<head>
+  <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com https://api.qrserver.com; connect-src 'self' https://generativelanguage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://dr-astro-api.dr-astro-app.workers.dev https://nominatim.openstreetmap.org https://geocoding-api.open-meteo.com https://photon.komoot.io https://script.google.com https://script.googleusercontent.com https://asia-south1-danny-code-jyotish-vault.cloudfunctions.net; frame-src 'self' https://danny-code-jyotish-vault.firebaseapp.com https://accounts.google.com; manifest-src 'self' data:; object-src 'none'; base-uri 'self';" />
+     
   <!-- 1.1 Google Search Console Verification -->
   <meta name="google-site-verification" content="I0785uVeIRkrW6Ue63YVX0HmrvEGWhRWJCt3I32gG9Q" />
 
@@ -137,16 +138,14 @@
      (CALLOUTS, SMOOTH ORBIT STAGE, MOBILE BOTTOM RAIL, DARK MODE & SECURITY)
      ========================================================================== -->
   <style>
-    body {
+body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       letter-spacing: -0.01em;
-      -webkit-user-select: none;
-      user-select: none;
       overflow-x: hidden;
     }
-    input, textarea, select, #outputParagraphs, #inlineReadingOutput, #geminiModalOutput {
-      -webkit-user-select: text;
-      user-select: text;
+    button, nav, summary, .rail-item-btn, #rightSectionRail, #mobileBottomRail {
+      -webkit-user-select: none;
+      user-select: none;
     }
     .font-clinical-serif, .font-jyotish-serif {
       font-family: 'Source Serif 4', Georgia, serif;
@@ -843,9 +842,27 @@ body.public-landing-active > #geminiHelpSidebar,
       display: none !important;
     }
 
-    /* Missing Pre-Compiled Utility Fixes & Balanced Input Data Layout */
+ /* Missing Pre-Compiled Utility Fixes & Balanced Input Data Layout */
     #astroTutorialModal { z-index: 95; }
     #tutorialStepBody { min-height: 175px; }
+    #tutorialStepDots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    #tutorialStepDots > span {
+      display: inline-block;
+      height: 6px;
+      min-width: 8px;
+      border-radius: 9999px;
+      background-color: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+    #tutorialStepDots > span.bg-blue-600 {
+      min-width: 24px;
+      background-color: #2563eb;
+    }
     .h-56 { height: 14rem; }
     .palm-guide-flex {
       display: flex;
@@ -1290,10 +1307,23 @@ body.public-landing-active > #geminiHelpSidebar,
           </p>
         </div>
 
-        <div class="bg-indigo-50/70 border border-indigo-200 p-4 rounded-2xl space-y-2.5 text-indigo-950">
+<div class="bg-indigo-50/70 border border-indigo-200 p-4 rounded-2xl space-y-3 text-indigo-950">
           <div class="font-bold text-xs">Step 1: Get Your Free Key (Takes 20 Seconds)</div>
-<p class="text-[11px] text-indigo-900">Tap below to open Google AI Studio, click <strong>Create API Key</strong>, and copy the key (starts with <code>AQ.</code> or <code>AIza...</code>).</p>
-             <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="chrome-pill-btn bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 text-xs shadow">
+          <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+            <div class="bg-white border border-indigo-200 rounded-xl p-2 space-y-0.5">
+              <div class="font-extrabold text-indigo-600">1. Open</div>
+              <div class="text-slate-600">Sign in with your Gmail</div>
+            </div>
+            <div class="bg-white border border-indigo-200 rounded-xl p-2 space-y-0.5">
+              <div class="font-extrabold text-indigo-600">2. Click</div>
+              <div class="text-slate-600">Tap <strong>Create API key</strong></div>
+            </div>
+            <div class="bg-white border border-indigo-200 rounded-xl p-2 space-y-0.5">
+              <div class="font-extrabold text-indigo-600">3. Copy</div>
+              <div class="text-slate-600">Starts with <code>AQ.</code> / <code>AIza</code></div>
+            </div>
+          </div>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="chrome-pill-btn bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 text-xs shadow">
             ↗ Open Google AI Studio &amp; Create API Key
           </a>
         </div>
@@ -2975,6 +3005,55 @@ body.public-landing-active > #geminiHelpSidebar,
     </div>
   </div>
 
+<!-- Offline Status Banner -->
+  <div id="offlineBanner" style="display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:115;background:#b91c1c;color:#fff;padding:8px 16px;border-radius:9999px;font-size:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.3);" class="no-print">
+    You are offline — local edits are safe, but cloud sync &amp; AI require internet.
+  </div>
+
+  <!-- Reusable Confirmation & Alert Modal -->
+  <div id="appDialogBackdrop" style="display:none;position:fixed;inset:0;z-index:130;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:20px;max-width:440px;width:100%;padding:20px;box-shadow:0 24px 56px rgba(0,0,0,0.5);">
+      <h3 id="appDialogTitle" style="margin:0 0 8px;font-size:15px;font-weight:800;">Please Confirm</h3>
+      <p id="appDialogMsg" style="margin:0 0 18px;font-size:12.5px;line-height:1.55;color:#cbd5e1;white-space:pre-line;max-height:55vh;overflow-y:auto;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button id="appDialogCancel" type="button" style="padding:8px 14px;border-radius:9999px;border:1px solid #475569;background:transparent;color:#e2e8f0;font-size:12px;font-weight:600;cursor:pointer;">Cancel</button>
+        <button id="appDialogOk" type="button" style="padding:8px 18px;border-radius:9999px;border:none;background:#2563eb;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const banner = document.getElementById("offlineBanner");
+      const syncNet = () => { if (banner) banner.style.display = navigator.onLine ? "none" : "block"; };
+      window.addEventListener("online", syncNet);
+      window.addEventListener("offline", syncNet);
+      syncNet();
+
+      function openDialog(message, title, showCancel) {
+        return new Promise(resolve => {
+          const bg = document.getElementById("appDialogBackdrop");
+          const okBtn = document.getElementById("appDialogOk");
+          const cancelBtn = document.getElementById("appDialogCancel");
+          document.getElementById("appDialogTitle").textContent = title;
+          document.getElementById("appDialogMsg").textContent = message;
+          cancelBtn.style.display = showCancel ? "inline-block" : "none";
+          bg.style.display = "flex";
+          const done = val => {
+            bg.style.display = "none";
+            okBtn.onclick = null;
+            cancelBtn.onclick = null;
+            resolve(val);
+          };
+          okBtn.onclick = () => done(true);
+          cancelBtn.onclick = () => done(false);
+        });
+      }
+      window.appAlert = (msg, title = "Dr. Astro") => openDialog(msg, title, false);
+      window.appConfirm = (msg, title = "Confirm Action") => openDialog(msg, title, true);
+    })();
+  </script>
+
 <!-- ==========================================================================
      [SECTION 12] MODULAR JAVASCRIPT ENGINE
      (ASTRONOMICAL EPHEMERIS, ADMIN WATERMARK BYPASS, MOBILE BOTTOM RAIL & ORBIT)
@@ -3716,15 +3795,14 @@ function applyAnnualProfileLockUI() {
         return;
       }
 
-      const msg =
-        `CONFIRM FINAL SAVE (1 Plan = 1 Data Input Chance):\n\n` +
+const msg =
         `Name: ${profile.nativeName}\n` +
-        `DOB: ${profile.birthDate} at ${profile.birthTime}\n` +
+        `DOB: ${profile.birthDate}${profile.timeAccuracyMode === 'SURYA' ? ' (TOB Unknown)' : ' at ' + profile.birthTime}\n` +
         `Place: ${profile.birthPlaceName}\n` +
         `Both-Palms Photo: ${profile.palmDataUrl ? 'Uploaded ✓' : '⚠️ NOT UPLOADED (Cannot be added after locking!)'}\n\n` +
-        `There are NO free resets after saving. To change these details later, a new ₹11 payment is required. Save & open Astro AI Chat now?`;
+        `1 Plan = 1 Data Input Chance with NO free resets after saving. To change details later, a new ₹11 payment is required. Save & open Astro AI Chat now?`;
 
-      if (!confirm(msg)) return;
+      if (!(await appConfirm(msg, 'Confirm Final Save'))) return;
 
       const emailKey = normalizeEmail(currentGoogleUser.email);
       showStatusToast("💾 Saving your horoscope data...");
@@ -3769,46 +3847,51 @@ try {
       startUnifiedCheckout(email, true);
     }
 
+async function submitRenewalChoiceToWorker(action) {
+      if (!currentGoogleUser) throw new Error("Please sign in first.");
+      const idToken = await currentGoogleUser.getIdToken(true);
+      const res = await fetch("https://dr-astro-api.dr-astro-app.workers.dev/renewal-choice", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + idToken
+        },
+        body: JSON.stringify({ action })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "Renewal choice failed.");
+      return data;
+    }
+
     // Steps 20 & 21: Renewal 2-Option Handlers (Keep Previous Data vs Add New Data)
     async function chooseRenewalKeepData() {
-      const emailKey = normalizeEmail(currentGoogleUser?.email || "");
+      showStatusToast("🔄 Confirming renewal choice...");
+      try {
+        await submitRenewalChoiceToWorker("keep");
+      } catch (err) {
+        await appAlert("⚠️ Could not save renewal choice: " + (err.message || err), "Renewal Error");
+        return;
+      }
       currentUserSubscriptionState.profileLocked = true;
       currentUserSubscriptionState.awaitingRenewalChoice = false;
-      try {
-        await db.collection("subscriptions").doc(emailKey).set({
-          profileLocked: true,
-          awaitingRenewalChoice: false
-        }, { merge: true });
-      } catch (e) {}
-      try {
-        const cached = JSON.parse(localStorage.getItem("jyotish_local_sub_" + emailKey) || "{}");
-        cached.profileLocked = true;
-        cached.awaitingRenewalChoice = false;
-        localStorage.setItem("jyotish_local_sub_" + emailKey, JSON.stringify(cached));
-      } catch (e) {}
       applyAnnualProfileLockUI();
       await routeAfterAccessConfirmed(currentGoogleUser);
     }
 
 async function chooseRenewalAddNewData() {
       const emailKey = normalizeEmail(currentGoogleUser?.email || "");
+      showStatusToast("🔄 Unlocking new chart input...");
+      try {
+        await submitRenewalChoiceToWorker("new");
+      } catch (err) {
+        await appAlert("⚠️ Could not unlock new data input: " + (err.message || err), "Renewal Error");
+        return;
+      }
       currentUserSubscriptionState.profileLocked = false;
       currentUserSubscriptionState.resetsRemaining = 0;
       currentUserSubscriptionState.awaitingRenewalChoice = false;
-      try {
-        await db.collection("subscriptions").doc(emailKey).set({
-          profileLocked: false,
-          resetsRemaining: 0,
-          awaitingRenewalChoice: false
-        }, { merge: true });
-      } catch (e) {}
-      try {
-        const cached = JSON.parse(localStorage.getItem("jyotish_local_sub_" + emailKey) || "{}");
-        cached.profileLocked = false;
-        cached.resetsRemaining = 0;
-        cached.awaitingRenewalChoice = false;
-        localStorage.setItem("jyotish_local_sub_" + emailKey, JSON.stringify(cached));
-      } catch (e) {}
+      currentUserSubscriptionState.lockedProfile = null;
+      localStorage.removeItem("jyotish_local_sub_" + emailKey);
 
 // Clear old form fields, working draft, palm photo, Kundali file & chat so data input starts fresh
       localStorage.removeItem("jyotish_working_draft_v1");
@@ -4498,8 +4581,10 @@ function getFirstName(rawName) {
         return;
       }
       const hintEl = document.getElementById("liveGeminiModelsHint");
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`);
+try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=100`, {
+          headers: { "x-goog-api-key": apiKey }
+        });
         if (!res.ok) throw new Error("Could not fetch live Gemini models");
         const data = await res.json();
         const raw = Array.isArray(data?.models) ? data.models : [];
@@ -5523,9 +5608,7 @@ function triggerCaptureShield() {
     }
     function dismissCaptureShield() { document.body.classList.remove('capture-shield-active'); }
 
-    function initAntiCaptureProtection() {
-      document.addEventListener('visibilitychange', () => { if (document.hidden) triggerCaptureShield(); });
-      window.addEventListener('blur', () => { triggerCaptureShield(); });
+function initAntiCaptureProtection() {
       window.addEventListener('keydown', (e) => {
         if (isPublicLandingActive()) return;
         if (e.key === 'PrintScreen' || (e.metaKey && e.shiftKey && ['3', '4', '5', 's', 'S'].includes(e.key))) {
@@ -6411,12 +6494,8 @@ if (isTrueAdminAccount(user) && user?.email) {
         }
       } catch (err) {}
 
-      if (!loadedKey) {
-        const localBackup = localStorage.getItem('jyotish_uid_vault_' + user.uid);
-        if (localBackup) {
-          try { loadedKey = atob(localBackup); } catch (e) {}
-        }
-      }
+// Clear any legacy Base64 key previously stored in localStorage
+      localStorage.removeItem('jyotish_uid_vault_' + user.uid);
 
       loadMedicoProfileUI();
       if (loadedKey) {
@@ -6476,8 +6555,8 @@ async function signInWithGoogle(hintEmail = '') {
       if (!currentGoogleUser) { showStatusToast('⚠️ Please sign in with Google first.'); return; }
       const rawKey = document.getElementById(inputElementId).value.trim();
       if (!rawKey) { showStatusToast('⚠️ Please paste your Dr. Astro Gemini API key'); return; }
-      const encoded = btoa(rawKey);
-      localStorage.setItem('jyotish_uid_vault_' + currentGoogleUser.uid, encoded);
+ const encoded = btoa(rawKey);
+      localStorage.removeItem('jyotish_uid_vault_' + currentGoogleUser.uid);
       try {
         await db.collection('jyotish_vault').doc(currentGoogleUser.uid).set({
           email: currentGoogleUser.email,
@@ -6486,7 +6565,10 @@ async function signInWithGoogle(hintEmail = '') {
           appNickname: "Dr. Astro",
           updatedAt: new Date().toISOString()
         }, { merge: true });
-      } catch (err) {}
+      } catch (err) {
+        await appAlert('⚠️ Could not save your API key to Cloud Vault (' + (err.message || 'network error') + '). Please try again.', 'Vault Save Failed');
+        return;
+      }
 const inp = document.getElementById(inputElementId);
       if (inp) inp.value = '';
       activeSessionKey = rawKey;
@@ -8494,11 +8576,14 @@ currentOutputMode = newMode;
             };
           }
 
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
             {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-goog-api-key": apiKey
+              },
               body: JSON.stringify(reqBody)
             }
           );
