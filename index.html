@@ -3253,7 +3253,7 @@ body.public-landing-active > #geminiHelpSidebar,
       // Auto-upload to Firestore crash_reports if user is authenticated
       try {
         if (auth?.currentUser) {
-          await db.collection("crash_reports").add(report);
+await db.collection("crash_reports").doc(auth.currentUser.uid).set(report);
         }
       } catch (e) {}
     }
