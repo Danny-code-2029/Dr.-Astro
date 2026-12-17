@@ -9,9 +9,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com https://api.qrserver.com; connect-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://www.googleapis.com https://apis.google.com https://generativelanguage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://dr-astro-api.dr-astro-app.workers.dev https://nominatim.openstreetmap.org https://geocoding-api.open-meteo.com https://photon.komoot.io https://script.google.com https://script.googleusercontent.com https://asia-south1-danny-code-jyotish-vault.cloudfunctions.net; frame-src 'self' https://danny-code-jyotish-vault.firebaseapp.com https://accounts.google.com; manifest-src 'self' data:; object-src 'none'; base-uri 'self';" />
        
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
   <!-- 1.1 Google Search Console Verification -->
   <meta name="google-site-verification" content="I0785uVeIRkrW6Ue63YVX0HmrvEGWhRWJCt3I32gG9Q" />
-
+       
 <!-- 1.2 SEO Title, Rich Meta Tags, Open Graph, Favicon & Dynamic Canonical -->
   <title>Dr. Astro — Vedic Kundali, Sudarshan Chakra &amp; AI Palm Reading</title>
   <meta name="description" content="Dr. Astro — Personal Vedic Horoscope (Kundali), Sudarshan Chakra &amp; AI Palm Reading Portal. Calculate D-1 Rasi, D-9 Navamsa, Shadvarga, Jaimini Arudha Padas, Ayurdaya &amp; Vimshottari Dasa." />
@@ -881,9 +883,57 @@ body.public-landing-active > #geminiHelpSidebar,
       .sm\:flex-row,
       .palm-guide-flex { flex-direction: row; align-items: center; }
     }
-    @media (min-width: 1024px) {
+@media (min-width: 1024px) {
       .lg\:col-span-6 { grid-column: span 6 / span 6; }
       .input-uploads-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+
+    /* Mobile Safe-Area Bottom Padding (iPhone/Android Gesture Bars) */
+    #mobileBottomRail {
+      padding-bottom: calc(0.45rem + env(safe-area-inset-bottom));
+    }
+    #astroChatWorkspace > div > div:last-child {
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
+
+    /* Visible Desktop Right-Rail Discovery Handle */
+    #desktopRailToggleTab {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      #desktopRailToggleTab.rail-tab-visible {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        position: fixed;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+        z-index: 44;
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        padding: 12px 6px;
+        border-radius: 12px 0 0 12px;
+        background: #0f172a;
+        color: #93c5fd;
+        border: 1.5px solid #3b82f6;
+        border-right: none;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        box-shadow: -4px 4px 16px rgba(2, 6, 23, 0.45);
+        transition: background-color 0.16s ease, color 0.16s ease, right 0.2s ease;
+      }
+      #desktopRailToggleTab.rail-tab-visible:hover {
+        background: #2563eb;
+        color: #ffffff;
+      }
+      body.public-landing-active #desktopRailToggleTab,
+      body.astro-chat-mode #desktopRailToggleTab,
+      body.popup-blur-active #desktopRailToggleTab {
+        display: none !important;
+      }
     }
   </style>
 </head>
@@ -3021,7 +3071,7 @@ body.public-landing-active > #geminiHelpSidebar,
     </div>
   </div>
 
-  <script>
+<script>
     (function () {
       const banner = document.getElementById("offlineBanner");
       const syncNet = () => { if (banner) banner.style.display = navigator.onLine ? "none" : "block"; };
@@ -3029,6 +3079,7 @@ body.public-landing-active > #geminiHelpSidebar,
       window.addEventListener("offline", syncNet);
       syncNet();
 
+      let activeDialogDismiss = null;
       function openDialog(message, title, showCancel) {
         return new Promise(resolve => {
           const bg = document.getElementById("appDialogBackdrop");
@@ -3042,17 +3093,88 @@ body.public-landing-active > #geminiHelpSidebar,
             bg.style.display = "none";
             okBtn.onclick = null;
             cancelBtn.onclick = null;
+            bg.onclick = null;
+            activeDialogDismiss = null;
             resolve(val);
           };
+          activeDialogDismiss = () => done(false);
           okBtn.onclick = () => done(true);
           cancelBtn.onclick = () => done(false);
+          bg.onclick = (e) => { if (e.target === bg) done(false); };
         });
       }
       window.appAlert = (msg, title = "Dr. Astro") => openDialog(msg, title, false);
       window.appConfirm = (msg, title = "Confirm Action") => openDialog(msg, title, true);
+
+      // Global Backdrop Click & Escape Key Closer for All Modals
+      const closableModalIds = [
+        "profileModal", "storageModal", "aboutModal", "loginModal",
+        "settingsModal", "geminiModal", "summaryPopupModal",
+        "astroTutorialModal", "legalPolicyModal"
+      ];
+      closableModalIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("click", (e) => {
+            if (e.target === el) {
+              if (id === "astroTutorialModal" && typeof closeAstroTutorial === "function") closeAstroTutorial();
+              else el.classList.add("hidden");
+            }
+          });
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (activeDialogDismiss) { activeDialogDismiss(); return; }
+        const helpSide = document.getElementById("geminiHelpSidebar");
+        if (helpSide && helpSide.classList.contains("help-open")) {
+          if (typeof toggleGeminiHelpSidebar === "function") toggleGeminiHelpSidebar(false);
+          else helpSide.classList.remove("help-open");
+          return;
+        }
+        for (const id of closableModalIds) {
+          const el = document.getElementById(id);
+          if (el && !el.classList.contains("hidden")) {
+            if (id === "astroTutorialModal" && typeof closeAstroTutorial === "function") closeAstroTutorial();
+            else el.classList.add("hidden");
+            return;
+          }
+        }
+      });
+
+      // Visible Desktop Right-Rail Discovery Handle ("Sections ◀")
+      const tab = document.createElement("button");
+      tab.id = "desktopRailToggleTab";
+      tab.type = "button";
+      tab.className = "no-print";
+      tab.title = "Open Sections Menu";
+      tab.textContent = "Sections ◀";
+      tab.onclick = () => {
+        const rail = document.getElementById("rightSectionRail");
+        if (rail) rail.classList.toggle("rail-open");
+      };
+      document.body.appendChild(tab);
+
+      const syncRailTab = () => {
+        const rail = document.getElementById("rightSectionRail");
+        const visible = Boolean(
+          rail &&
+          rail.querySelectorAll(".rail-item-btn").length > 1 &&
+          getComputedStyle(rail).display !== "none"
+        );
+        tab.classList.toggle("rail-tab-visible", visible);
+      };
+      setInterval(syncRailTab, 1200);
+      window.addEventListener("load", () => {
+        syncRailTab();
+        if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        }
+      });
     })();
   </script>
-
+     
 <!-- ==========================================================================
      [SECTION 12] MODULAR JAVASCRIPT ENGINE
      (ASTRONOMICAL EPHEMERIS, ADMIN WATERMARK BYPASS, MOBILE BOTTOM RAIL & ORBIT)
@@ -3254,7 +3376,7 @@ let kundaliFileBase64 = null;
       }
     }
 
-    function handleKundaliFileUpload(input) {
+async function handleKundaliFileUpload(input) {
       if (!isCurrentUserAdmin() && currentUserSubscriptionState.profileLocked) {
         if (input) input.value = "";
         showStatusToast("🔒 Your uploaded files are locked for this annual plan.");
@@ -3262,8 +3384,17 @@ let kundaliFileBase64 = null;
       }
       const file = input.files?.[0];
       if (!file) return;
-      if (file.size > 4 * 1024 * 1024) {
-        alert("Please choose a Kundali PDF or photo smaller than 4 MB.");
+      const isImage = Boolean(file.type && file.type.startsWith("image/"));
+      if (isImage && file.size > 10 * 1024 * 1024) {
+        await appAlert("Please choose a Kundali image smaller than 10 MB.", "File Too Large");
+        input.value = "";
+        return;
+      }
+      if (!isImage && file.size > 330 * 1024) {
+        await appAlert(
+          "This PDF is " + Math.round(file.size / 1024) + " KB, which exceeds the 330 KB Cloud Vault PDF limit.\n\nPlease compress the PDF below 330 KB, or upload a clear screenshot/photo (JPEG/PNG) of your Kundali instead — photos are auto-compressed automatically.",
+          "Kundali PDF Too Large"
+        );
         input.value = "";
         return;
       }
@@ -3271,7 +3402,7 @@ let kundaliFileBase64 = null;
       const reader = new FileReader();
       reader.onload = (e) => {
         const rawResult = e.target.result;
-        if (file.type && file.type.startsWith("image/")) {
+        if (isImage) {
           const tempImg = new Image();
           tempImg.onload = () => {
             const maxDim = 1000;
@@ -3285,7 +3416,8 @@ let kundaliFileBase64 = null;
             canvas.width = w;
             canvas.height = h;
             canvas.getContext("2d").drawImage(tempImg, 0, 0, w, h);
-            const compressed = canvas.toDataURL("image/jpeg", 0.78);
+            let compressed = canvas.toDataURL("image/jpeg", 0.78);
+            if (compressed.length >= 440000) compressed = canvas.toDataURL("image/jpeg", 0.58);
             restoreSavedKundaliFile(compressed, file.name);
             if (emailKey) {
               try {
@@ -3297,7 +3429,7 @@ let kundaliFileBase64 = null;
           tempImg.src = rawResult;
         } else {
           restoreSavedKundaliFile(rawResult, file.name);
-          if (emailKey && rawResult.length < 1200000) {
+          if (emailKey) {
             try {
               localStorage.setItem("jyotish_saved_kundali_" + emailKey, JSON.stringify({ name: file.name, dataUrl: rawResult }));
             } catch (err) {}
@@ -3307,7 +3439,7 @@ let kundaliFileBase64 = null;
       };
       reader.readAsDataURL(file);
     }
-
+       
     function clearKundaliFile(force = false) {
       if (!force && !isCurrentUserAdmin() && currentUserSubscriptionState.profileLocked) {
         showStatusToast("🔒 Your uploaded files are locked for this annual plan.");
@@ -3437,13 +3569,13 @@ if (draft.palmDataUrl) restoreSavedPalmImage(draft.palmDataUrl);
         }
       });
 
-      if (missingLabels.length > 0) {
+if (missingLabels.length > 0) {
         switchToOrbitSection(0);
         if (firstMissingEl) {
           firstMissingEl.scrollIntoView({ behavior: "smooth", block: "center" });
           firstMissingEl.focus();
         }
-        alert("Please fill all mandatory (*) fields before continuing:\n\n• " + missingLabels.join("\n• "));
+        appAlert("Please fill all mandatory (*) fields before continuing:\n\n• " + missingLabels.join("\n• "), "Required Fields Missing");
         return false;
       }
       return true;
@@ -3781,36 +3913,47 @@ function applyAnnualProfileLockUI() {
       }
     }
 
-// 1 Plan = 1 Payment = 1 Data Input Chance -> Save & Open Chat
+let isLockingBirthProfile = false;
+
+    // 1 Plan = 1 Payment = 1 Data Input Chance -> Save & Open Chat
     async function confirmAndLockBirthProfile() {
-      if (!currentGoogleUser) { alert("Please sign in first."); return; }
+      if (isLockingBirthProfile) return;
+      if (!currentGoogleUser) { await appAlert("Please sign in first.", "Sign In Required"); return; }
       if (!validateMandatoryInputData()) return;
+      computeFullHoroscope();
       const profile = buildCurrentInputProfilePayload();
 
       if (isCurrentUserAdmin()) {
-        computeFullHoroscope();
         saveCurrentCaseToStorage(false);
         openAstroChatMode();
         return;
       }
 
-const msg =
+      const st = currentHoroscopeState;
+      const lagnaPreview = st ? `${RASIS[st.lagnaVargas.rasiIdx].name} (${RASIS[st.lagnaVargas.rasiIdx].eng}) Lagna` : "";
+      const moonPreview = st ? `${st.planets.Moon.vargas.d1} Moon` : "";
+      const coordPreview = `${Number(profile.birthLat).toFixed(2)}°N, ${Number(profile.birthLon).toFixed(2)}°E`;
+
+      const msg =
         `Name: ${profile.nativeName}\n` +
         `DOB: ${profile.birthDate}${profile.timeAccuracyMode === 'SURYA' ? ' (TOB Unknown)' : ' at ' + profile.birthTime}\n` +
-        `Place: ${profile.birthPlaceName}\n` +
-        `Both-Palms Photo: ${profile.palmDataUrl ? 'Uploaded ✓' : '⚠️ NOT UPLOADED (Cannot be added after locking!)'}\n\n` +
+        `Place: ${profile.birthPlaceName} (${coordPreview})\n` +
+        (st ? `Computed Chart: ${lagnaPreview} • ${moonPreview}\n` : '') +
+        `Both-Palms Photo: ${profile.palmDataUrl ? 'Uploaded ✓' : '⚠️ NOT UPLOADED (Cannot be added after locking!)'}\n` +
+        `Existing Kundali: ${profile.kundaliDataUrl ? (profile.kundaliFileName || 'Attached ✓') : 'Not uploaded'}\n\n` +
         `1 Plan = 1 Data Input Chance with NO free resets after saving. To change details later, a new ₹11 payment is required. Save & open Astro AI Chat now?`;
 
-      if (!(await appConfirm(msg, 'Confirm Final Save'))) return;
+      if (!(await appConfirm(msg, 'Verify Details Before Final Lock'))) return;
 
+      isLockingBirthProfile = true;
       const emailKey = normalizeEmail(currentGoogleUser.email);
-      showStatusToast("💾 Saving your horoscope data...");
+      showStatusToast("⏳ Locking your horoscope data on server...");
 
-try {
+      try {
         const idToken = await currentGoogleUser.getIdToken();
         const lockRes = await fetch("https://dr-astro-api.dr-astro-app.workers.dev/lock-profile", {
-        method: "POST",
-        headers: {
+          method: "POST",
+          headers: {
             "Content-Type": "application/json",
             "Authorization": "Bearer " + idToken
           },
@@ -3821,9 +3964,14 @@ try {
         currentUserSubscriptionState.profileLocked = true;
         currentUserSubscriptionState.lockedProfile = lockData.lockedProfile || profile;
         currentUserSubscriptionState.resetsRemaining = 0;
-   } catch (cloudFnErr) {
-        alert("⚠️ Could not verify and lock your profile on the server (" + (cloudFnErr.message || "network error") + "). Please check your internet connection and tap Save again.");
+      } catch (cloudFnErr) {
+        await appAlert(
+          "⚠️ Could not verify and lock your profile on the server (" + (cloudFnErr.message || "network error") + "). Please check your internet connection and tap Save again.",
+          "Server Lock Failed"
+        );
         return;
+      } finally {
+        isLockingBirthProfile = false;
       }
       if (profile.palmDataUrl) {
         try { localStorage.setItem("jyotish_saved_palm_" + emailKey, profile.palmDataUrl); } catch (e) {}
@@ -5239,8 +5387,112 @@ function getChatLanguageDirective() {
       sendAstroChatMessage();
     }
 
+let astroChatAbortController = null;
+
+    async function fetchGeminiStreamWithFallback(payload, onChunk, signal = null, options = {}) {
+      const apiKey = getActiveJyotishGeminiKey().trim();
+      if (!apiKey) {
+        return { text: "", error: "Gemini API key is missing. Unlock your Cloud API Vault first." };
+      }
+
+      const activeMode = typeof getAstroReadingMode === "function" ? getAstroReadingMode() : "simple";
+      const targetThinkingLevel = String(options.thinkingLevel || (activeMode === "simple" ? "LOW" : "MEDIUM")).toUpperCase();
+      const models = getPreferredGeminiModelsList();
+      let lastErrorMsg = "All Gemini models failed.";
+
+      for (const model of models) {
+        if (signal?.aborted) return { text: "", aborted: true, error: null };
+        let fullText = "";
+        try {
+          const reqBody = { ...payload };
+          if (/^gemini-(4|3)/i.test(model)) {
+            reqBody.generationConfig = {
+              ...(payload.generationConfig || {}),
+              thinkingConfig: { thinkingLevel: targetThinkingLevel }
+            };
+          }
+
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-goog-api-key": apiKey
+              },
+              body: JSON.stringify(reqBody),
+              signal
+            }
+          );
+
+          if (!res.ok) {
+            let errText = `HTTP ${res.status} on ${model}`;
+            try {
+              const errJson = await res.json();
+              errText = errJson?.error?.message || errText;
+            } catch {}
+            lastErrorMsg = errText;
+            continue;
+          }
+
+          if (!res.body || !res.body.getReader) {
+            return await fetchGeminiWithFallback(payload, apiKey, options);
+          }
+
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder("utf-8");
+          let buffer = "";
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n");
+            buffer = lines.pop() || "";
+
+            for (const rawLine of lines) {
+              const line = rawLine.trim();
+              if (!line.startsWith("data:")) continue;
+              const jsonStr = line.slice(5).trim();
+              if (!jsonStr || jsonStr === "[DONE]") continue;
+              try {
+                const chunkObj = JSON.parse(jsonStr);
+                const parts = chunkObj?.candidates?.[0]?.content?.parts || [];
+                let added = "";
+                for (const p of parts) {
+                  if (typeof p.text === "string" && !p.thought) added += p.text;
+                }
+                if (added) {
+                  fullText += added;
+                  if (typeof onChunk === "function") onChunk(fullText);
+                }
+              } catch {}
+            }
+          }
+
+          if (fullText.trim()) {
+            return { text: fullText.trim(), model, aborted: false, error: null };
+          }
+          lastErrorMsg = `Empty response from ${model}`;
+        } catch (err) {
+          if (err?.name === "AbortError" || signal?.aborted) {
+            return { text: fullText.trim(), model, aborted: true, error: null };
+          }
+          lastErrorMsg = err.message || String(err);
+        }
+      }
+      return { text: "", error: lastErrorMsg };
+    }
+
     async function sendAstroChatMessage() {
-      if (isAstroChatBusy) return;
+      if (isAstroChatBusy) {
+        if (astroChatAbortController) {
+          astroChatAbortController.abort();
+          showStatusToast("⏹ Stopped response.");
+        }
+        return;
+      }
+
       const inputEl = document.getElementById("astroChatInput");
       const sendBtn = document.getElementById("astroChatSendBtn");
       const question = (inputEl?.value || "").trim();
@@ -5261,7 +5513,8 @@ function getChatLanguageDirective() {
       const thinkingBubble = appendAstroChatBubble("ai", thinkingText, true);
 
       isAstroChatBusy = true;
-      if (sendBtn) sendBtn.disabled = true;
+      astroChatAbortController = new AbortController();
+      if (sendBtn) sendBtn.innerHTML = "<span>⏹</span> <span>Stop</span>";
 
       try {
         const systemContext = buildCompleteAstrologySystemContext();
@@ -5272,7 +5525,7 @@ function getChatLanguageDirective() {
           contents.push({ role: turn.role, parts: [{ text: turn.text }] });
         });
 
-const activeMode = getAstroReadingMode();
+        const activeMode = getAstroReadingMode();
         const langDirective = getChatLanguageDirective();
         const turnStyleOverride = activeMode === "simple"
           ? `[STYLE OVERRIDE: ${langDirective} Reply ONLY in short bullet points using everyday words. ZERO Sanskrit or astrology jargon.]`
@@ -5287,15 +5540,32 @@ const activeMode = getAstroReadingMode();
         }
         contents.push({ role: "user", parts: currentParts });
 
-        const result = await fetchGeminiWithFallback({
-          system_instruction: { parts: [{ text: systemContext }] },
-          contents
-        });
-        const reply = result.text
-          || (result.error ? `⚠️ Gemini API Error: ${result.error}` : "⚠️ No response returned. Please try again.");
+        const container = document.getElementById("astroChatMessages");
+        let lastRenderMs = 0;
+        const onStreamChunk = (partial) => {
+          const now = Date.now();
+          if (now - lastRenderMs < 55) return;
+          lastRenderMs = now;
+          if (thinkingBubble) {
+            thinkingBubble.innerHTML = formatAstroReplyHtml(partial) + '<span class="inline-block w-1.5 h-3.5 bg-blue-500 animate-pulse ml-1 align-middle rounded-xs"></span>';
+          }
+          if (container && (container.scrollHeight - container.scrollTop - container.clientHeight) < 160) {
+            container.scrollTop = container.scrollHeight;
+          }
+        };
 
-if (thinkingBubble) {
-          renderAstroAiBubbleContent(thinkingBubble, reply, !result.text, !result.text ? question : "");
+        const result = await fetchGeminiStreamWithFallback(
+          { system_instruction: { parts: [{ text: systemContext }] }, contents },
+          onStreamChunk,
+          astroChatAbortController.signal
+        );
+
+        const reply = result.text
+          || (result.aborted ? "⏹ Response stopped before any text was generated."
+            : (result.error ? `⚠️ Gemini API Error: ${result.error}` : "⚠️ No response returned. Please try again."));
+
+        if (thinkingBubble) {
+          renderAstroAiBubbleContent(thinkingBubble, reply, !result.text, !result.text && !result.aborted ? question : "");
         }
         if (result.text) {
           lastChatExchange = {
@@ -5309,7 +5579,6 @@ if (thinkingBubble) {
           persistTurnToActiveSession(question, reply, activeMode);
         }
 
-        const container = document.getElementById("astroChatMessages");
         if (container) container.scrollTop = container.scrollHeight;
       } catch (err) {
         if (thinkingBubble) {
@@ -5317,7 +5586,8 @@ if (thinkingBubble) {
         }
       } finally {
         isAstroChatBusy = false;
-        if (sendBtn) sendBtn.disabled = false;
+        astroChatAbortController = null;
+        if (sendBtn) sendBtn.innerHTML = "<span>Ask</span> <span>➔</span>";
         inputEl?.focus();
       }
     }
@@ -5922,8 +6192,8 @@ function rememberDeviceAccount(email, displayName = '', photoURL = '') {
           Boolean(window.ADMIN_OWNER_EMAIL) && normalizeEmail(acc.email) === normalizeEmail(window.ADMIN_OWNER_EMAIL)
         );
         const badgeText = isOwner ? 'Owner' : '✓ In Website';
-        return `
-          <div onclick="signInWithGoogle('${safeEmail}')" class="group cursor-pointer flex items-center justify-between p-2 rounded-xl bg-slate-900 hover:bg-blue-950/70 border border-slate-700 hover:border-blue-400 transition-all">
+return `
+          <div data-email="${safeEmail}" onclick="signInWithGoogle(this.dataset.email)" class="group cursor-pointer flex items-center justify-between p-2 rounded-xl bg-slate-900 hover:bg-blue-950/70 border border-slate-700 hover:border-blue-400 transition-all">
             <div class="flex items-center gap-2.5 overflow-hidden">
               <img src="${safePhoto}" alt="" class="w-8 h-8 rounded-full object-cover border border-slate-600 shrink-0 bg-slate-800" />
               <div class="overflow-hidden text-left">
@@ -5933,7 +6203,7 @@ function rememberDeviceAccount(email, displayName = '', photoURL = '') {
             </div>
             <div class="flex items-center gap-1.5 shrink-0 ml-2">
               <span class="text-[10px] bg-emerald-950/90 text-emerald-300 border border-emerald-700/60 px-2 py-0.5 rounded-full font-clinical-mono font-bold">${badgeText}</span>
-              <button type="button" onclick="removeRememberedDeviceAccount('${safeEmail}', event)" class="text-slate-500 hover:text-rose-400 text-xs px-1" title="Forget from device">✕</button>
+              <button type="button" data-email="${safeEmail}" onclick="removeRememberedDeviceAccount(this.dataset.email, event)" class="text-slate-500 hover:text-rose-400 text-xs px-1" title="Forget from device">✕</button>
             </div>
           </div>
         `;
@@ -6287,61 +6557,79 @@ startPaymentAutoUnlockListener(cleanEmail);
       setHref('btnUpiPaytm', `paytmmp://pay?${queryParams}`);
     }
 
+let isVerifyingPayment = false;
+
     async function completeAnnualSubscriptionPayment() {
+      if (isVerifyingPayment) return;
       if (!currentGoogleUser || !currentGoogleUser.email) {
-        alert('Please select your Gmail ID in Step 1 first.');
+        await appAlert('Please select your Gmail ID in Step 1 first.', 'Sign In Required');
         showPublicSubView('signupStep1EmailView');
         return;
       }
-      const emailKey = normalizeEmail(currentGoogleUser.email);
-      const utrVal = (document.getElementById('upiUtrInput')?.value || '').trim();
-
-      if (isCurrentUserAdmin(currentGoogleUser)) {
-        pendingSignupAuthMode = null;
-        await routeAfterAccessConfirmed(currentGoogleUser);
-        return;
+      const verifyBtn = document.querySelector('button[onclick="completeAnnualSubscriptionPayment()"]');
+      const prevBtnHtml = verifyBtn ? verifyBtn.innerHTML : '';
+      isVerifyingPayment = true;
+      if (verifyBtn) {
+        verifyBtn.disabled = true;
+        verifyBtn.innerHTML = '<span>⏳ Checking Payment Status...</span>';
       }
 
-      const nowMs = Date.now();
-      const expiresAtMs = nowMs + window.ONE_YEAR_MS;
-      let prevSubData = null;
+      try {
+        const emailKey = normalizeEmail(currentGoogleUser.email);
+        const utrVal = (document.getElementById('upiUtrInput')?.value || '').trim();
 
- try {
-        const snap = await db.collection('subscriptions').doc(emailKey).get();
-        if (snap.exists) prevSubData = snap.data();
-      } catch (e) {}
+        if (isCurrentUserAdmin(currentGoogleUser)) {
+          pendingSignupAuthMode = null;
+          await routeAfterAccessConfirmed(currentGoogleUser);
+          return;
+        }
 
-const { allowedSet } = await fetchWebsiteAllowedEmailsSet();
-      const isManuallyAllowed = currentPaymentPurpose !== 'reset' && allowedSet.has(emailKey);
-      const serverResetUnlocked = currentPaymentPurpose === 'reset' && Boolean(
-        prevSubData && prevSubData.status === 'active' && prevSubData.profileLocked === false
-      );
-      const serverAlreadyActive = serverResetUnlocked || isManuallyAllowed || (currentPaymentPurpose !== 'reset' && Boolean(
-        prevSubData && prevSubData.status === 'active' && prevSubData.expiresAtMs && prevSubData.expiresAtMs > nowMs
-      ));
+        const nowMs = Date.now();
+        let prevSubData = null;
 
- if (!serverAlreadyActive) {
-        const usingRazorpay = Boolean((window.MONETIZATION_CONFIG?.webGatewayPaymentUrl || '').trim());
-        if (usingRazorpay) {
-          alert(
-            '⏳ Payment not detected yet.\n\n' +
-            '1. If you have not paid yet, tap "Pay ₹11 Securely via Razorpay" above.\n' +
-            '2. If you just paid, wait 10 seconds and tap Verify again.\n' +
-            '3. Still waiting? Email your Gmail (' + emailKey + ') and payment receipt to dr.astro.support@gmail.com for quick activation.'
+        try {
+          const snap = await db.collection('subscriptions').doc(emailKey).get();
+          if (snap.exists) prevSubData = snap.data();
+        } catch (e) {}
+
+        const { allowedSet } = await fetchWebsiteAllowedEmailsSet();
+        const isManuallyAllowed = currentPaymentPurpose !== 'reset' && allowedSet.has(emailKey);
+        const serverResetUnlocked = currentPaymentPurpose === 'reset' && Boolean(
+          prevSubData && prevSubData.status === 'active' && prevSubData.profileLocked === false
+        );
+        const serverAlreadyActive = serverResetUnlocked || isManuallyAllowed || (currentPaymentPurpose !== 'reset' && Boolean(
+          prevSubData && prevSubData.status === 'active' && prevSubData.expiresAtMs && prevSubData.expiresAtMs > nowMs
+        ));
+
+        if (!serverAlreadyActive) {
+          const usingRazorpay = Boolean((window.MONETIZATION_CONFIG?.webGatewayPaymentUrl || '').trim());
+          if (usingRazorpay) {
+            await appAlert(
+              '1. If you have not paid yet, tap "Pay ₹11 Securely via Razorpay" above.\n' +
+              '2. If you just paid, wait 10 seconds — this page unlocks automatically once Razorpay confirms.\n' +
+              '3. Still waiting? Email your Gmail (' + emailKey + ') and payment receipt to dr.astro.support@gmail.com for quick activation.',
+              '⏳ Payment Not Detected Yet'
+            );
+            return;
+          }
+          if (!/^[a-zA-Z0-9]{8,22}$/.test(utrVal)) {
+            await appAlert('Please complete the ₹11 UPI payment and enter your valid 12-digit UPI Ref / UTR number.', 'UTR Required');
+            return;
+          }
+          await appAlert(
+            'Please wait 10 seconds after payment and tap Verify again, or email your Gmail (' + emailKey + ') and UTR (' + utrVal + ') to dr.astro.support@gmail.com for manual activation.',
+            '⏳ Server Verification Pending'
           );
           return;
         }
-if (!/^[a-zA-Z0-9]{8,22}$/.test(utrVal)) {
-          alert('Please complete the ₹11 UPI payment and enter your valid 12-digit UPI Ref / UTR number.');
-          return;
+      } finally {
+        isVerifyingPayment = false;
+        if (verifyBtn) {
+          verifyBtn.disabled = false;
+          verifyBtn.innerHTML = prevBtnHtml;
         }
-        alert(
-          '⏳ Payment verification is handled server-side.\n\n' +
-          'Please wait 10 seconds after Razorpay payment and tap Verify again, or email your Gmail (' + emailKey + ') and UTR (' + utrVal + ') to dr.astro.support@gmail.com for manual activation.'
-        );
-        return;
- }
-      pendingSignupAuthMode = null;
+      }
+         pendingSignupAuthMode = null;
          await enforcePrivateAccessGate(currentGoogleUser);
       await syncAnnualProfileLockFromServer(currentGoogleUser);
 
@@ -6430,15 +6718,57 @@ async function routeAfterAccessConfirmed(user) {
       enterQuestionnaireWorkspace(true);
     }
 
-async function saveOnboardingApiKeyAndEnter() {
+async function verifyGeminiKeyLive(rawKey) {
+      if (!navigator.onLine) return { ok: true, skippedOffline: true };
+      try {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', {
+          headers: { 'x-goog-api-key': rawKey }
+        });
+        if (res.ok) return { ok: true };
+        let detail = `HTTP ${res.status}`;
+        try {
+          const data = await res.json();
+          detail = data?.error?.message || detail;
+        } catch {}
+        return { ok: false, error: detail };
+      } catch (err) {
+        return { ok: false, error: err.message || 'Network check failed' };
+      }
+    }
+
+    async function saveOnboardingApiKeyAndEnter() {
       const inputEl = document.getElementById('onboardingApiKeyInput');
+      const btn = document.querySelector('button[onclick="saveOnboardingApiKeyAndEnter()"]');
       const rawKey = (inputEl?.value || '').trim();
       if (!rawKey || (!rawKey.startsWith('AQ.') && !rawKey.startsWith('AIza')) || rawKey.length < 25) {
-        alert('Please paste a valid Gemini API key from Google AI Studio (starts with AQ. or AIza...).');
+        await appAlert('Please paste a valid Gemini API key from Google AI Studio (starts with AQ. or AIza...).', 'Invalid Key Format');
         return;
       }
-      await saveKeyToCloudVault('onboardingApiKeyInput');
-      await routeAfterAccessConfirmed(currentGoogleUser);
+
+      const prevHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳ Verifying API Key with Google...</span>';
+      }
+      try {
+        const check = await verifyGeminiKeyLive(rawKey);
+        if (!check.ok) {
+          await appAlert(
+            '❌ Google rejected this API key:\n\n' + check.error + '\n\nPlease copy the full key cleanly from Google AI Studio (no extra spaces) and try again.',
+            'API Key Verification Failed'
+          );
+          return;
+        }
+        if (btn) btn.innerHTML = '<span>💾 Saving to Cloud Vault...</span>';
+        const saved = await saveKeyToCloudVault('onboardingApiKeyInput', true);
+        if (!saved) return;
+        await routeAfterAccessConfirmed(currentGoogleUser);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = prevHtml;
+        }
+      }
     }
 
     async function verifyOneYearSubscriptionAndRoute(user) {
@@ -6569,11 +6899,22 @@ async function signInWithGoogle(hintEmail = '') {
       }
     }
 
-    async function saveKeyToCloudVault(inputElementId) {
-      if (!currentGoogleUser) { showStatusToast('⚠️ Please sign in with Google first.'); return; }
-      const rawKey = document.getElementById(inputElementId).value.trim();
-      if (!rawKey) { showStatusToast('⚠️ Please paste your Dr. Astro Gemini API key'); return; }
- const encoded = btoa(rawKey);
+async function saveKeyToCloudVault(inputElementId, skipLiveCheck = false) {
+      if (!currentGoogleUser) { showStatusToast('⚠️ Please sign in with Google first.'); return false; }
+      const rawKey = (document.getElementById(inputElementId)?.value || '').trim();
+      if (!rawKey || (!rawKey.startsWith('AQ.') && !rawKey.startsWith('AIza')) || rawKey.length < 25) {
+        await appAlert('Please paste a valid Gemini API key starting with AQ. or AIza...', 'Invalid Key');
+        return false;
+      }
+      if (!skipLiveCheck) {
+        showStatusToast('⏳ Verifying API key with Google...');
+        const check = await verifyGeminiKeyLive(rawKey);
+        if (!check.ok) {
+          await appAlert('❌ Google rejected this API key: ' + check.error, 'Invalid API Key');
+          return false;
+        }
+      }
+      const encoded = btoa(rawKey);
       localStorage.removeItem('jyotish_uid_vault_' + currentGoogleUser.uid);
       try {
         await db.collection('jyotish_vault').doc(currentGoogleUser.uid).set({
@@ -6585,16 +6926,18 @@ async function signInWithGoogle(hintEmail = '') {
         }, { merge: true });
       } catch (err) {
         await appAlert('⚠️ Could not save your API key to Cloud Vault (' + (err.message || 'network error') + '). Please try again.', 'Vault Save Failed');
-        return;
+        return false;
       }
-const inp = document.getElementById(inputElementId);
+      const inp = document.getElementById(inputElementId);
       if (inp) inp.value = '';
       activeSessionKey = rawKey;
       sessionStorage.setItem('jyotish_active_session_key', rawKey);
       updateAuthUI('unlocked');
-      document.getElementById('loginModal').classList.add('hidden');
+      document.getElementById('loginModal')?.classList.add('hidden');
+      showStatusToast('✅ Verified & saved to Cloud Vault!');
+      return true;
     }
-
+       
 async function handleMedicoLogout() {
       stopPaymentAutoUnlockListener();
       stopAstroAudioReadout();
@@ -6829,9 +7172,9 @@ playStoreProductId: (document.getElementById("ownerPlaySkuInput")?.value || "dr_
  html += cleanList.map(email => {
           const safeEmail = escapeHtml(email);
           return `
-          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]">
+<div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]">
             <span class="font-medium text-slate-700 dark:text-slate-200 truncate">${safeEmail}</span>
-            <button type="button" onclick="removeAllowedGmail('${safeEmail}')" class="text-rose-500 hover:text-rose-400 font-bold px-1.5 ml-2 shrink-0" title="Remove Gmail">✕</button>
+            <button type="button" data-email="${safeEmail}" onclick="removeAllowedGmail(this.dataset.email)" class="text-rose-500 hover:text-rose-400 font-bold px-1.5 ml-2 shrink-0" title="Remove Gmail">✕</button>
           </div>`;
         }).join('');
       }
@@ -7148,10 +7491,10 @@ function renderStorageTable() {
         const safeName = escapeHtml(c.name);
         const safeId = escapeHtml(c.id);
         return `
-        <tr class="hover:bg-blue-50 dark:hover:bg-slate-800">
-          <td class="py-2 px-3 font-bold"><a href="#" onclick="loadCaseById('${safeId}'); return false;" class="text-blue-600">${safeName}</a></td>
+<tr class="hover:bg-blue-50 dark:hover:bg-slate-800">
+          <td class="py-2 px-3 font-bold"><a href="#" data-case-id="${safeId}" onclick="loadCaseById(this.dataset.caseId); return false;" class="text-blue-600">${safeName}</a></td>
           <td class="py-2 px-3">${details}</td>
-          <td class="py-2 px-3 text-right"><button onclick="deleteCaseById('${safeId}')" class="text-rose-600">Delete</button></td>
+          <td class="py-2 px-3 text-right"><button data-case-id="${safeId}" onclick="deleteCaseById(this.dataset.caseId)" class="text-rose-600">Delete</button></td>
         </tr>`;
       }).join('');
     }
