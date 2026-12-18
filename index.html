@@ -25,7 +25,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Dr. Astro" />
   <meta name="mobile-web-app-capable" content="yes" />
-  // 1. Dynamic Custom Domain & Saturn PWA Manifest Auto-Generator<link id="dynamicCanonicalLink" rel="canonical" href="https://danny-code-2029.github.io/Dr.-Astro/" />
+  <link id="dynamicCanonicalLink" rel="canonical" href="https://danny-code-2029.github.io/Dr.-Astro/" />
   <link id="dynamicManifestLink" rel="manifest" href="./manifest.webmanifest" />
 
 <!-- Dr. Astro App Icon (Browser Tab & Phone Home Screen) -->
@@ -2825,7 +2825,8 @@ body.public-landing-active > #geminiHelpSidebar,
               🔄 Refresh Live Models
             </button>
           </div>
-            // Live Google Gemini Model List Auto-Sync (Updates Both User & Owner Global Dropdowns)<select id="userGeminiModelSelect" onchange="saveUserPreferredModel(this.value)" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900">
+     
+            <select id="userGeminiModelSelect" onchange="saveUserPreferredModel(this.value)" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900">
             <option value="gemini-4-hydrogen">✨ Gemini 4 Hydrogen (Recommended — Free &amp; Paid)</option>
             <option value="gemini-4-neon">🔮 Gemini 4 Neon (Fast Pro Reasoning — Paid)</option>
             <option value="gemini-4-carbon">🚀 Gemini 4 Carbon (Flagship Reasoning — Paid)</option>
@@ -6568,6 +6569,7 @@ let isVerifyingPayment = false;
         showPublicSubView('signupStep1EmailView');
         return;
       }
+     const emailKey = normalizeEmail(currentGoogleUser.email);
       const verifyBtn = document.querySelector('button[onclick="completeAnnualSubscriptionPayment()"]');
       const prevBtnHtml = verifyBtn ? verifyBtn.innerHTML : '';
       isVerifyingPayment = true;
@@ -6577,7 +6579,6 @@ let isVerifyingPayment = false;
       }
 
       try {
-        const emailKey = normalizeEmail(currentGoogleUser.email);
         const utrVal = (document.getElementById('upiUtrInput')?.value || '').trim();
 
         if (isCurrentUserAdmin(currentGoogleUser)) {
