@@ -675,7 +675,16 @@ body {
       padding: 0 4px;
     }
 
-    /* Section Card Top-Right '?' Help Circle Button & Collapsible Instruction Strip */
+   /* Section Card Top-Right '?' Help Circle Button & Collapsible Instruction Strip */
+    main details.orbit-section-card {
+      position: relative;
+    }
+    main details.orbit-section-card > .section-help-btn {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      z-index: 5;
+    }
     .section-help-btn {
       width: 26px;
       height: 26px;
@@ -1325,10 +1334,10 @@ body.public-landing-active > #geminiHelpSidebar,
 <!-- Payment Confirmation / 12-Digit UTR Input to Trigger Automatic Allowed-List Addition -->
 <div class="border-t border-slate-200 pt-3 space-y-2.5">
           <div id="manualUtrInputGroup" class="space-y-1.5">
-            <label class="block text-[11px] font-bold text-slate-700">
+           <label for="upiUtrInput" class="block text-[11px] font-bold text-slate-700">
               Enter 12-Digit UPI Ref / UTR Number (Required After Paying ₹11):
             </label>
-            <input id="upiUtrInput" type="text" inputmode="numeric" maxlength="20" placeholder="e.g., 432187654321 (12-digit UTR from your UPI receipt)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-clinical-mono bg-white" />
+            <input id="upiUtrInput" inputmode="numeric" maxlength="20" placeholder="e.g., 432187654321 (12-digit UTR from your UPI receipt)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-clinical-mono bg-white" />
           </div>
      <button type="button" onclick="completeAnnualSubscriptionPayment()" class="w-full chrome-pill-btn justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 shadow-lg text-sm">
             <span>✅ Verify ₹11 Payment &amp; Continue ➔</span>
@@ -1383,7 +1392,7 @@ body.public-landing-active > #geminiHelpSidebar,
         </div>
 
         <div class="space-y-2">
-          <label class="block font-bold text-slate-800">Step 2: Paste &amp; Save Your Gemini API Key</label>
+         <label for="onboardingApiKeyInput" class="block font-bold text-slate-800">Step 2: Paste &amp; Save Your Gemini API Key</label>
 <input id="onboardingApiKeyInput" type="password" placeholder="AQ.... or AIzaSy..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-clinical-mono bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none" />
              <button type="button" onclick="saveOnboardingApiKeyAndEnter()" class="w-full chrome-pill-btn justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 shadow-lg text-sm">
             <span>🔒 Save API Key &amp; Open Dr. Astro ➔</span>
@@ -1878,11 +1887,11 @@ body.public-landing-active > #geminiHelpSidebar,
 
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-              <label class="block text-xs font-semibold mb-1">Native's Full Name <span class="text-rose-600 font-bold">*</span></label>
+              <label for="nativeName" class="block text-xs font-semibold mb-1">Native's Full Name <span class="text-rose-600 font-bold">*</span></label>
               <input id="nativeName" type="text" required placeholder="e.g., Aarav Sharma" oninput="clearFieldMissingError(this); refreshAstroChatHeaderContext();" class="w-full border rounded p-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1">Gender <span class="text-rose-600 font-bold">*</span></label>
+              <label for="nativeGender" class="block text-xs font-semibold mb-1">Gender <span class="text-rose-600 font-bold">*</span></label>
               <select id="nativeGender" required onchange="clearFieldMissingError(this); computeFullHoroscope();" class="w-full border rounded p-2 text-sm">
                 <option value="">-- Select Gender --</option>
                 <option value="Male (Purusha Jataka)">Male</option>
@@ -1890,16 +1899,16 @@ body.public-landing-active > #geminiHelpSidebar,
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1">Date of Birth (DOB) <span class="text-rose-600 font-bold">*</span></label>
+              <label for="birthDate" class="block text-xs font-semibold mb-1">Date of Birth (DOB) <span class="text-rose-600 font-bold">*</span></label>
               <input id="birthDate" type="date" required value="" onchange="clearFieldMissingError(this); computeFullHoroscope();" class="w-full border rounded p-2 text-sm font-clinical-mono" />
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1">Time of Birth <span id="birthTimeReqStar" class="text-rose-600 font-bold">*</span></label>
+              <label for="birthTime" class="block text-xs font-semibold mb-1">Time of Birth <span id="birthTimeReqStar" class="text-rose-600 font-bold">*</span></label>
               <input id="birthTime" type="time" step="1" required value="" onchange="clearFieldMissingError(this); computeFullHoroscope();" class="w-full border rounded p-2 text-sm font-clinical-mono" />
             </div>
 
             <div class="sm:col-span-3">
-              <label class="block text-xs font-semibold mb-1">Place of Birth (City &amp; State) <span class="text-rose-600 font-bold">*</span></label>
+              <label for="birthPlaceName" class="block text-xs font-semibold mb-1">Place of Birth (City &amp; State) <span class="text-rose-600 font-bold">*</span></label>
               <div class="relative w-full">
                 <input
                   id="birthPlaceName"
@@ -1918,7 +1927,7 @@ body.public-landing-active > #geminiHelpSidebar,
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Birth Time Accuracy</label>
+              <label for="timeAccuracyMode" class="block text-xs font-semibold mb-1">Birth Time Accuracy</label>
               <select id="timeAccuracyMode" onchange="updateBirthTimeRequiredStar(); computeFullHoroscope();" class="w-full border rounded p-2 text-sm">
                 <option value="EXACT">Exact TOB Known</option>
                 <option value="SURYA">TOB Unknown</option>
@@ -2062,7 +2071,7 @@ body.public-landing-active > #geminiHelpSidebar,
 
               <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center gap-2">
-                  <label class="block text-xs font-bold text-slate-800 dark:text-white">💬 Main Question / Focus (Optional)</label>
+                  <label for="palmCustomQuestion" class="block text-xs font-bold text-slate-800 dark:text-white">💬 Main Question / Focus (Optional)</label>
                   <button type="button" onclick="startDictation('palmCustomQuestion')" class="chrome-pill-btn text-[11px] bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-0.5 border border-blue-200 shrink-0">🎤 Dictate</button>
                 </div>
                 <input id="palmCustomQuestion" type="text" placeholder="e.g., Career timing, marriage, wealth, next 12 months..." class="w-full border rounded-xl p-2.5 text-xs bg-white" />
@@ -2225,7 +2234,7 @@ body.public-landing-active > #geminiHelpSidebar,
         <!-- 7.3 Rasi Drishti (Sign Sight) & Argala (Intervention) Quick Inspector -->
         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center text-xs">
           <div class="sm:col-span-4">
-            <label class="block font-bold mb-1">🔍 Inspect House Argala &amp; Rasi Drishti:</label>
+           <label for="inspectBhavaSelect" class="block font-bold mb-1">🔍 Inspect House Argala &amp; Rasi Drishti:</label>
             <select id="inspectBhavaSelect" onchange="renderArgalaAndDrishtiInspector()" class="w-full border rounded-xl p-2 bg-white">
               <option value="1">1st House (Tanu Bhava / Ascendant)</option>
               <option value="2">2nd House (Dhana / Speech / Sustenance)</option>
@@ -2356,7 +2365,7 @@ body.public-landing-active > #geminiHelpSidebar,
       <div class="p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs">
           <div class="flex flex-wrap items-center gap-2">
-            <label class="font-bold">Reading Focus:</label>
+            <label for="aiReadingFocus" class="font-bold">Reading Focus:</label>
             <select id="aiReadingFocus" class="border rounded-xl px-3 py-1.5 bg-white text-xs">
               <option value="COMPLETE">Complete Horoscope + Palm Vision Synthesis (All 12 Bhavas, Yogas, Dasa &amp; Rekhas)</option>
               <option value="CAREER_FINANCE">Career, Karma (10th), Dhana/Sudasa (2nd/11th) &amp; Bhagya/Surya Rekha</option>
@@ -2571,23 +2580,23 @@ body.public-landing-active > #geminiHelpSidebar,
           </div>
         </div>
 
-        <div class="space-y-3">
+       <div class="space-y-3">
 <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Full Name</label>
+            <label for="profName" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Full Name</label>
             <input id="profName" type="text" placeholder="e.g., Aarav Sharma" class="w-full border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Phone Number</label>
+              <label for="profPhone" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Phone Number</label>
               <input id="profPhone" type="tel" placeholder="e.g., +91 98765 43210" class="w-full border rounded-xl px-3 py-2 text-sm font-clinical-mono focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Lineage / Role</label>
+              <label for="profCourse" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Lineage / Role</label>
               <input id="profCourse" type="text" placeholder="e.g., Vedic Astrology Enthusiast" class="w-full border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" />
             </div>
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Organization / City</label>
+            <label for="profInstitution" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Organization / City</label>
             <input id="profInstitution" type="text" placeholder="e.g., New Delhi, India" class="w-full border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" />
           </div>
         </div>
@@ -2633,11 +2642,11 @@ body.public-landing-active > #geminiHelpSidebar,
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
-              <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">1. Google Sheet View URL</label>
+              <label for="googleSheetUrlInput" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">1. Google Sheet View URL</label>
               <input id="googleSheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full border rounded-xl px-3 py-1.5 text-xs bg-white" />
             </div>
             <div>
-              <label class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">2. Apps Script Web App URL (For 100% Auto-Save on Generate)</label>
+              <label for="googleSheetWebhookInput" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">2. Apps Script Web App URL (For 100% Auto-Save on Generate)</label>
               <div class="flex gap-1.5">
                 <input id="googleSheetWebhookInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 border rounded-xl px-3 py-1.5 text-xs bg-white" />
                 <button onclick="saveGoogleSheetUrl()" class="chrome-pill-btn bg-slate-900 text-white px-3 py-1.5 shrink-0">Save</button>
@@ -2729,7 +2738,7 @@ body.public-landing-active > #geminiHelpSidebar,
 
           <!-- Quick Device Email Autofill Checker -->
           <div class="bg-slate-950/70 p-2.5 rounded-2xl border border-slate-800 space-y-1.5">
-            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+           <label for="modalCheckDeviceEmailInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Check / Match a Device Email with Website Access
             </label>
             <div class="flex gap-1.5">
@@ -2768,7 +2777,7 @@ body.public-landing-active > #geminiHelpSidebar,
             ↗ Step 1: Open Google AI Studio &amp; Create Jyotish Key
           </a>
           <div>
-            <label class="block font-semibold mb-1">Step 2: Paste Your Jyotish Gemini API Key (`AIzaSy...`)</label>
+           <label for="firstTimeKeyInput" class="block font-semibold mb-1">Step 2: Paste Your Jyotish Gemini API Key (`AIzaSy...`)</label>
             <input id="firstTimeKeyInput" type="password" placeholder="AIzaSy..." class="w-full border border-slate-700 rounded-xl p-2 text-sm bg-slate-950 text-white font-jyotish-mono" />
           </div>
           <button onclick="saveKeyToCloudVault('firstTimeKeyInput')" class="w-full chrome-pill-btn justify-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 shadow">
@@ -2786,7 +2795,7 @@ body.public-landing-active > #geminiHelpSidebar,
             <p class="text-[11px] mt-1">✅ Active 1-Device session verified &amp; dedicated Jyotish Gemini API key unlocked.</p>
           </div>
           <div>
-            <label class="block font-semibold mb-1 text-slate-300">Update / Replace Saved Jyotish Vault Key</label>
+            <label for="updateVaultKeyInput" class="block font-semibold mb-1 text-slate-300">Update / Replace Saved Jyotish Vault Key</label>
             <div class="flex gap-2">
               <input id="updateVaultKeyInput" type="password" placeholder="Paste new Jyotish AIzaSy... key" class="w-full border border-slate-700 rounded-xl p-2 text-xs bg-slate-950 text-white font-jyotish-mono" />
               <button onclick="saveKeyToCloudVault('updateVaultKeyInput')" class="chrome-pill-btn bg-indigo-600 hover:bg-indigo-500 text-white px-4">Save</button>
@@ -2810,7 +2819,7 @@ body.public-landing-active > #geminiHelpSidebar,
       </div>
       <div class="p-5 space-y-4 text-xs overflow-y-auto flex-1">
         <div>
-          <label class="block font-bold mb-2 text-sm">Select Color Theme</label>
+          <div class="block font-bold mb-2 text-sm">Select Color Theme</div>
           <div class="grid grid-cols-3 gap-2.5">
             <button onclick="setTheme('light')" id="themeBtnLight" class="border rounded-2xl p-3 font-semibold flex flex-col items-center gap-1 hover:bg-slate-100 dark:hover:bg-slate-800">
               <span class="text-lg">☀️</span><span>Light</span>
@@ -2825,7 +2834,7 @@ body.public-landing-active > #geminiHelpSidebar,
         </div>
 <div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <label class="block font-bold text-sm">🧠 Gemini AI Model Engine</label>
+            <label for="userGeminiModelSelect" class="block font-bold text-sm">🧠 Gemini AI Model Engine</label>
             <button type="button" onclick="refreshLiveGeminiModelsFromApi(true)" class="text-[10px] font-bold text-blue-600 dark:text-blue-400 hover:underline">
               🔄 Refresh Live Models
             </button>
@@ -2845,11 +2854,11 @@ body.public-landing-active > #geminiHelpSidebar,
         </div>
 
         <div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-2.5">
-          <label class="block font-bold text-sm">🌐 Reading Mode, Language &amp; Voice</label>
+          <div class="block font-bold text-sm">🌐 Reading Mode, Language &amp; Voice</div>
 
           <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">1. Reading Style &amp; Charts Access</label>
+              <label for="userReadingModeSelect" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">1. Reading Style &amp; Charts Access</label>
               <select id="userReadingModeSelect" onchange="setAstroReadingMode(this.value)" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900">
                 <option value="simple">✨ Default Mode</option>
                 <option value="astrologer">🪐 Astrologer Mode</option>
@@ -2857,7 +2866,7 @@ body.public-landing-active > #geminiHelpSidebar,
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">2. Chat Reply Language</label>
+              <label for="userChatLanguageSelect" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">2. Chat Reply Language</label>
               <select id="userChatLanguageSelect" onchange="saveUserPreferredChatLanguage(this.value)" class="w-full border rounded-xl px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900">
                 <option value="AUTO_MATCH">✨ Auto-Detect</option>
                 <option value="English">🇬🇧 English</option>
@@ -2876,7 +2885,7 @@ body.public-landing-active > #geminiHelpSidebar,
 
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">3. Audio Voice Model</label>
+                <span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">3. Audio Voice Model</span>
                 <span class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">1 click = Test • 2 clicks = Select</span>
               </div>
               <div id="userTtsVoiceList" class="max-h-36 overflow-y-auto space-y-1 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"></div>
@@ -2884,7 +2893,7 @@ body.public-landing-active > #geminiHelpSidebar,
 
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">4. Audio Speaking Speed</label>
+                <label for="userTtsSpeedSlider" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">4. Audio Speaking Speed</label>
                 <div class="flex items-center gap-1.5">
                   <span id="settingsTtsSpeedValue" class="text-xs font-clinical-mono font-bold text-blue-600 dark:text-blue-400">0.75x</span>
                   <button type="button" onclick="saveUserTtsSpeed(1, true)" class="text-[10px] px-2 py-0.5 rounded-full border border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">1x</button>
@@ -2953,7 +2962,7 @@ body.public-landing-active > #geminiHelpSidebar,
 
         <div>
           <div class="flex justify-between items-center mb-1">
-            <label class="block text-xs font-semibold">Ask a Doubt, Reference Attached PDF, or Give a Dynamic Page Command</label>
+            <label for="geminiUserPrompt" class="block text-xs font-semibold">Ask a Doubt, Reference Attached PDF, or Give a Dynamic Page Command</label>
             <button type="button" onclick="startDictation('geminiUserPrompt')" class="chrome-pill-btn text-[11px] bg-purple-100 text-purple-800 px-2.5 py-0.5">🎤 Dictate</button>
           </div>
           <textarea id="geminiUserPrompt" rows="3" class="w-full border rounded-2xl p-2.5 text-sm" placeholder="Examples:&#10;• PDF Reference: 'Compare this native's Arudha Lagna &amp; Upapada against the attached classical PDF.'&#10;• Dynamic Command: 'Fill this form for Swami Vivekananda born 12 Jan 1863 at 06:33 in Kolkata.'"></textarea>
@@ -2984,7 +2993,7 @@ body.public-landing-active > #geminiHelpSidebar,
 
         <div>
           <div class="flex justify-between items-center mb-1">
-            <label class="text-xs font-semibold text-slate-600">Gemini Output / Viva / Diagnostic Report</label>
+            <label for="geminiModalOutput" class="text-xs font-semibold text-slate-600">Gemini Output / Viva / Diagnostic Report</label>
             <button onclick="copyGeminiOutput()" class="text-[11px] text-blue-600 hover:underline">Copy Output</button>
           </div>
              <textarea id="geminiModalOutput" rows="9" readonly class="w-full border rounded-2xl p-3 text-xs bg-slate-50 font-clinical-mono leading-relaxed" placeholder="Gemini's response, PDF analysis, viva questions, or code flaw report will appear here..."></textarea>
@@ -3018,7 +3027,7 @@ body.public-landing-active > #geminiHelpSidebar,
 
       <!-- Check Device Email via Browser Autofill -->
       <div class="text-left bg-slate-950/60 p-2.5 rounded-2xl border border-slate-800 space-y-1.5">
-        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+       <label for="gateCheckDeviceEmailInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
           Check if Your Device Gmail is Authorized
         </label>
         <div class="flex gap-1.5">
@@ -3181,31 +3190,7 @@ body.public-landing-active > #geminiHelpSidebar,
         tab.classList.toggle("rail-tab-visible", visible);
       };
          setInterval(syncRailTab, 1200);
-function fixA11yIssues() {
-        // 1. Move '?' help buttons out of <summary> into parent <details> (fixes all 5 Page errors)
-        document.querySelectorAll("details > summary .section-help-btn").forEach((btn) => {
-          const details = btn.closest("details");
-          if (!details) return;
-          details.style.position = "relative";
-          btn.style.position = "absolute";
-          btn.style.top = "10px";
-          btn.style.right = "14px";
-          btn.style.zIndex = "5";
-          details.appendChild(btn);
-        });
-
-        // 2. Auto-associate <label> tags with their sibling input/select/textarea (clears form-label warnings)
-        document.querySelectorAll("label:not([for])").forEach((lbl) => {
-          if (lbl.querySelector("input, select, textarea")) return;
-          const container = lbl.parentElement;
-          const target = container?.querySelector("input[id], select[id], textarea[id]")
-            || container?.parentElement?.querySelector("input[id], select[id], textarea[id]");
-          if (target && target.id) lbl.setAttribute("for", target.id);
-        });
-      }
-
-      window.addEventListener("load", () => {
-        fixA11yIssues();
+window.addEventListener("load", () => {
         syncRailTab();
         if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
           navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -7060,7 +7045,7 @@ function injectPrivacySettingsUI() {
 
         <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5">
           <div class="flex items-center justify-between">
-            <label class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Allowed Gmail IDs</label>
+            <label for="newAllowedEmailInput" class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Allowed Gmail IDs</label>
             <span id="allowedEmailCountBadge" class="text-[10px] bg-blue-600/20 text-blue-400 border border-blue-500/30 px-2 py-0.5 rounded-full font-clinical-mono font-bold">0 Allowed</span>
           </div>
 
@@ -7104,7 +7089,7 @@ function injectPrivacySettingsUI() {
 
      <div class="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5 text-xs">
 <div>
-         <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Active Monetization Mode</label>
+         <label for="ownerBillingModeSelect" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Active Monetization Mode</label>
          <select id="ownerBillingModeSelect" class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 font-semibold">
            <option value="OPTION_3_WEB_COMPANION" ${cfg.activeMode === "OPTION_3_WEB_COMPANION" ? "selected" : ""}>Razorpay + Cloudflare</option>
            <option value="OPTION_1_PLAY_BILLING" ${cfg.activeMode === "OPTION_1_PLAY_BILLING" ? "selected" : ""}>Google Play</option>
@@ -7112,31 +7097,31 @@ function injectPrivacySettingsUI() {
        </div>
        <div class="grid grid-cols-2 gap-2">
          <div>
-           <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Annual Fee (INR)</label>
+           <label for="ownerPriceInrInput" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Annual Fee (INR)</label>
            <input id="ownerPriceInrInput" type="number" min="1" value="${cfg.priceINR}" class="w-full border rounded-xl px-2.5 py-1.5 text-xs font-clinical-mono bg-white dark:bg-slate-900" />
          </div>
          <div>
-           <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Validity (Days)</label>
+           <label for="ownerDurationDaysInput" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Validity (Days)</label>
            <input id="ownerDurationDaysInput" type="number" min="1" value="${cfg.planDurationDays}" class="w-full border rounded-xl px-2.5 py-1.5 text-xs font-clinical-mono bg-white dark:bg-slate-900" />
          </div>
        </div>
        <div>
-         <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Merchant UPI ID (Leave Blank When Using Razorpay)</label>
+         <label for="ownerMerchantUpiInput" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Merchant UPI ID (Leave Blank When Using Razorpay)</label>
   <input id="ownerMerchantUpiInput" type="text" value="${escapeHtml(cfg.merchantUpiId)}" placeholder="Leave blank when using Razorpay" class="w-full border rounded-xl px-2.5 py-1.5 text-xs font-clinical-mono bg-white dark:bg-slate-900" />
        </div>
 <div>
-         <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Razorpay Payment Page Long URL (For ?email= Pre-Fill)</label>
+         <label for="ownerGatewayUrlInput" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Razorpay Payment Page Long URL (For ?email= Pre-Fill)</label>
          <input id="ownerGatewayUrlInput" type="url" value="${escapeHtml(cfg.webGatewayPaymentUrl || "")}" placeholder="https://pages.razorpay.com/pl_.../view" class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900" />
          </div>
        <div>
          <div class="flex items-center justify-between gap-2 mb-1">
-           <label class="block text-[10px] font-bold uppercase text-slate-400">Global Default Gemini Model (For All Users)</label>
+           <label for="ownerDefaultModelSelect" class="block text-[10px] font-bold uppercase text-slate-400">Global Default Gemini Model (For All Users)</label>
            <button type="button" onclick="refreshLiveGeminiModelsFromApi(true)" class="text-[10px] font-bold text-blue-500 hover:underline">🔄 Sync</button>
          </div>
          <select id="ownerDefaultModelSelect" class="w-full border rounded-xl px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 font-semibold"></select>
        </div>
        <div>
-         <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Play Store Subscription SKU (For Future Option 1)</label>
+         <label for="ownerPlaySkuInput" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Play Store Subscription SKU (For Future Option 1)</label>
          <input id="ownerPlaySkuInput" type="text" value="${cfg.playStoreProductId}" class="w-full border rounded-xl px-2.5 py-1.5 text-xs font-clinical-mono bg-white dark:bg-slate-900" />
        </div>
        <label class="flex items-center gap-2 pt-1 cursor-pointer">
@@ -9276,7 +9261,7 @@ const SECTION_HELP_TEXTS = [
           helpBtn.setAttribute('aria-label', 'Section Instructions');
           helpBtn.textContent = '?';
           helpBtn.addEventListener('click', (e) => toggleSectionHelpStrip(idx, e));
-          summaryEl.appendChild(helpBtn);
+          sec.appendChild(helpBtn);
 
           summaryEl.addEventListener('click', (e) => {
             e.preventDefault();
