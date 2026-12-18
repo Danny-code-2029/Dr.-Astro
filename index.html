@@ -895,18 +895,18 @@ body.public-landing-active > #geminiHelpSidebar,
       padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
     }
 
-    /* Visible Desktop Right-Rail Discovery Handle */
+   /* Mobile-Only Right-Rail Handle (Hidden on Laptops / PCs) */
     #desktopRailToggleTab {
-      display: none;
+      display: none !important;
     }
-    @media (min-width: 1024px) {
+    @media (max-width: 1023px) {
       #desktopRailToggleTab.rail-tab-visible {
-        display: inline-flex;
+        display: inline-flex !important;
         align-items: center;
         gap: 4px;
         position: fixed;
         top: 50%;
-        right: 10px;
+        right: 0;
         transform: translateY(-50%);
         z-index: 44;
         writing-mode: vertical-rl;
@@ -922,11 +922,16 @@ body.public-landing-active > #geminiHelpSidebar,
         letter-spacing: 0.04em;
         cursor: pointer;
         box-shadow: -4px 4px 16px rgba(2, 6, 23, 0.45);
-        transition: background-color 0.16s ease, color 0.16s ease, right 0.2s ease;
+        transition: background-color 0.16s ease, color 0.16s ease;
       }
-      #desktopRailToggleTab.rail-tab-visible:hover {
+      #desktopRailToggleTab.rail-tab-visible:hover,
+      #desktopRailToggleTab.rail-tab-visible:active {
         background: #2563eb;
         color: #ffffff;
+      }
+      #rightSectionRail.rail-open {
+        display: flex !important;
+        flex-direction: column;
       }
       body.public-landing-active #desktopRailToggleTab,
       body.astro-chat-mode #desktopRailToggleTab,
@@ -1868,7 +1873,7 @@ body.public-landing-active > #geminiHelpSidebar,
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <span class="font-bold text-slate-700 dark:text-slate-200">Birth Details</span>
-            <span class="text-rose-600 dark:text-rose-400 font-semibold"><span class="font-extrabold">*</span> Required fields — fill all to continue</span>
+<span class="text-rose-600 dark:text-rose-400 font-semibold"><span class="font-extrabold">*</span> Mandatory</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -3143,29 +3148,39 @@ body.public-landing-active > #geminiHelpSidebar,
         }
       });
 
-      // Visible Desktop Right-Rail Discovery Handle ("Sections ◀")
+     // Mobile-Only Right-Rail Discovery Handle ("Sections ◀")
       const tab = document.createElement("button");
       tab.id = "desktopRailToggleTab";
       tab.type = "button";
       tab.className = "no-print";
       tab.title = "Open Sections Menu";
       tab.textContent = "Sections ◀";
-      tab.onclick = () => {
+      tab.onclick = (e) => {
+        e.stopPropagation();
         const rail = document.getElementById("rightSectionRail");
         if (rail) rail.classList.toggle("rail-open");
       };
       document.body.appendChild(tab);
 
+      document.addEventListener("click", (e) => {
+        if (window.innerWidth >= 1024) return;
+        const rail = document.getElementById("rightSectionRail");
+        if (!rail || !rail.classList.contains("rail-open")) return;
+        if (e.target.closest(".rail-item-btn") || (!rail.contains(e.target) && e.target !== tab)) {
+          rail.classList.remove("rail-open");
+        }
+      });
+
       const syncRailTab = () => {
         const rail = document.getElementById("rightSectionRail");
         const visible = Boolean(
+          window.innerWidth < 1024 &&
           rail &&
-          rail.querySelectorAll(".rail-item-btn").length > 1 &&
-          getComputedStyle(rail).display !== "none"
+          rail.querySelectorAll(".rail-item-btn").length > 1
         );
         tab.classList.toggle("rail-tab-visible", visible);
       };
-      setInterval(syncRailTab, 1200);
+         setInterval(syncRailTab, 1200);
       window.addEventListener("load", () => {
         syncRailTab();
         if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
