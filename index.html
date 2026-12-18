@@ -7,9 +7,8 @@
   <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com https://api.qrserver.com; connect-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://www.googleapis.com https://apis.google.com https://generativelanguage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://dr-astro-api.dr-astro-app.workers.dev https://nominatim.openstreetmap.org https://geocoding-api.open-meteo.com https://photon.komoot.io https://script.google.com https://script.googleusercontent.com https://asia-south1-danny-code-jyotish-vault.cloudfunctions.net; frame-src 'self' https://danny-code-jyotish-vault.firebaseapp.com https://accounts.google.com; manifest-src 'self' data:; object-src 'none'; base-uri 'self';" />
-       
-<meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://www.gstatic.com https://cdn.jsdelivr.net https://www.googleapis.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://recaptchaenterprise.googleapis.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://generativelanguage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://dr-astro-api.dr-astro-app.workers.dev https://nominatim.openstreetmap.org https://geocoding-api.open-meteo.com https://photon.komoot.io https://script.google.com https://script.googleusercontent.com https://asia-south1-danny-code-jyotish-vault.cloudfunctions.net; frame-src 'self' https://danny-code-jyotish-vault.firebaseapp.com https://accounts.google.com https://www.google.com https://www.recaptcha.net; manifest-src 'self' data:; object-src 'none'; base-uri 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- 1.1 Google Search Console Verification -->
   <meta name="google-site-verification" content="I0785uVeIRkrW6Ue63YVX0HmrvEGWhRWJCt3I32gG9Q" />
@@ -3180,6 +3179,7 @@ body.public-landing-active > #geminiHelpSidebar,
      (ASTRONOMICAL EPHEMERIS, ADMIN WATERMARK BYPASS, MOBILE BOTTOM RAIL & ORBIT)
      ========================================================================== -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
@@ -3195,10 +3195,17 @@ body.public-landing-active > #geminiHelpSidebar,
     };
 
     firebase.initializeApp(firebaseConfig);
+    try {
+      const appCheck = firebase.appCheck();
+      appCheck.activate(
+        new firebase.appCheck.ReCaptchaEnterpriseProvider("PASTE_YOUR_FRAUD_DEFENSE_KEY_ID_HERE"),
+        true
+      );
+    } catch (e) {}
     const auth = firebase.auth();
     const db = firebase.firestore();
     const functions = firebase.app().functions("asia-south1");
-
+       
        // ========================================================================
     // AUTOMATED ZERO-PII CRASH REPORTER (GEMINI-READY DIAGNOSTIC BUNDLE)
     // ========================================================================
@@ -3250,10 +3257,10 @@ body.public-landing-active > #geminiHelpSidebar,
         localStorage.setItem("jyotish_local_crashes_v1", JSON.stringify(localCrashes.slice(0, 10)));
       } catch (e) {}
 
-      // Auto-upload to Firestore crash_reports if user is authenticated
+     // Auto-upload to Firestore crash_reports if user is authenticated (1 latest doc per UID)
       try {
         if (auth?.currentUser) {
-await db.collection("crash_reports").doc(auth.currentUser.uid).set(report);
+          await db.collection("crash_reports").doc(auth.currentUser.uid).set(report);
         }
       } catch (e) {}
     }
@@ -4144,8 +4151,8 @@ async function syncSingleChatToFirestore(sessionObj) {
             pinned: Boolean(sessionObj.pinned),
             volunteerKey: sessionObj.volunteerKey || "vol_general",
             volunteerName: sessionObj.volunteerName || "",
-            updatedAt: sessionObj.updatedAt,
-            messages: sessionObj.messages.slice(-40)
+updatedAt: sessionObj.updatedAt,
+            messages: sessionObj.messages.slice(-80)
           }, { merge: true });
       } catch (e) {}
     }
@@ -5519,11 +5526,11 @@ let astroChatAbortController = null;
         const systemContext = buildCompleteAstrologySystemContext();
         const contents = [];
 
-        const recentHistory = astroChatHistory.slice(-8);
+const recentHistory = astroChatHistory.slice(-14);
         recentHistory.forEach(turn => {
           contents.push({ role: turn.role, parts: [{ text: turn.text }] });
         });
-
+           
         const activeMode = getAstroReadingMode();
         const langDirective = getChatLanguageDirective();
         const turnStyleOverride = activeMode === "simple"
